@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz RGPD - Module 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .shuffle-badge {
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+
+        .quiz-container {
+            padding: 30px;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4CAF50;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-number {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #4CAF50;
+            background: #f0f8f0;
+        }
+
+        .option.selected {
+            border-color: #4CAF50;
+            background: #e8f5e8;
+        }
+
+        .option.correct {
+            border-color: #4CAF50;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .explanation {
+            background: #e3f2fd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #2196F3;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.2em;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .final-score {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #4CAF50;
+        }
+
+        .final-score h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #4CAF50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Quiz RGPD</h1>
+            <p>Module 1 - Protection des données personnelles</p>
+            <div class="shuffle-badge">🎲 Questions aléatoires à chaque session</div>
+        </div>
+
+        <div class="quiz-container">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="score" id="scoreDisplay">Question 1 sur 15</div>
+
+            <div class="question-card" id="questionCard">
+                <div class="question-number" id="questionNumber">Question 1/15</div>
+                <div class="question-text" id="questionText">Chargement de la question...</div>
+                <div id="optionsContainer">
+                    <!-- Les options seront ajoutées ici -->
+                </div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="prevBtn" onclick="prevQuestion()" disabled>Précédent</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Suivant</button>
+                <button class="btn hidden" id="finishBtn" onclick="showResults()">Voir les résultats</button>
+            </div>
+
+            <div id="results" class="hidden">
+                <div class="final-score">
+                    <h2>Quiz terminé !</h2>
+                    <div class="score-circle" id="finalScore">0/15</div>
+                    <p id="scoreMessage"></p>
+                    <button class="btn" onclick="restartQuiz()">🔄 Recommencer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de données des questions
+        const questionsData = [
+            {
+                question: "En quelle année a été créée la loi \"Informatique et Libertés\" et la CNIL ?",
+                options: ["1973", "1978", "1995", "2004"],
+                correct: 1,
+                explanation: "La loi \"Informatique et Libertés\" et la CNIL ont été créées en 1978, suite aux controverses du projet SAFARI en 1973."
+            },
+            {
+                question: "Quel pourcentage de smartphones peuvent être géolocalisés via les métadonnées photos ?",
+                options: ["85%", "95%", "75%", "90%"],
+                correct: 1,
+                explanation: "95% des smartphones peuvent être géolocalisés via les métadonnées photos, ce qui représente un risque important pour la vie privée."
+            },
+            {
+                question: "Quels sont les trois objectifs principaux du RGPD ?",
+                options: [
+                    "Renforcement des droits individuels, responsabilisation des acteurs, renforcement des sanctions",
+                    "Protection des entreprises, simplification administrative, harmonisation européenne",
+                    "Contrôle des données, taxation numérique, innovation technologique",
+                    "Sécurité informatique, commerce électronique, protection bancaire"
+                ],
+                correct: 0,
+                explanation: "Les trois objectifs du RGPD sont : 1) Renforcement des droits individuels, 2) Responsabilisation de tous les acteurs du traitement des données, 3) Renforcement des pouvoirs de sanction des autorités de contrôle."
+            },
+            {
+                question: "Qu'est-ce qu'une donnée à caractère personnel selon le RGPD ?",
+                options: [
+                    "Uniquement les noms et prénoms",
+                    "Toute information concernant une personne physique identifiée ou identifiable",
+                    "Seulement les données sensibles",
+                    "Les coordonnées professionnelles"
+                ],
+                correct: 1,
+                explanation: "Selon l'article 4 du RGPD, une donnée à caractère personnel est toute information concernant une personne physique identifiée ou identifiable, directement ou indirectement."
+            },
+            {
+                question: "Parmi ces exemples, lequel illustre des \"données indirectement identifiantes\" ?",
+                options: [
+                    "Nom et prénom sur une fiche de paie",
+                    "Numéro client associé à un téléphone",
+                    "Photo d'identité",
+                    "Adresse email nominative"
+                ],
+                correct: 1,
+                explanation: "Les données indirectement identifiantes sont remplacées par un identifiant (comme un numéro client) mais peuvent permettre de retrouver l'identité quand associées à d'autres bases de données."
+            },
+            {
+                question: "Que signifie \"traitement\" dans le contexte du RGPD ?",
+                options: [
+                    "Uniquement la collecte de données",
+                    "Seulement le stockage des informations",
+                    "Toute opération effectuée sur des données personnelles",
+                    "La suppression des données"
+                ],
+                correct: 2,
+                explanation: "Le traitement désigne toute opération effectuée sur des données personnelles : collecte, enregistrement, structuration, conservation, transmission, modification, extraction, communication, mise à disposition, etc."
+            },
+            {
+                question: "La confiance des Français envers les entreprises a évolué comment entre 2017 et 2018 ?",
+                options: [
+                    "Elle a augmenté de 43% à 50%",
+                    "Elle a diminué de 50% à 43%",
+                    "Elle est restée stable à 50%",
+                    "Elle a augmenté de 40% à 50%"
+                ],
+                correct: 1,
+                explanation: "La confiance des Français envers les entreprises a diminué, passant de 50% en 2017 à 43% en 2018, justifiant la nécessité du RGPD."
+            },
+            {
+                question: "Quelles sont les trois autorités institutionnelles qui garantissent le respect du RGPD ?",
+                options: [
+                    "CNIL, INSEE, ANSSI",
+                    "CNIL, EDPB, CJUE",
+                    "CNIL, ARCEP, DGCCRF",
+                    "EDPB, ANSSI, DGSI"
+                ],
+                correct: 1,
+                explanation: "Les trois organismes sont : CNIL (autorité française), EDPB (coordination européenne), et CJUE (application uniforme de la législation européenne)."
+            },
+            {
+                question: "Selon quels critères le RGPD s'applique-t-il territorialement ?",
+                options: [
+                    "Uniquement le critère d'établissement",
+                    "Seulement le critère de ciblage",
+                    "Critère d'établissement ET critère de ciblage",
+                    "Critère de nationalité des dirigeants"
+                ],
+                correct: 2,
+                explanation: "Le RGPD s'applique selon deux critères : le critère d'établissement (organisme établi dans l'UE) et le critère de ciblage (activité visant des personnes dans l'UE)."
+            },
+            {
+                question: "Qui est le \"responsable de traitement\" ?",
+                options: [
+                    "Celui qui détermine les finalités et moyens du traitement",
+                    "Celui qui traite des données pour le compte d'un autre organisme",
+                    "Le délégué à la protection des données",
+                    "L'utilisateur final des données"
+                ],
+                correct: 0,
+                explanation: "Le responsable de traitement est celui qui détermine les finalités et moyens du traitement, contrairement au sous-traitant qui agit pour le compte d'un autre organisme."
+            },
+            {
+                question: "L'exception domestique signifie que :",
+                options: [
+                    "Le RGPD ne s'applique jamais aux particuliers",
+                    "Le RGPD ne s'applique pas aux traitements strictement personnels",
+                    "Les entreprises familiales sont exemptées",
+                    "Le télétravail est exclu du RGPD"
+                ],
+                correct: 1,
+                explanation: "L'exception domestique signifie que le RGPD ne s'applique pas aux traitements effectués dans un cadre strictement personnel, mais s'applique aux solutions/dispositifs utilisés."
+            },
+            {
+                question: "Lequel de ces éléments N'EST PAS considéré comme une donnée personnelle ?",
+                options: [
+                    "Coordonnées d'entreprise",
+                    "Images de vidéosurveillance",
+                    "Numéros de plaque d'immatriculation",
+                    "Adresse IP"
+                ],
+                correct: 0,
+                explanation: "Les coordonnées d'entreprise ne sont pas considérées comme des données personnelles, contrairement aux images de vidéosurveillance ou aux numéros de plaque d'immatriculation."
+            },
+            {
+                question: "Quel est l'exemple donné de \"combinaisons d'informations\" identifiantes ?",
+                options: [
+                    "Nom + prénom + adresse",
+                    "\"Né à Paris, 14ème arrondissement, travaille à la CNIL, fan de jazz et de jeux vidéo\"",
+                    "Numéro de téléphone + email",
+                    "Date de naissance + lieu de naissance"
+                ],
+                correct: 1,
+                explanation: "Cet exemple montre comment des informations qui individuellement ne sont pas identifiantes le deviennent par recoupement."
+            },
+            {
+                question: "Quels types d'organismes sont concernés par le RGPD ?",
+                options: [
+                    "Uniquement les grandes entreprises",
+                    "Seulement les entreprises privées",
+                    "Entreprises, administrations, collectivités et associations",
+                    "Uniquement les organismes européens"
+                ],
+                correct: 2,
+                explanation: "Le RGPD concerne tous types d'organismes : entreprises (TPE, PME, ETI et GE), administrations, collectivités et associations."
+            },
+            {
+                question: "Quel est l'objectif global du RGPD selon le document ?",
+                options: [
+                    "Freiner l'innovation technologique",
+                    "Augmenter les revenus des États",
+                    "Créer un environnement numérique de confiance favorisant l'innovation tout en protégeant les droits des citoyens",
+                    "Uniformiser les pratiques commerciales"
+                ],
+                correct: 2,
+                explanation: "L'objectif global est de créer un environnement numérique de confiance favorisant l'innovation tout en protégeant les droits des citoyens."
+            }
+        ];
+
+        // Variables globales
+        let shuffledQuestions = [];
+        let currentQuestionIndex = 0;
+        let answers = {};
+        let score = 0;
+
+        // Fonction pour mélanger un tableau
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Initialiser le quiz
+        function initializeQuiz() {
+            // Mélanger les questions
+            shuffledQuestions = shuffleArray(questionsData);
+            
+            // Pour chaque question, mélanger les options
+            shuffledQuestions = shuffledQuestions.map(q => {
+                const correctAnswer = q.options[q.correct];
+                const shuffledOptions = shuffleArray(q.options);
+                const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
+                
+                return {
+                    ...q,
+                    options: shuffledOptions,
+                    correct: newCorrectIndex
+                };
+            });
+
+            currentQuestionIndex = 0;
+            answers = {};
+            score = 0;
+            displayQuestion();
+        }
+
+        // Afficher la question actuelle
+        function displayQuestion() {
+            const q = shuffledQuestions[currentQuestionIndex];
+            
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}/${shuffledQuestions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('scoreDisplay').textContent = `Question ${currentQuestionIndex + 1} sur ${shuffledQuestions.length}`;
+            
+            // Créer les options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(optionDiv, index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Reset l'explication
+            const explanation = document.getElementById('explanation');
+            explanation.classList.remove('show');
+            explanation.innerHTML = '';
+            
+            // Mettre à jour l'interface
+            updateProgress();
+            updateButtons();
+        }
+
+        // Sélectionner une option
+        function selectOption(element, optionIndex) {
+            const q = shuffledQuestions[currentQuestionIndex];
+            
+            // Enlever les sélections précédentes
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Sélectionner l'option actuelle
+            element.classList.add('selected');
+            
+            // Stocker la réponse
+            answers[currentQuestionIndex] = optionIndex === q.correct;
+            
+            // Afficher les résultats après un délai
+            setTimeout(() => {
+                const isCorrect = optionIndex === q.correct;
+                
+                document.querySelectorAll('.option').forEach((opt, idx) => {
+                    if (idx === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (opt.classList.contains('selected') && !isCorrect) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                // Afficher l'explication
+                const explanation = document.getElementById('explanation');
+                explanation.innerHTML = `<strong>${isCorrect ? 'Correct !' : 'Incorrect.'}</strong> ${q.explanation}`;
+                explanation.classList.add('show');
+                
+                // Activer la navigation
+                updateButtons();
+                
+                if (currentQuestionIndex === shuffledQuestions.length - 1) {
+                    document.getElementById('finishBtn').classList.remove('hidden');
+                }
+            }, 500);
+        }
+
+        // Navigation
+        function nextQuestion() {
+            if (currentQuestionIndex < shuffledQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / shuffledQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Mettre à jour les boutons
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            const hasAnswered = answers.hasOwnProperty(currentQuestionIndex);
+            nextBtn.disabled = !hasAnswered;
+        }
+
+        // Afficher les résultats
+        function showResults() {
+            score = Object.values(answers).filter(answer => answer === true).length;
+            
+            document.querySelector('.quiz-container').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+            
+            document.getElementById('finalScore').textContent = `${score}/${shuffledQuestions.length}`;
+            
+            const percentage = (score / shuffledQuestions.length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = '🎉 Excellent ! Vous maîtrisez parfaitement le RGPD !';
+            } else if (percentage >= 75) {
+                message = '👍 Très bien ! Quelques révisions et ce sera parfait !';
+            } else if (percentage >= 60) {
+                message = '👌 Bien ! Continuez vos révisions pour consolider vos connaissances.';
+            } else {
+                message = '📚 Il faut encore réviser ! Reprenez le cours et recommencez.';
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+        }
+
+        // Recommencer le quiz
+        function restartQuiz() {
+            document.querySelector('.quiz-container').classList.remove('hidden');
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('finishBtn').classList.add('hidden');
+            
+            initializeQuiz();
+        }
+
+        // Démarrer le quiz au chargement de la page
+        window.onload = function() {
+            initializeQuiz();
+        };
+    </script>
+</body>
+</html>
+<!--
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⡀⠀⠀⠀⠀⠀⠈⢧⣀⡀⠀⣀⣀⠀⠀⢀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡀⢄⣹⣦⣤⣶⣶⣶⣶⣾⣿⢿⠿⣿⣿⣿⡦⣴⣾⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣵⣤⣾⣿⣿⡿⠟⠛⠛⣿⡟⠉⢡⣼⢶⣿⣿⣿⣧⡀⠀⠙⢿⣿⠵⢦⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⣤⣴⣿⣿⣿⣿⠛⠁⠀⠀⠘⣿⣥⣉⠸⣿⣤⣌⣀⣽⣿⣿⠠⢄⣾⡗⠀⠈⠙⠻⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠐⠒⠾⣿⡿⣿⣿⠿⠿⠃⠀⠀⠀⠀⠀⢿⣧⣀⠀⠙⠿⣿⡿⠿⠛⠀⠀⣸⣿⠃⠀⠀⠀⠀⠀⠢⠄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠁⠀⠀⠀⠀⠈⠐⠉⠀⠈⠉⢛⠓⠀⠦⠄⠠⢤⣤⣤⣼⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠢⣤⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀                              
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                        111418
+-->
