@@ -240,6 +240,11 @@
         </div>
     </div>
 
+    <div style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #fff;">
+        Made by
+        <a href="https://github.com/1lAaN" style="color: #fff;">1lAaN</a> | [111418] Affiliated 
+    </div>
+
     <script>
         // constantes de configuration
         const QUIZ_SIZE = 15;         // répondre effectivement à 15 questions
@@ -675,26 +680,50 @@
         }
 
         function showQuestion() {
-            const q = selectedQuestions[currentQuestionIndex];
-            document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
-            document.getElementById("questionText").textContent = capitalizeStart(q.question);
-            document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
+    const q = selectedQuestions[currentQuestionIndex];
+    document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
+    document.getElementById("questionText").textContent = capitalizeStart(q.question);
+    document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
 
-            const container = document.getElementById("optionsContainer");
-            container.innerHTML = "";
-            q.options.forEach((opt, idx) => {
-                const div = document.createElement("div");
-                div.className = "option";
-                div.textContent = capitalizeStart(opt);
-                div.onclick = () => selectAnswer(idx);
-                container.appendChild(div);
-            });
+    const container = document.getElementById("optionsContainer");
+    container.innerHTML = "";
+    
+    // Vérifier si cette question a déjà été répondue
+    const hasAlreadyAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+    const userAnswer = userAnswers[currentQuestionIndex];
 
-            const exp = document.getElementById("explanation");
-            exp.style.display = "none";
-            updateUI();
+    q.options.forEach((opt, idx) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = capitalizeStart(opt);
+        
+        if (hasAlreadyAnswered) {
+            // Question déjà répondue : afficher la correction et désactiver les clics
+            if (idx === userAnswer) div.classList.add("selected");
+            if (idx === q.correct) div.classList.add("correct");
+            else if (idx === userAnswer && idx !== q.correct) div.classList.add("incorrect");
+            // Pas d'onclick - les options ne sont plus cliquables
+        } else {
+            // Question pas encore répondue : permettre de cliquer
+            div.onclick = () => selectAnswer(idx);
         }
+        
+        container.appendChild(div);
+    });
 
+    const exp = document.getElementById("explanation");
+    if (hasAlreadyAnswered) {
+        // Afficher l'explication si déjà répondu
+        const prolog = userAnswer === q.correct ? "Correct." : "Incorrect.";
+        exp.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+        exp.style.display = "block";
+    } else {
+        // Cacher l'explication si pas encore répondu
+        exp.style.display = "none";
+    }
+    
+    updateUI();
+}
         function selectAnswer(optionIndex) {
             const q = selectedQuestions[currentQuestionIndex];
             userAnswers[currentQuestionIndex] = optionIndex;
