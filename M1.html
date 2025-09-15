@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="icon" href="favicon.ico">
+    <title>Quiz RGPD - Module 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="bounce-loader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="loading-text">Préparation des questions</div>
+    <div class="loading-subtitle">Mélange aléatoire en cours<span class="loading-dots"></span></div>
+</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Quiz RGPD</h1>
+            <p>Module 1 - Protection des données personnelles</p>
+            <div class="shuffle-badge" id="shuffleBadge">15 questions aléatoires parmi 100 disponibles</div>
+            <a href="index.html" class="back-link">← Retour à l'accueil</a>
+        </div>
+
+        <!-- Section Quiz -->
+        <div class="quiz-section" id="quizSection">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="score" id="scoreDisplay">Question 1 sur 15</div>
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">Question 1/15</div>
+                <div class="question-text" id="questionText">Chargement...</div>
+                <div id="optionsContainer"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+            <div class="controls">
+                <button class="btn" id="prevBtn" disabled>Précédent</button>
+                <button class="btn" id="nextBtn" disabled>Suivant</button>
+                <button class="btn" id="finishBtn" style="display: none;">Voir les résultats</button>
+            </div>
+        </div>
+
+        <!-- Section Résultats -->
+        <div class="results-section" id="resultsSection">
+            <div class="final-score">
+                <h2>Quiz terminé</h2>
+                <div class="score-circle" id="finalScore">0/15</div>
+                <p id="scoreMessage"></p>
+                <button class="btn" id="restartBtn">Recommencer</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #fff;">
+        Made by
+        <a href="https://github.com/1lAaN" target="_blank" style="color: #fff;">1lAaN</a> | [111418] Affiliated 
+    </div>
+
+    <script>
+
+          // Écran de chargement
+    window.addEventListener('load', function() {
+        setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 1800);
+            }
+        }, 700);
+    });
+        // constantes de configuration
+        const QUIZ_SIZE = 15;         // répondre effectivement à 15 questions
+        const MAX_POOL_SIZE = 100;    // jusqu'à 100 questions possibles en rotation
+
+        // utilitaires
+        function shuffle(array) {
+            const a = [...array];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        function capitalizeStart(str) {
+            if (!str) return str;
+            const trimmed = str.replace(/^\s+/, "");
+            if (!trimmed) return str;
+            const first = trimmed.charAt(0).toLocaleUpperCase("fr-FR");
+            return first + trimmed.slice(1);
+        }
+
+        // questions (extrait : ajoutez jusqu'à 100 éléments maximum)
+        const questions = [
+  {
+    question: "En quelle année a été créée la loi \"Informatique et Libertés\" et la CNIL ?",
+    options: ["1973", "1978", "1995", "2018"],
+    correct: 1,
+    explanation: "La loi \"Informatique et Libertés\" et la CNIL ont été créées en 1978, à la suite du projet SAFARI de 1973."
+  },
+  {
+    question: "Quel projet des années 1970 a déclenché le débat menant à la création de la CNIL ?",
+    options: ["PRISM", "ECHELON", "SAFARI", "HADOPI"],
+    correct: 2,
+    explanation: "Le projet SAFARI (1973) visait l'interconnexion de fichiers administratifs et a suscité de fortes controverses."
+  },
+  {
+    question: "Quelle directive européenne a posé un jalon majeur avant le RGPD ?",
+    options: ["Directive 2000/31/CE", "Directive 95/46/CE", "Directive 2013/37/UE", "Directive 2002/58/CE"],
+    correct: 1,
+    explanation: "La directive 95/46/CE (1995) a constitué la base de la protection des données en Europe avant le RGPD."
+  },
+  {
+    question: "Quel est l'objectif global du RGPD ?",
+    options: [
+      "Freiner l'innovation technologique",
+      "Taxer les plateformes numériques",
+      "Créer un environnement numérique de confiance favorisant l'innovation tout en protégeant les droits",
+      "Uniformiser les prix en Europe"
+    ],
+    correct: 2,
+    explanation: "Le RGPD vise un équilibre entre innovation et protection des droits des citoyens."
+  },
+  {
+    question: "En quelle année le RGPD s'applique-t-il dans toute l'Union européenne ?",
+    options: ["2016", "2017", "2018", "2020"],
+    correct: 2,
+    explanation: "Le RGPD est entré en application en 2018 dans toute l'UE."
+  },
+  {
+    question: "Quel est l'un des constats concernant la confiance des Français (2017→2018) ?",
+    options: [
+      "Elle est passée de 43% à 50%",
+      "Elle est restée stable à 50%",
+      "Elle est passée de 50% à 43%",
+      "Elle est passée de 30% à 43%"
+    ],
+    correct: 2,
+    explanation: "La confiance envers les entreprises a diminué de 50% (2017) à 43% (2018)."
+  },
+  {
+    question: "Quel risque est cité concernant les smartphones et les métadonnées de photos ?",
+    options: ["50% géolocalisables", "75% géolocalisables", "95% géolocalisables", "100% géolocalisables"],
+    correct: 2,
+    explanation: "Jusqu'à 95% des smartphones peuvent être géolocalisés via les métadonnées photo."
+  },
+  {
+    question: "Quelle notion décrit \"toute information concernant une personne physique identifiée ou identifiable\" ?",
+    options: ["Donnée personnelle", "Secret d'affaires", "Open data", "Métadonnée technique"],
+    correct: 0,
+    explanation: "C'est la définition d'une donnée à caractère personnel (art. 4 RGPD)."
+  },
+  {
+    question: "Laquelle n'est PAS une donnée personnelle selon les exemples du cours ?",
+    options: ["Adresse IP", "Images de vidéosurveillance", "Numéro de plaque", "Coordonnées d'entreprise"],
+    correct: 3,
+    explanation: "Les coordonnées d'entreprise ne sont pas des données personnelles."
+  },
+  {
+    question: "Quel exemple illustre des \"données indirectement identifiantes\" ?",
+    options: ["Nom et prénom", "Numéro client lié à un téléphone", "Photo d'identité", "Adresse email nominative"],
+    correct: 1,
+    explanation: "Un identifiant peut permettre de retrouver l'identité en le recoupant avec d'autres bases."
+  },
+  {
+    question: "Quelle combinaison illustre la ré-identification par recoupement ?",
+    options: [
+      "Nom + prénom",
+      "\"Né à Paris 14e, travaille à la CNIL, fan de jazz et de jeux vidéo\"",
+      "Adresse professionnelle",
+      "Numéro de bâtiment"
+    ],
+    correct: 1,
+    explanation: "Des infos non identifiantes isolées deviennent identifiantes lorsqu'elles sont combinées."
+  },
+  {
+    question: "Qu'entend-on par \"traitement\" au sens du RGPD ?",
+    options: [
+      "Uniquement la collecte",
+      "Uniquement le stockage",
+      "Toute opération sur des données personnelles",
+      "Uniquement la suppression"
+    ],
+    correct: 2,
+    explanation: "Collecte, enregistrement, structuration, conservation, transmission, etc., sont des traitements."
+  },
+  {
+    question: "Quels sont les trois objectifs phares du RGPD ?",
+    options: [
+      "Droits individuels, responsabilisation des acteurs, pouvoirs de sanction",
+      "Ouverture des données, neutralité du net, portabilité",
+      "Sécurité nationale, fiscalité, concurrence",
+      "Interopérabilité, chiffrement obligatoire, anonymat total"
+    ],
+    correct: 0,
+    explanation: "Le RGPD renforce les droits, responsabilise les acteurs et dote les autorités de vrais pouvoirs."
+  },
+  {
+    question: "Quels organismes garantissent le respect du RGPD ?",
+    options: [
+      "CNIL, EDPB, CJUE",
+      "CNIL, ARCEP, DGCCRF",
+      "EDPB, ANSSI, DGSI",
+      "INSEE, CNIL, Cour des Comptes"
+    ],
+    correct: 0,
+    explanation: "CNIL (France), EDPB (niveau européen), CJUE (application uniforme)."
+  },
+  {
+    question: "Quels types d'organismes sont concernés par le RGPD ?",
+    options: [
+      "Uniquement les grandes entreprises",
+      "Entreprises, administrations, collectivités et associations",
+      "Seulement les organismes publics",
+      "Uniquement les start-up"
+    ],
+    correct: 1,
+    explanation: "Le RGPD s'applique à une grande variété d'organismes, publics et privés."
+  },
+  {
+    question: "Quel acteur \"détermine les finalités et les moyens du traitement\" ?",
+    options: ["Le sous-traitant", "Le responsable de traitement", "Le DPO", "L'utilisateur final"],
+    correct: 1,
+    explanation: "Le responsable de traitement fixe les finalités et les moyens ; le sous-traitant agit pour son compte."
+  },
+  {
+    question: "Quelle affirmation décrit correctement le sous-traitant ?",
+    options: [
+      "Il détermine les finalités",
+      "Il traite des données pour le compte d'un autre organisme",
+      "Il sanctionne les manquements",
+      "Il est un particulier hors cadre professionnel"
+    ],
+    correct: 1,
+    explanation: "Le sous-traitant réalise des opérations pour le compte du responsable de traitement."
+  },
+  {
+    question: "Que signifie l'exception domestique ?",
+    options: [
+      "Le RGPD ne s'applique jamais aux particuliers",
+      "Le RGPD ne s'applique pas aux traitements strictement personnels",
+      "Les entreprises familiales sont exemptées",
+      "Le télétravail est exclu du RGPD"
+    ],
+    correct: 1,
+    explanation: "Les traitements strictement personnels sont hors champ, mais les dispositifs utilisés restent concernés."
+  },
+  {
+    question: "Quel critère territorial n'entre PAS dans l'application du RGPD ?",
+    options: ["Critère d'établissement", "Critère de ciblage", "Critère de nationalité des dirigeants", "Les deux premiers"],
+    correct: 2,
+    explanation: "Le RGPD repose sur l'établissement dans l'UE et/ou le ciblage de personnes dans l'UE."
+  },
+  {
+    question: "Quels sont les deux critères d'application territoriale du RGPD ?",
+    options: [
+      "Établissement et ciblage",
+      "Nationalité et chiffre d'affaires",
+      "Siège social et capital",
+      "Domicile du DPO et langue du site"
+    ],
+    correct: 0,
+    explanation: "Le RGPD s'applique si l'organisme est établi dans l'UE ou cible des personnes s'y trouvant."
+  },
+  {
+    question: "Quelle réforme française a modernisé la loi en 2004 ?",
+    options: ["Loi HADOPI", "Réforme de la loi Informatique et Libertés", "Loi Sapin 2", "Loi Lang"],
+    correct: 1,
+    explanation: "La réforme de 2004 a adapté la loi aux nouvelles technologies."
+  },
+  {
+    question: "Quelle loi française de 2016 est mentionnée aux côtés du RGPD ?",
+    options: ["Loi pour une République numérique", "Loi renseignement", "Loi LOPPSI", "Loi DADVSI"],
+    correct: 0,
+    explanation: "La loi pour une République numérique (2016) accompagne la mise en place du RGPD."
+  },
+  {
+    question: "Quel bénéfice attendu du RGPD pour les citoyens est cité ?",
+    options: [
+      "Moins de droits d'accès",
+      "Mieux comprendre et contrôler l'usage de leurs données",
+      "Suppression des obligations de sécurité",
+      "Accès gratuit à Internet"
+    ],
+    correct: 1,
+    explanation: "Le RGPD renforce la compréhension et le contrôle des usages des données personnelles."
+  },
+  {
+    question: "Quel effet concurrentiel le RGPD cherche-t-il à produire ?",
+    options: [
+      "Avantage aux acteurs non européens",
+      "Rééquilibrage et mise à égalité des acteurs",
+      "Suppression des contraintes pour les PME",
+      "Monopole des autorités publiques"
+    ],
+    correct: 1,
+    explanation: "Le RGPD place les acteurs sur un pied d'égalité et valorise la confiance."
+  },
+  {
+    question: "Quel risque sociétal est évoqué comme conséquence de la surveillance permanente ?",
+    options: ["Auto-censure", "Baisse des coûts", "Pénurie de données", "Hausse du débit Internet"],
+    correct: 0,
+    explanation: "La surveillance peut engendrer une auto-censure des individus."
+  },
+  {
+    question: "Quel phénomène permet de prédire/modifier des comportements ?",
+    options: ["Hashage", "Profilage", "Caching", "Load balancing"],
+    correct: 1,
+    explanation: "Le profilage est mentionné comme un risque intrusif."
+  },
+  {
+    question: "Quel énoncé sur l'anonymisation est conforme au cours ?",
+    options: [
+      "Une fois anonymisées, les données sont impossibles à ré-identifier",
+      "Il existe des risques de ré-identification même après anonymisation",
+      "L'anonymisation est interdite par le RGPD",
+      "L'anonymisation supprime toute obligation légale"
+    ],
+    correct: 1,
+    explanation: "Le document souligne les risques de ré-identification malgré l'anonymisation."
+  },
+  {
+    question: "La CNIL, en France, a pour missions principales :",
+    options: [
+      "Informer, accompagner, contrôler et sanctionner",
+      "Rédiger les lois, juger les litiges, collecter les impôts",
+      "Vendre des données, héberger des sites, assurer des réseaux",
+      "Assurer la cybersécurité opérationnelle des ministères"
+    ],
+    correct: 0,
+    explanation: "La CNIL est l'autorité administrative indépendante en charge de la protection des données."
+  },
+  {
+    question: "Quel est le rôle de l'EDPB ?",
+    options: [
+      "Conseiller la Commission et coordonner les autorités nationales",
+      "Remplacer la CJUE",
+      "Édicter des lois nationales",
+      "Contrôler les réseaux télécoms"
+    ],
+    correct: 0,
+    explanation: "L'EDPB (Comité européen de la protection des données) coordonne et conseille."
+  },
+  {
+    question: "Quel est le rôle de la CJUE dans le dispositif RGPD ?",
+    options: [
+      "Application uniforme de la législation européenne",
+      "Collecte des données de santé",
+      "Inspection des datacenters",
+      "Certification des DPO"
+    ],
+    correct: 0,
+    explanation: "La CJUE garantit l'interprétation et l'application uniformes du droit de l'UE."
+  },
+  {
+    question: "Laquelle des opérations suivantes est un traitement au sens du RGPD ?",
+    options: ["Enregistrement", "Structuration", "Transmission", "Toutes les réponses"],
+    correct: 3,
+    explanation: "Toutes ces opérations relèvent du traitement de données personnelles."
+  },
+  {
+    question: "Le RGPD s'applique-t-il aux TPE/PME ?",
+    options: ["Non, seulement aux GE", "Oui, au même titre que les autres", "Seulement aux PME subventionnées", "Uniquement aux entreprises du numérique"],
+    correct: 1,
+    explanation: "Le RGPD concerne TPE, PME, ETI, grandes entreprises, et organismes publics/associatifs."
+  },
+  {
+    question: "Quel énoncé sur les dispositifs privés (ex. caméra personnelle) est correct ?",
+    options: [
+      "Jamais concernés par le RGPD",
+      "Toujours hors champ",
+      "Le RGPD s'applique aux dispositifs, même en cadre privé",
+      "Seules les caméras publiques sont concernées"
+    ],
+    correct: 2,
+    explanation: "Le cours précise que le RGPD ne s'applique pas au traitement strictement personnel, mais s'applique aux dispositifs utilisés."
+  },
+  {
+    question: "Que signifie la responsabilisation des acteurs ?",
+    options: [
+      "Absence de contrôle",
+      "Obligation de démontrer la conformité et de gérer les risques",
+      "Délégation totale à l'EDPB",
+      "Conformité automatique des produits UE"
+    ],
+    correct: 1,
+    explanation: "Le RGPD impose une logique d'accountability (preuve de conformité et gestion des risques)."
+  },
+  {
+    question: "Quel lien le RGPD établit-il entre confiance et innovation ?",
+    options: [
+      "La confiance freine l'innovation",
+      "La confiance favorise l'innovation dans l'économie numérique",
+      "Aucun lien",
+      "L'innovation remplace la conformité"
+    ],
+    correct: 1,
+    explanation: "Le document affirme qu'un environnement de confiance soutient l'innovation."
+  },
+  {
+    question: "Quel type de données fait explicitement partie des données personnelles ?",
+    options: ["Données de localisation", "Couleur préférée d'une marque", "Chiffre d'affaires d'une société", "Prix d'un produit"],
+    correct: 0,
+    explanation: "Les données de localisation figurent dans la définition (art. 4 RGPD)."
+  },
+  {
+    question: "Quel est l'effet attendu du RGPD sur les contentieux ?",
+    options: ["Augmentation inévitable", "Aucun effet", "Limitation des risques de contentieux", "Transfert vers la CJUE"],
+    correct: 2,
+    explanation: "Le RGPD doit limiter les risques de contentieux en clarifiant droits et obligations."
+  },
+  {
+    question: "Quel secteur N'EST PAS cité comme enjeu direct (exemples du cours) ?",
+    options: ["Vidéosurveillance", "Réseaux sociaux", "Géolocalisation", "Agriculture biologique"],
+    correct: 3,
+    explanation: "Les enjeux cités incluent dématérialisation, vidéosurveillance, réseaux sociaux, géolocalisation, profilage."
+  },
+  {
+    question: "Quel est l'impact du RGPD sur le choix des clients selon le cours ?",
+    options: [
+      "Ils privilégieront toujours le prix le plus bas",
+      "Ils privilégieront les acteurs reconnus pour la protection des données",
+      "Ils choisiront les entreprises non européennes",
+      "Aucun impact sur le choix"
+    ],
+    correct: 1,
+    explanation: "Le cours souligne que la confiance deviendra un avantage concurrentiel."
+  },
+  {
+    question: "Quelle affirmation est correcte au sujet de la CJUE ?",
+    options: [
+      "Elle coordonne les autorités nationales",
+      "Elle applique de manière uniforme la législation de l'UE",
+      "Elle remplace la CNIL",
+      "Elle gère les incidents de cybersécurité"
+    ],
+    correct: 1,
+    explanation: "La CJUE tranche les questions de droit et assure l'uniformité d'application."
+  },
+  {
+    question: "Quelle action de la CNIL n'est pas mentionnée ?",
+    options: ["Informer", "Accompagner", "Contrôler", "Déployer des réseaux 5G"],
+    correct: 3,
+    explanation: "Le déploiement de réseaux n'entre pas dans les missions de la CNIL."
+  },
+  {
+    question: "Quel est le périmètre des traitements visés par le RGPD ?",
+    options: [
+      "Uniquement les traitements automatisés",
+      "Traitements automatisés et certains traitements non automatisés",
+      "Uniquement les traitements publics",
+      "Uniquement les traitements privés"
+    ],
+    correct: 1,
+    explanation: "La définition large couvre de nombreuses opérations, pas seulement automatisées."
+  },
+  {
+    question: "Quel exemple illustre le ciblage au sens territorial ?",
+    options: [
+      "Un site US proposant un service en euros et livrant en France",
+      "Un blog personnel non référencé",
+      "Un intranet local sans accès public",
+      "Un carnet papier privé"
+    ],
+    correct: 0,
+    explanation: "Le ciblage de personnes situées dans l'UE suffit à faire entrer l'activité dans le champ du RGPD."
+  },
+  // Questions supplémentaires sur les abréviations
+{
+  question: "Que signifie l'abréviation RGPD ?",
+  options: [
+    "Règlement Général sur la Protection des Données",
+    "Règlement Général de la Police des Données", 
+    "Réglementation Générale des Procédures Digitales",
+    "Référentiel Général pour la Protection Digitale"
+  ],
+  correct: 0,
+  explanation: "RGPD signifie Règlement Général sur la Protection des Données (GDPR en anglais)."
+},
+{
+  question: "Que signifie l'abréviation CJUE ?",
+  options: [
+    "Conseil de Justice de l'Union Européenne",
+    "Cour de Justice de l'Union Européenne", 
+    "Commission Judiciaire de l'Union Européenne",
+    "Comité Juridique de l'Union Européenne"
+  ],
+  correct: 1,
+  explanation: "CJUE signifie Cour de Justice de l'Union Européenne, qui veille à l'application uniforme du droit européen."
+},
+{
+  question: "Que signifie l'abréviation EDPB (ou CEPD en français) ?",
+  options: [
+    "European Data Processing Board",
+    "European Data Protection Board",
+    "European Digital Privacy Bureau", 
+    "European Data Policy Board"
+  ],
+  correct: 1,
+  explanation: "EDPB signifie European Data Protection Board (Comité Européen de la Protection des Données - CEPD en français)."
+},
+{
+  question: "En français, EDPB se traduit par :",
+  options: [
+    "Comité Européen des Procédures Digitales",
+    "Commission Européenne de Protection des Données",
+    "Comité Européen de la Protection des Données",
+    "Conseil Européen de la Politique Digitale"
+  ],
+  correct: 2,
+  explanation: "EDPB se traduit en français par Comité Européen de la Protection des Données (CEPD)."
+},
+{
+  question: "Quelle abréviation désigne l'autorité française de protection des données ?",
+  options: ["CJUE", "EDPB", "CNIL", "ANSSI"],
+  correct: 2,
+  explanation: "CNIL signifie Commission Nationale de l'Informatique et des Libertés, l'autorité française."
+},
+{
+  question: "Que signifie l'abréviation CNIL ?",
+  options: [
+    "Comité National de l'Informatique et des Libertés",
+    "Commission Nationale de l'Informatique et des Libertés",
+    "Conseil National de l'Information et des Libertés",
+    "Centre National de l'Informatique Légale"
+  ],
+  correct: 1,
+  explanation: "CNIL signifie Commission Nationale de l'Informatique et des Libertés."
+},
+{
+  question: "Dans quel ordre hiérarchique s'organisent CNIL, EDPB et CJUE ?",
+  options: [
+    "CNIL (national) → EDPB (coordination européenne) → CJUE (juridictionnel européen)",
+    "EDPB → CNIL → CJUE",
+    "CJUE → CNIL → EDPB",
+    "Tous au même niveau sans hiérarchie"
+  ],
+  correct: 0,
+  explanation: "La CNIL agit au niveau national, l'EDPB coordonne au niveau européen, et la CJUE tranche les questions juridiques européennes."
+},
+{
+  question: "L'abréviation DPO signifie :",
+  options: [
+    "Data Protection Officer",
+    "Data Privacy Officer", 
+    "Digital Protection Operator",
+    "Data Processing Officer"
+  ],
+  correct: 0,
+  explanation: "DPO signifie Data Protection Officer (Délégué à la Protection des Données en français)."
+},
+{
+  question: "En quelle année la CNIL a-t-elle été créée ?",
+  options: ["1973", "1978", "1981", "1995"],
+  correct: 1,
+  explanation: "La CNIL a été créée en 1978 par la loi Informatique et Libertés, en réaction au projet SAFARI."
+}
+];
+
+        // état
+        let poolQuestions = [];      // jusqu'à 100 max
+        let selectedQuestions = [];  // exactement 15
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        function buildPool(all) {
+            // crée un pool aléatoire de taille <= MAX_POOL_SIZE
+            const pool = shuffle(all).slice(0, Math.min(MAX_POOL_SIZE, all.length));
+            // met à jour le badge dynamiquement
+            const badge = document.getElementById("shuffleBadge");
+            badge.textContent = `15 questions aléatoires parmi ${pool.length} disponibles`;
+            return pool;
+        }
+
+        function selectQuizQuestions(pool) {
+            // choisit exactement QUIZ_SIZE questions du pool
+            const s = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+            // mélange les options et recalcule l'index correct pour chaque question
+            return s.map((q) => {
+                const correctAnswer = q.options[q.correct];
+                const shuffledOptions = shuffle(q.options);
+                const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
+                return { ...q, options: shuffledOptions, correct: newCorrectIndex };
+            });
+        }
+
+        function initQuiz() {
+            poolQuestions = buildPool(questions);
+            selectedQuestions = selectQuizQuestions(poolQuestions);
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            showQuestion();
+        }
+
+        function showQuestion() {
+    const q = selectedQuestions[currentQuestionIndex];
+    document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
+    document.getElementById("questionText").textContent = capitalizeStart(q.question);
+    document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
+
+    const container = document.getElementById("optionsContainer");
+    container.innerHTML = "";
+    
+    // Vérifier si cette question a déjà été répondue
+    const hasAlreadyAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+    const userAnswer = userAnswers[currentQuestionIndex];
+
+    q.options.forEach((opt, idx) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = capitalizeStart(opt);
+        
+        if (hasAlreadyAnswered) {
+            if (idx === userAnswer) div.classList.add("selected");
+            if (idx === q.correct) div.classList.add("correct");
+            else if (idx === userAnswer && idx !== q.correct) div.classList.add("incorrect");
+            // Pas d'onclick - les options ne sont plus cliquables
+        } else {
+            // Question pas encore répondue : permettre de cliquer
+            div.onclick = () => selectAnswer(idx);
+        }
+        
+        container.appendChild(div);
+    });
+
+    const exp = document.getElementById("explanation");
+    if (hasAlreadyAnswered) {
+        // Afficher l'explication si déjà répondu
+        const prolog = userAnswer === q.correct ? "Correct." : "Incorrect.";
+        exp.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+        exp.style.display = "block";
+    } else {
+        // Cacher l'explication si pas encore répondu
+        exp.style.display = "none";
+    }
+    
+    updateUI();
+}      // Question déjà répondue : afficher la correction et désactiver les clics
+      
+        function selectAnswer(optionIndex) {
+            const q = selectedQuestions[currentQuestionIndex];
+            userAnswers[currentQuestionIndex] = optionIndex;
+
+            const options = document.querySelectorAll(".option");
+            options.forEach((el, idx) => {
+                el.classList.remove("selected", "correct", "incorrect");
+                if (idx === optionIndex) el.classList.add("selected");
+                if (idx === q.correct) el.classList.add("correct");
+                else if (idx === optionIndex && idx !== q.correct) el.classList.add("incorrect");
+                el.onclick = null; // désactive après choix
+            });
+
+            const explanation = document.getElementById("explanation");
+            const prolog = optionIndex === q.correct ? "Correct." : "Incorrect.";
+            explanation.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+            explanation.style.display = "block";
+            updateUI();
+        }
+
+        function updateUI() {
+            const progress = ((currentQuestionIndex + 1) / selectedQuestions.length) * 100;
+            document.getElementById("progressBar").style.width = progress + "%";
+
+            document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+            const hasAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+            const isLast = currentQuestionIndex === selectedQuestions.length - 1;
+
+            if (isLast && hasAnswered) {
+                document.getElementById("nextBtn").style.display = "none";
+                document.getElementById("finishBtn").style.display = "inline-block";
+            } else {
+                document.getElementById("nextBtn").style.display = "inline-block";
+                document.getElementById("nextBtn").disabled = !hasAnswered;
+                document.getElementById("finishBtn").style.display = "none";
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < selectedQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            let score = 0;
+            for (let i = 0; i < selectedQuestions.length; i++) {
+                if (userAnswers[i] === selectedQuestions[i].correct) score++;
+            }
+
+            document.getElementById("quizSection").style.display = "none";
+            document.getElementById("resultsSection").style.display = "block";
+            document.getElementById("finalScore").textContent = `${score}/${selectedQuestions.length}`;
+
+            const pct = (score / selectedQuestions.length) * 100;
+            let message = "";
+            if (pct >= 90) message = "excellent. vous maîtrisez parfaitement le rgpd.";
+            else if (pct >= 75) message = "très bien. quelques révisions et ce sera parfait.";
+            else if (pct >= 60) message = "bien. continuez vos révisions pour consolider vos connaissances.";
+            else message = "il faut encore réviser. reprenez le cours et recommencez.";
+
+            // capitaliser les phrases du message final
+            document.getElementById("scoreMessage").textContent = capitalizeStart(message);
+        }
+
+        function restart() {
+            document.getElementById("quizSection").style.display = "block";
+            document.getElementById("resultsSection").style.display = "none";
+            initQuiz();
+        }
+
+        // événements
+        document.getElementById("prevBtn").onclick = prevQuestion;
+        document.getElementById("nextBtn").onclick = nextQuestion;
+        document.getElementById("finishBtn").onclick = showResults;
+        document.getElementById("restartBtn").onclick = restart;
+
+        // démarrage
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
