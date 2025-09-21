@@ -22,7 +22,7 @@
         <div class="header">
             <h1>Quiz RGPD</h1>
             <p>Module 2 - Droits des personnes et obligations des responsables</p>
-            <div class="shuffle-badge" id="shuffleBadge">15 questions aléatoires parmi 80 disponibles</div>
+            <div class="shuffle-badge" id="shuffleBadge">15 questions aléatoires parmi 75 disponibles</div>
             <a href="index.html" class="back-link">← Retour à l'accueil</a>
         </div>
 
@@ -62,22 +62,22 @@
     </div>
 
     <script>
+        // Écran de chargement
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 1800);
+                }
+            }, 700);
+        });
 
-          // Écran de chargement
-    window.addEventListener('load', function() {
-        setTimeout(() => {
-            const loadingScreen = document.getElementById('loadingScreen');
-            if (loadingScreen) {
-                loadingScreen.classList.add('hidden');
-                setTimeout(() => {
-                    loadingScreen.style.display = 'none';
-                }, 1800);
-            }
-        }, 700);
-    });
         // constantes de configuration
         const QUIZ_SIZE = 15;         
-        const MAX_POOL_SIZE = 80;    
+        const MAX_POOL_SIZE = 75;    
 
         // utilitaires
         function shuffle(array) {
@@ -88,6 +88,7 @@
             }
             return a;
         }
+        
         function capitalizeStart(str) {
             if (!str) return str;
             const trimmed = str.replace(/^\s+/, "");
@@ -96,891 +97,594 @@
             return first + trimmed.slice(1);
         }
 
-        // questions Module 2
+        // questions Module 2 + révisions Module 1
         const questions = [
-          // Questions sur les 8 règles d'or
+          // Questions sur les 8 règles d'or - diversifiées
           {
             question: "Combien y a-t-il de règles fondamentales du RGPD ?",
-            options: ["6 règles", "8 règles", "10 règles", "12 règles"],
-            correct: 1,
+            options: ["8", "6", "10", "5"],
+            correct: 0,
             explanation: "Le RGPD repose sur 8 règles fondamentales qui constituent la base de la protection des données personnelles."
           },
           {
-            question: "Quelle est la première règle fondamentale du RGPD ?",
-            options: ["Finalité du traitement", "Licéité du traitement", "Minimisation des données", "Transparence"],
+            question: "Quelle règle n'appartient PAS aux 8 règles d'or ?",
+            options: ["Licéité", "Rentabilité", "Finalité", "Sécurité"],
             correct: 1,
-            explanation: "La première règle est la licéité du traitement : un traitement ne peut être mis en œuvre que s'il est fondé sur une des 6 conditions de licéité."
+            explanation: "La rentabilité n'est pas une des 8 règles fondamentales du RGPD."
           },
           {
-            question: "Que stipule la règle de minimisation des données ?",
+            question: "La minimisation impose :",
             options: [
-              "Collecter le maximum de données possibles",
-              "Seules les données strictement nécessaires peuvent être collectées",
-              "Garder les données le plus longtemps possible",
-              "Partager les données avec tous les partenaires"
-            ],
-            correct: 1,
-            explanation: "La minimisation impose de ne collecter que les données strictement nécessaires pour atteindre la finalité poursuivie."
-          },
-          {
-            question: "Selon les 8 règles d'or, les données sensibles :",
-            options: [
-              "Peuvent être collectées librement",
-              "Ne peuvent être collectées et traitées que dans certaines conditions",
-              "Sont interdites en toutes circonstances",
-              "Ne concernent que les entreprises privées"
-            ],
-            correct: 1,
-            explanation: "Les données sensibles bénéficient d'une protection particulière et ne peuvent être collectées que dans certaines conditions spécifiques."
-          },
-          {
-            question: "La règle de conservation limitée implique que :",
-            options: [
-              "Les données peuvent être gardées indéfiniment",
-              "Les données doivent être archivées, supprimées ou anonymisées dès que la finalité est atteinte",
-              "Seules les grandes entreprises sont concernées",
-              "La conservation est limitée à 5 ans maximum"
-            ],
-            correct: 1,
-            explanation: "Les données doivent être archivées, supprimées ou anonymisées dès que la finalité pour laquelle elles ont été collectées est atteinte."
-          },
-
-          // Questions sur la finalité du traitement
-          {
-            question: "La finalité du traitement doit être :",
-            options: ["Vague et générale", "Déterminée, explicite et légitime", "Secrète", "Optionnelle"],
-            correct: 1,
-            explanation: "La finalité doit être déterminée (objectif précis défini avant la mise en œuvre), explicite et légitime (conforme à la loi)."
-          },
-          {
-            question: "Que signifie l'interdiction de collecte 'à toutes fins utiles' ?",
-            options: [
-              "On peut collecter sans objectif précis",
-              "Il est interdit de collecter des données sans objectif précis",
-              "On peut utiliser les données pour n'importe quoi",
-              "Seules les fins commerciales sont autorisées"
-            ],
-            correct: 1,
-            explanation: "Il est interdit de collecter des données sans avoir défini précisément l'objectif poursuivi par cette collecte."
-          },
-          {
-            question: "Quel exemple illustre un détournement de finalité ?",
-            options: [
-              "Utiliser des fichiers scolaires pour communication politique",
-              "Gérer la paie des employés",
-              "Calculer l'impôt sur le revenu",
-              "Livrer un produit acheté en ligne"
+              "Données nécessaires uniquement",
+              "Maximum de données pour anticiper",  
+              "Toutes données disponibles",
+              "Données publiques seulement"
             ],
             correct: 0,
-            explanation: "Utiliser des fichiers scolaires à des fins politiques constitue un détournement car ce n'est pas la finalité initiale de ces fichiers."
+            explanation: "La minimisation impose de ne collecter que les données strictement nécessaires pour la finalité."
+          },
+          
+          // Révisions Module 1 - Histoire et évolution
+          {
+            question: "En quelle année a été créée la CNIL ?",
+            options: ["1978", "1973", "1995", "2018"],
+            correct: 0,
+            explanation: "La CNIL a été créée en 1978, à la suite du projet SAFARI de 1973."
           },
           {
-            question: "Les finalités spécifiquement autorisées par le RGPD comme compatibles sont :",
+            question: "Quel projet a déclenché la création de la CNIL ?",
+            options: ["PRISM", "SAFARI", "ECHELON", "HADOPI"],
+            correct: 1,
+            explanation: "Le projet SAFARI (1973) visait l'interconnexion de fichiers administratifs et a suscité de fortes controverses."
+          },
+          {
+            question: "Le RGPD s'applique depuis :",
+            options: ["2016", "2018", "2020", "2017"],
+            correct: 1,
+            explanation: "Le RGPD est entré en application le 25 mai 2018 dans toute l'UE."
+          },
+          {
+            question: "Que signifie RGPD ?",
             options: [
-              "Marketing, publicité, prospection",
-              "Fins archivistiques, recherche scientifique/historique, statistiques",
-              "Revente de données, location de fichiers",
-              "Contrôle des employés, surveillance permanente"
+              "Règlement Général sur la Protection des Données",
+              "Règlement Général de la Police des Données",
+              "Réglementation Générale des Procédures Digitales",
+              "Référentiel Général pour la Protection Digitale"
+            ],
+            correct: 0,
+            explanation: "RGPD signifie Règlement Général sur la Protection des Données (GDPR en anglais)."
+          },
+          {
+            question: "CNIL signifie :",
+            options: [
+              "Commission Nationale de l'Informatique et des Libertés",
+              "Comité National de l'Informatique et des Libertés",
+              "Conseil National de l'Information et des Libertés",
+              "Centre National de l'Informatique Légale"
+            ],
+            correct: 0,
+            explanation: "CNIL signifie Commission Nationale de l'Informatique et des Libertés."
+          },
+          {
+            question: "Une donnée personnelle concerne :",
+            options: [
+              "Uniquement le nom et prénom",
+              "Toute information sur une personne identifiée ou identifiable",
+              "Seulement les données publiques",
+              "Les coordonnées professionnelles"
             ],
             correct: 1,
-            explanation: "Le RGPD prévoit 3 finalités compatibles : archivistique dans l'intérêt public, recherche scientifique/historique, et statistiques."
+            explanation: "C'est la définition d'une donnée à caractère personnel selon l'art. 4 RGPD."
+          },
+          {
+            question: "Le critère territorial du RGPD repose sur :",
+            options: ["Établissement et ciblage", "Nationalité et résidence", "Chiffre d'affaires", "Nombre d'employés"],
+            correct: 0,
+            explanation: "Le RGPD s'applique si l'organisme est établi dans l'UE ou cible des personnes s'y trouvant."
           },
 
-          // Questions sur la licéité du traitement
+          // Questions sur la finalité - format court
           {
-            question: "Combien y a-t-il de conditions de licéité dans le RGPD ?",
-            options: ["4 conditions", "5 conditions", "6 conditions", "8 conditions"],
-            correct: 2,
-            explanation: "L'article 6-1 du RGPD définit 6 conditions de licéité possibles pour fonder un traitement de données personnelles."
+            question: "La finalité doit être :",
+            options: ["Déterminée et explicite", "Vague et flexible", "Secrète", "Commerciale"],
+            correct: 0,
+            explanation: "La finalité doit être déterminée (objectif précis défini avant) et explicite."
+          },
+          {
+            question: "Collecter 'à toutes fins utiles' est :",
+            options: ["Recommandé", "Interdit", "Obligatoire", "Facultatif"],
+            correct: 1,
+            explanation: "Il est interdit de collecter des données sans objectif précis défini à l'avance."
+          },
+          {
+            question: "Un détournement de finalité consiste à :",
+            options: [
+              "Utiliser les données pour un usage non prévu initialement",
+              "Améliorer la qualité des données",
+              "Sécuriser les données",
+              "Informer les personnes"
+            ],
+            correct: 0,
+            explanation: "Le détournement utilise les données pour un objectif différent de celui annoncé initialement."
+          },
+
+          // Questions sur les 6 conditions de licéité
+          {
+            question: "Combien existe-t-il de conditions de licéité ?",
+            options: ["6", "8", "4", "10"],
+            correct: 0,
+            explanation: "L'article 6-1 du RGPD définit exactement 6 conditions de licéité."
           },
           {
             question: "Le consentement doit être :",
             options: [
-              "Libre, spécifique, éclairé et univoque",
-              "Simple et rapide à obtenir",
-              "Implicite et présumé",
-              "Permanent et irrévocable"
+              "Libre, spécifique, éclairé, univoque",
+              "Rapide et simple",
+              "Implicite",
+              "Permanent"
             ],
             correct: 0,
-            explanation: "Le consentement valide doit réunir ces 4 caractéristiques obligatoires selon le RGPD."
+            explanation: "Le consentement valide doit réunir ces 4 caractéristiques obligatoires."
           },
           {
-            question: "En France, à partir de quel âge un mineur peut-il consentir seul pour les services de société d'information ?",
-            options: ["13 ans", "15 ans", "16 ans", "18 ans"],
-            correct: 1,
-            explanation: "En France, les enfants de 15 ans ou plus peuvent consentir eux-mêmes pour les services de la société d'information."
+            question: "L'âge du consentement numérique en France :",
+            options: ["15 ans", "13 ans", "16 ans", "18 ans"],
+            correct: 0,
+            explanation: "En France, les enfants de 15 ans ou plus peuvent consentir seuls pour les services numériques."
           },
           {
-            question: "La nécessité contractuelle concerne :",
-            options: [
-              "Uniquement les contrats de travail",
-              "L'exécution d'un contrat ou les mesures précontractuelles",
-              "Tous les documents signés",
-              "Les factures et devis"
-            ],
+            question: "Laquelle N'EST PAS une condition de licéité ?",
+            options: ["Consentement", "Rentabilité", "Contrat", "Obligation légale"],
             correct: 1,
-            explanation: "Cette base légale couvre l'exécution d'un contrat auquel la personne est partie ou les mesures précontractuelles prises à sa demande."
-          },
-          {
-            question: "La sauvegarde des intérêts vitaux s'applique :",
-            options: [
-              "À tous les traitements médicaux",
-              "Uniquement en situations d'urgence vitale",
-              "Aux données de santé en général",
-              "Aux urgences et catastrophes"
-            ],
-            correct: 1,
-            explanation: "Cette base juridique est strictement réservée aux situations de menace pour la vie, quand la personne ne peut exprimer son consentement."
+            explanation: "La rentabilité n'est pas une des 6 conditions de licéité du RGPD."
           },
           {
             question: "L'intérêt légitime nécessite :",
             options: [
-              "L'accord de la CNIL",
-              "Un test de proportionnalité obligatoire",
-              "L'autorisation de la personne concernée",
-              "Un contrat spécifique"
+              "Test de proportionnalité",
+              "Autorisation CNIL",
+              "Consentement explicite",
+              "Contrat signé"
             ],
-            correct: 1,
-            explanation: "L'intérêt légitime impose une mise en balance entre les intérêts du responsable et les droits de la personne concernée."
+            correct: 0,
+            explanation: "L'intérêt légitime impose de peser les intérêts du responsable contre les droits des personnes."
           },
 
-          // Questions sur la minimisation des données
+          // Questions minimisation - format court
           {
-            question: "Le principe de minimisation signifie que les données doivent être :",
-            options: [
-              "Nombreuses et variées",
-              "Adéquates, pertinentes et limitées",
-              "Collectées à titre préventif",
-              "Gardées le plus longtemps possible"
-            ],
-            correct: 1,
-            explanation: "L'article 5-1 du RGPD impose que les données soient adéquates, pertinentes et limitées au nécessaire."
+            question: "Les données doivent être :",
+            options: ["Adéquates et pertinentes", "Nombreuses et variées", "Préventives", "Permanentes"],
+            correct: 0,
+            explanation: "L'article 5-1 impose que les données soient adéquates, pertinentes et limitées."
           },
           {
-            question: "Parmi ces pratiques, laquelle respecte le principe de minimisation ?",
+            question: "Collecter la date de naissance pour vérifier la majorité :",
             options: [
-              "Collecter le numéro de sécurité sociale pour l'envoi d'une newsletter",
-              "Demander la date de naissance complète pour vérifier la majorité",
-              "Collecter seulement la tranche d'âge si la date précise n'est pas utile",
-              "Garder toutes les données 'au cas où'"
-            ],
-            correct: 2,
-            explanation: "Si la date de naissance précise n'est pas nécessaire, il faut privilégier la collecte de la tranche d'âge seulement."
-          },
-          {
-            question: "En vidéosurveillance, le principe de minimisation impose :",
-            options: [
-              "De filmer tous les espaces de l'entreprise",
-              "De choisir le nombre de caméras et zones selon les besoins légitimes de sécurité",
-              "D'enregistrer en permanence tous les employés",
-              "De filmer aussi les espaces privés"
+              "Est proportionné",
+              "Doit être remplacé par la tranche d'âge si possible",
+              "Est obligatoire",
+              "Est interdit"
             ],
             correct: 1,
-            explanation: "Le nombre de caméras, leurs caractéristiques et les zones filmées doivent être proportionnés aux besoins de sécurité."
+            explanation: "Si la date précise n'est pas nécessaire, privilégier la tranche d'âge respecte mieux la minimisation."
           },
           {
-            question: "Quelle pratique est recommandée pour respecter la minimisation ?",
+            question: "En vidéosurveillance, il est interdit de filmer :",
             options: [
-              "Multiplier les zones de commentaires libres",
-              "Privilégier les menus déroulants aux commentaires libres",
-              "Collecter toutes les données disponibles",
-              "Ne jamais supprimer de données"
+              "Les toilettes",
+              "Les entrées",
+              "Les sorties",
+              "Les zones de stockage"
             ],
-            correct: 1,
-            explanation: "Les menus déroulants permettent de limiter et contrôler les données collectées, contrairement aux commentaires libres."
+            correct: 0,
+            explanation: "Filmer les toilettes viole le principe de minimisation et le respect de la vie privée."
           },
 
-          // Questions sur les données sensibles
+          // Questions données sensibles - format court
           {
-            question: "Combien de catégories de données sensibles définit l'article 9-1 du RGPD ?",
-            options: ["6 catégories", "8 catégories", "9 catégories", "10 catégories"],
-            correct: 1,
-            explanation: "L'article 9-1 définit 8 catégories de données sensibles nécessitant une protection particulière."
+            question: "Combien y a-t-il de catégories de données sensibles ?",
+            options: ["8", "6", "10", "5"],
+            correct: 0,
+            explanation: "L'article 9-1 définit 8 catégories de données sensibles."
           },
           {
-            question: "Les données génétiques et biométriques sont :",
-            options: [
-              "Des données personnelles classiques",
-              "Des données sensibles",
-              "Des données publiques",
-              "Des données techniques"
-            ],
-            correct: 1,
-            explanation: "Les données génétiques et biométriques (aux fins d'identification) font partie des données sensibles selon le RGPD."
+            question: "Les données génétiques sont :",
+            options: ["Sensibles", "Publiques", "Techniques", "Commerciales"],
+            correct: 0,
+            explanation: "Les données génétiques font partie des données sensibles selon l'article 9-1."
           },
           {
             question: "Pour traiter des données sensibles, il faut :",
             options: [
+              "Base légale + exception art. 9-2",
               "Seulement une base légale",
-              "Seulement une exception de l'article 9-2",
-              "Une base légale ET une exception de l'article 9-2",
-              "L'autorisation de la CNIL"
+              "Seulement le consentement",
+              "Autorisation CNIL"
             ],
-            correct: 2,
-            explanation: "Il faut justifier de deux éléments : une base légale (art. 6) ET une exception pour données sensibles (art. 9-2)."
+            correct: 0,
+            explanation: "Il faut cumuler une base légale (art. 6) ET une exception pour données sensibles (art. 9-2)."
           },
           {
-            question: "Le consentement pour les données sensibles doit être :",
-            options: ["Implicite", "Explicite", "Présumé", "Verbal"],
-            correct: 1,
-            explanation: "Le RGPD exige un consentement explicite pour le traitement des données sensibles, plus strict que le consentement classique."
-          },
-          {
-            question: "Qui peut traiter les données relatives aux condamnations pénales ?",
-            options: [
-              "Toutes les entreprises",
-              "Les juridictions, autorités publiques et personnes morales gérant un service public",
-              "Les assurances uniquement",
-              "Les banques uniquement"
-            ],
-            correct: 1,
-            explanation: "Ces données ne peuvent être traitées que par des organismes spécifiquement autorisés, principalement du secteur public."
+            question: "Le consentement pour données sensibles doit être :",
+            options: ["Explicite", "Implicite", "Oral", "Présumé"],
+            correct: 0,
+            explanation: "Le RGPD exige un consentement explicite pour les données sensibles."
           },
 
-          // Questions sur le NIR
+          // Questions NIR
           {
-            question: "Que signifie l'acronyme NIR ?",
+            question: "NIR signifie :",
             options: [
-              "Numéro d'Identité Résidentielle",
               "Numéro d'Inscription au Répertoire",
+              "Numéro d'Identité Résidentielle",
               "Numéro d'Information Recensement",
               "Numéro d'Identité Référentiel"
             ],
-            correct: 1,
-            explanation: "NIR signifie Numéro d'Inscription au Répertoire, plus communément appelé numéro de sécurité sociale."
+            correct: 0,
+            explanation: "NIR = Numéro d'Inscription au Répertoire (numéro de sécurité sociale)."
           },
           {
-            question: "Le NIR peut être utilisé principalement dans le domaine :",
-            options: [
-              "Commercial et marketing",
-              "Santé-social-travail",
-              "Immobilier et finance",
-              "Education et formation"
-            ],
-            correct: 1,
-            explanation: "Le NIR est principalement utilisé dans la sphère santé-social-travail, ses usages étant strictement encadrés."
-          },
-          {
-            question: "Pour utiliser le NIR, un organisme doit :",
-            options: [
-              "Simplement respecter le RGPD",
-              "Être autorisé par un décret en Conseil d'État",
-              "Demander l'accord des personnes",
-              "Payer une redevance à l'INSEE"
-            ],
-            correct: 1,
-            explanation: "Les organismes habilités et les finalités d'usage du NIR sont déterminés par décret en Conseil d'État."
+            question: "L'usage du NIR est principalement autorisé pour :",
+            options: ["Santé-social-travail", "Commerce-marketing", "Immobilier-finance", "Education-formation"],
+            correct: 0,
+            explanation: "Le NIR est principalement autorisé dans la sphère santé-social-travail."
           },
 
-          // Questions sur la conservation limitée
+          // Questions conservation - format court
           {
-            question: "Le cycle de vie des données comprend combien de phases ?",
-            options: ["2 phases", "3 phases", "4 phases", "5 phases"],
-            correct: 1,
-            explanation: "Le cycle comprend 3 phases : conservation en base active, archivage intermédiaire, et archivage définitif."
+            question: "Le cycle de vie des données comprend :",
+            options: ["3 phases", "2 phases", "4 phases", "5 phases"],
+            correct: 0,
+            explanation: "Base active, archivage intermédiaire, archivage définitif = 3 phases."
           },
           {
-            question: "La phase d'archivage intermédiaire concerne :",
+            question: "L'archivage définitif se justifie par :",
             options: [
-              "Toutes les données après traitement",
-              "Les données conservées après satisfaction de l'objectif initial pour obligation légale ou intérêt administratif",
-              "Les données publiques uniquement",
-              "Les données historiques uniquement"
-            ],
-            correct: 1,
-            explanation: "L'archivage intermédiaire s'applique quand il existe une obligation légale ou un intérêt administratif justifiant une conservation plus longue."
-          },
-          {
-            question: "Les DUA (Durées d'Utilité Administrative) sont fixées par :",
-            options: [
-              "La CNIL",
-              "L'administration des Archives",
-              "Chaque organisme librement",
-              "Le RGPD directement"
-            ],
-            correct: 1,
-            explanation: "Pour le secteur public, les DUA sont fixées par l'administration des Archives qui guide la gestion du cycle de vie des documents."
-          },
-          {
-            question: "L'archivage définitif peut se justifier par :",
-            options: [
-              "La volonté de l'entreprise",
-              "L'intérêt public, historique, scientifique ou statistique",
-              "Les besoins commerciaux futurs",
-              "Les obligations fiscales"
-            ],
-            correct: 1,
-            explanation: "L'archivage définitif constitue une exception au principe de durée limitée, justifiée par des motifs d'intérêt supérieur."
-          },
-
-          // Questions sur la sécurité
-          {
-            question: "Les 3 principes fondamentaux de la sécurité sont :",
-            options: [
-              "Rapidité, efficacité, économie",
-              "Confidentialité, intégrité, disponibilité",
-              "Simplicité, robustesse, évolutivité",
-              "Transparence, proportionnalité, nécessité"
-            ],
-            correct: 1,
-            explanation: "La sécurité informatique repose sur la triade CIA : Confidentialité, Intégrité et Disponibilité des données."
-          },
-          {
-            question: "Les mesures de sécurité doivent être :",
-            options: [
-              "Identiques pour tous les traitements",
-              "Adaptées aux particularités du traitement et aux risques",
-              "Les plus coûteuses possible",
-              "Définies par la CNIL"
-            ],
-            correct: 1,
-            explanation: "L'article 32-1 impose des mesures adaptées au contexte, aux finalités et aux risques de chaque traitement spécifique."
-          },
-          {
-            question: "Parmi ces mesures, laquelle est organisationnelle ?",
-            options: [
-              "Chiffrement des données",
-              "Installation de caméras",
-              "Sensibilisation des utilisateurs",
-              "Mise à jour des antivirus"
-            ],
-            correct: 2,
-            explanation: "La sensibilisation du personnel relève des mesures organisationnelles, contrairement aux mesures techniques et physiques."
-          },
-
-          // Questions sur la transparence
-          {
-            question: "L'obligation d'information s'applique :",
-            options: [
-              "Seulement en cas de collecte directe",
-              "Seulement en cas de collecte indirecte",
-              "Dans les deux cas de collecte",
-              "Uniquement sur demande de la personne"
-            ],
-            correct: 2,
-            explanation: "Le RGPD impose une information dans tous les cas : collecte directe auprès de la personne ou collecte indirecte."
-          },
-          {
-            question: "En cas de collecte indirecte, le délai d'information est de :",
-            options: ["15 jours", "1 mois", "2 mois", "3 mois"],
-            correct: 1,
-            explanation: "Pour la collecte indirecte, l'information doit être donnée dans un délai raisonnable, sans dépasser un mois."
-          },
-          {
-            question: "L'information peut être dérogée si :",
-            options: [
-              "C'est trop compliqué à faire",
-              "La personne dispose déjà de ces informations",
-              "L'entreprise ne veut pas informer",
-              "Les données sont peu importantes"
-            ],
-            correct: 1,
-            explanation: "Une des dérogations prévues est que la personne dispose déjà de ces informations, mais cela doit être documenté."
-          },
-          {
-            question: "L'approche 'en plusieurs niveaux' pour l'information consiste à :",
-            options: [
-              "Donner toute l'information d'un coup",
-              "Mettre en avant les informations essentielles et offrir un accès simple aux autres",
-              "Cacher certaines informations",
-              "Envoyer les informations par courrier"
-            ],
-            correct: 1,
-            explanation: "Cette approche priorise les informations essentielles tout en donnant un accès facile aux informations complètes."
-          },
-
-          // Questions sur les droits des personnes
-          {
-            question: "Le RGPD distingue combien de catégories de droits ?",
-            options: [
-              "1 catégorie : les droits classiques",
-              "2 catégories : droits renforcés et nouveaux droits",
-              "3 catégories : individuels, collectifs, publics",
-              "4 catégories selon les types de données"
-            ],
-            correct: 1,
-            explanation: "Le RGPD distingue les droits renforcés (accès, rectification, opposition, effacement) et les nouveaux droits (portabilité, limitation, décisions automatisées)."
-          },
-          {
-            question: "Le droit d'accès permet :",
-            options: [
-              "Seulement de savoir si des données existent",
-              "De savoir si des données existent et d'en obtenir une copie",
-              "De modifier directement les données",
-              "De supprimer toutes les données"
-            ],
-            correct: 1,
-            explanation: "Le droit d'accès permet de savoir si des données nous concernent sont traitées ET d'obtenir leur communication dans un format compréhensible."
-          },
-          {
-            question: "Le droit de portabilité ne concerne que :",
-            options: [
-              "Toutes les données personnelles",
-              "Les données fournies par la personne et générées par son activité",
-              "Les données publiques",
-              "Les données de l'employeur"
-            ],
-            correct: 1,
-            explanation: "La portabilité couvre les données fournies par la personne et celles générées par son activité, mais exclut les données déduites ou dérivées."
-          },
-          {
-            question: "Le 'droit à l'oubli' correspond au :",
-            options: ["Droit d'accès", "Droit de rectification", "Droit à l'effacement", "Droit d'opposition"],
-            correct: 2,
-            explanation: "Le droit à l'effacement (article 17) est aussi appelé 'droit à l'oubli' et permet de demander la suppression des données dans certaines situations."
-          },
-          {
-            question: "Le droit à la limitation du traitement permet de :",
-            options: [
-              "Supprimer définitivement les données",
-              "'Geler' temporairement l'utilisation des données",
-              "Transférer les données à un concurrent",
-              "Modifier le responsable de traitement"
-            ],
-            correct: 1,
-            explanation: "La limitation permet de 'geler' l'utilisation des données pendant un délai, notamment lors de demandes de rectification ou d'opposition."
-          },
-
-          // Questions sur les transferts hors UE
-          {
-            question: "Le principe de la 'bulle de protection' signifie que :",
-            options: [
-              "Les données ne peuvent pas sortir d'Europe",
-              "La protection du RGPD doit suivre les données partout",
-              "Seules certaines données sont protégées",
-              "La protection s'arrête aux frontières"
-            ],
-            correct: 1,
-            explanation: "La bulle de protection implique que le niveau de protection équivalent au RGPD doit être maintenu même hors UE."
-          },
-          {
-            question: "Un pays 'adéquat' est un pays :",
-            options: [
-              "Membre de l'Union européenne",
-              "Reconnu par la Commission européenne comme offrant un niveau de protection équivalent",
-              "Ayant signé un accord commercial avec l'UE",
-              "Géographiquement proche de l'Europe"
-            ],
-            correct: 1,
-            explanation: "Les pays adéquats sont reconnus par décision de la Commission européenne comme offrant un niveau de protection équivalent à l'UE."
-          },
-          {
-            question: "Pour les pays non adéquats, les transferts nécessitent :",
-            options: [
-              "Une autorisation systématique",
-              "Des garanties appropriées ou des dérogations",
-              "L'accord de toutes les personnes concernées",
-              "Un accord gouvernemental"
-            ],
-            correct: 1,
-            explanation: "Les transferts vers pays non adéquats doivent être encadrés par des garanties appropriées ou relever de dérogations spécifiques."
-          },
-          {
-            question: "Les Clauses Contractuelles Types (CCT) sont :",
-            options: [
-              "Rédigées librement par les entreprises",
-              "Des modèles adoptés par la Commission européenne",
-              "Obligatoires pour tous les transferts",
-              "Réservées aux grandes entreprises"
-            ],
-            correct: 1,
-            explanation: "Les CCT sont des modèles de clauses standardisées adoptées par la Commission européenne pour encadrer les transferts."
-          },
-
-          // Questions sur les acronymes
-          {
-            question: "Que signifie DPO ?",
-            options: [
-              "Data Processing Officer",
-              "Data Protection Officer",
-              "Digital Privacy Officer",
-              "Data Policy Operator"
-            ],
-            correct: 1,
-            explanation: "DPO signifie Data Protection Officer, soit Délégué à la Protection des Données en français."
-          },
-          {
-            question: "En français, DPO se traduit par :",
-            options: [
-              "Directeur de la Protection des Données",
-              "Délégué à la Protection des Données", 
-              "Département de Protection des Données",
-              "Dispositif de Protection des Données"
-            ],
-            correct: 1,
-            explanation: "DPO se traduit en français par Délégué à la Protection des Données (DPD)."
-          },
-          {
-            question: "Que signifie l'acronyme BCR ?",
-            options: [
-              "Business Compliance Rules",
-              "Binding Corporate Rules",
-              "Basic Control Requirements",
-              "Business Control Regulations"
-            ],
-            correct: 1,
-            explanation: "BCR signifie Binding Corporate Rules, soit Règles d'entreprise contraignantes en français."
-          },
-          {
-            question: "Que signifient les Clauses Contractuelles Types (CCT) ?",
-            options: [
-              "Standard Contractual Clauses (SCC)",
-              "Corporate Contract Templates",
-              "Common Commercial Terms",
-              "Cross-border Contract Types"
+              "Intérêt public/historique/scientifique",
+              "Volonté de l'entreprise",
+              "Besoins commerciaux",
+              "Obligations fiscales"
             ],
             correct: 0,
-            explanation: "Les CCT correspondent aux Standard Contractual Clauses (SCC) en anglais, modèles de clauses pour encadrer les transferts."
+            explanation: "L'archivage définitif est une exception justifiée par l'intérêt supérieur."
           },
           {
-            question: "Dans quel article trouve-t-on les 6 conditions de licéité ?",
-            options: ["Article 5-1", "Article 6-1", "Article 7-1", "Article 9-1"],
-            correct: 1,
-            explanation: "L'article 6-1 du RGPD énumère les 6 conditions de licéité possibles pour fonder un traitement."
+            question: "Conservation vidéosurveillance (recommandation CNIL) :",
+            options: ["1 mois", "3 mois", "6 mois", "1 an"],
+            correct: 0,
+            explanation: "La CNIL recommande 1 mois maximum pour les images de vidéosurveillance."
           },
           {
-            question: "L'article 9 du RGPD traite :",
-            options: [
-              "Des conditions de licéité",
-              "Des données sensibles",
-              "Des droits des personnes",
-              "Des transferts internationaux"
-            ],
-            correct: 1,
-            explanation: "L'article 9 du RGPD définit les données sensibles et les conditions exceptionnelles permettant leur traitement."
+            question: "Conservation prospect (recommandation CNIL) :",
+            options: ["3 ans", "1 an", "5 ans", "2 ans"],
+            correct: 0,
+            explanation: "La CNIL recommande 3 ans pour les prospects, à compter du dernier contact."
           },
 
-          // Questions supplémentaires sur le contenu du module 2
+          // Questions sécurité - format court
           {
-            question: "Le profilage consiste à :",
-            options: [
-              "Créer des profils sur les réseaux sociaux",
-              "Utiliser les données pour analyser et prédire le comportement",
-              "Dessiner le portrait des clients",
-              "Classer les employés par catégories"
-            ],
-            correct: 1,
-            explanation: "Le profilage utilise les données personnelles pour analyser et prédire les performances, la situation financière, les préférences, etc."
+            question: "Les 3 piliers de la sécurité :",
+            options: ["CIA", "FBI", "NSA", "GPS"],
+            correct: 0,
+            explanation: "Confidentialité, Intégrité, Availabilité (Disponibilité) = CIA en sécurité."
           },
           {
-            question: "Une décision entièrement automatisée peut avoir lieu si :",
+            question: "Confidentialité signifie :",
             options: [
-              "L'algorithme est très performant",
-              "La personne a donné son consentement explicite",
-              "C'est plus rapide pour l'entreprise",
-              "Les données sont nombreuses"
+              "Données accessibles aux seules personnes autorisées",
+              "Données rapides d'accès",
+              "Données nombreuses",
+              "Données publiques"
             ],
-            correct: 1,
-            explanation: "Les décisions entièrement automatisées ne sont autorisées que dans 3 cas, dont le consentement explicite de la personne."
+            correct: 0,
+            explanation: "La confidentialité limite l'accès aux seules personnes autorisées."
           },
           {
-            question: "Pour les données de santé dans le cadre d'une recherche médicale, quelle base juridique utiliser ?",
-            options: [
-              "Consentement uniquement",
-              "Mission d'intérêt public + exception recherche scientifique",
-              "Intérêt légitime",
-              "Obligation légale"
-            ],
-            correct: 1,
-            explanation: "Il faut une base légale (mission d'intérêt public, art. 6-1.e) ET une exception pour données sensibles (recherche, art. 9-2.j)."
+            question: "Mesure organisationnelle :",
+            options: ["Sensibilisation du personnel", "Chiffrement", "Caméras", "Antivirus"],
+            correct: 0,
+            explanation: "La sensibilisation relève des mesures organisationnelles, contrairement aux mesures techniques/physiques."
+          },
+
+          // Questions transparence - format court
+          {
+            question: "Information obligatoire en cas de :",
+            options: ["Collecte directe et indirecte", "Collecte directe seulement", "Collecte indirecte seulement", "Demande de la personne"],
+            correct: 0,
+            explanation: "L'obligation d'information s'applique dans tous les cas de collecte."
           },
           {
-            question: "Les données biométriques sont sensibles :",
-            options: [
-              "Toujours",
-              "Jamais", 
-              "Seulement aux fins d'identifier une personne de manière unique",
-              "Seulement dans le secteur privé"
-            ],
-            correct: 2,
-            explanation: "Les données biométriques ne sont sensibles que lorsqu'elles sont traitées aux fins d'identifier une personne physique de manière unique."
+            question: "Délai d'information en collecte indirecte :",
+            options: ["1 mois", "15 jours", "2 mois", "3 mois"],
+            correct: 0,
+            explanation: "Délai d'un mois maximum pour informer en cas de collecte indirecte."
           },
+          {
+            question: "Approche 'en plusieurs niveaux' consiste à :",
+            options: [
+              "Prioriser infos essentielles + accès facile au reste",
+              "Tout donner d'un coup",
+              "Cacher certaines infos",
+              "Envoyer par courrier"
+            ],
+            correct: 0,
+            explanation: "Cette approche met en avant l'essentiel tout en donnant accès facile au complet."
+          },
+
+          // Questions droits des personnes - format court
+          {
+            question: "Nouveaux droits du RGPD :",
+            options: ["Portabilité et limitation", "Accès et rectification", "Opposition et effacement", "Information et transparence"],
+            correct: 0,
+            explanation: "Portabilité et limitation du traitement sont les principaux nouveaux droits RGPD."
+          },
+          {
+            question: "Droit à l'oubli = :",
+            options: ["Droit à l'effacement", "Droit d'accès", "Droit de rectification", "Droit d'opposition"],
+            correct: 0,
+            explanation: "Le 'droit à l'oubli' correspond au droit à l'effacement (article 17)."
+          },
+          {
+            question: "Portabilité concerne :",
+            options: [
+              "Données fournies + générées par activité",
+              "Toutes les données",
+              "Données publiques seulement",
+              "Données de l'employeur"
+            ],
+            correct: 0,
+            explanation: "La portabilité couvre les données fournies et générées, mais exclut les données déduites."
+          },
+          {
+            question: "Limitation du traitement permet de :",
+            options: ["Geler temporairement l'usage", "Supprimer définitivement", "Transférer à un concurrent", "Changer de responsable"],
+            correct: 0,
+            explanation: "La limitation 'gèle' temporairement l'utilisation des données."
+          },
+
+          // Questions transferts - format court
+          {
+            question: "Principe 'bulle de protection' :",
+            options: [
+              "Protection RGPD suit les données partout",
+              "Données ne sortent jamais d'Europe",
+              "Certaines données protégées seulement",
+              "Protection s'arrête aux frontières"
+            ],
+            correct: 0,
+            explanation: "La bulle implique que la protection équivalente au RGPD doit être maintenue hors UE."
+          },
+          {
+            question: "Pays 'adéquat' :",
+            options: [
+              "Reconnu par Commission européenne",
+              "Membre UE seulement",
+              "Accord commercial avec UE",
+              "Proche géographiquement"
+            ],
+            correct: 0,
+            explanation: "Les pays adéquats sont reconnus par la Commission européenne comme offrant protection équivalente."
+          },
+          {
+            question: "CCT signifie :",
+            options: ["Clauses Contractuelles Types", "Centre de Contrôle Technique", "Contrat Commercial Type", "Code de Conduite Technique"],
+            correct: 0,
+            explanation: "CCT = Clauses Contractuelles Types (Standard Contractual Clauses en anglais)."
+          },
+
+          // Questions acronymes - format court
+          {
+            question: "DPO :",
+            options: ["Data Protection Officer", "Data Processing Officer", "Digital Privacy Officer", "Data Policy Operator"],
+            correct: 0,
+            explanation: "DPO = Data Protection Officer (Délégué à la Protection des Données)."
+          },
+          {
+            question: "EDPB en français :",
+            options: [
+              "Comité Européen de la Protection des Données",
+              "Commission Européenne de Protection des Données",
+              "Conseil Européen de la Politique Digitale",
+              "Centre Européen des Procédures Digitales"
+            ],
+            correct: 0,
+            explanation: "EDPB = European Data Protection Board = Comité Européen de la Protection des Données."
+          },
+          {
+            question: "BCR :",
+            options: ["Binding Corporate Rules", "Business Compliance Rules", "Basic Control Requirements", "Business Control Regulations"],
+            correct: 0,
+            explanation: "BCR = Binding Corporate Rules (Règles d'entreprise contraignantes)."
+          },
+          {
+            question: "Article 6-1 traite :",
+            options: ["Conditions de licéité", "Données sensibles", "Droits des personnes", "Transferts internationaux"],
+            correct: 0,
+            explanation: "L'article 6-1 énumère les 6 conditions de licéité du traitement."
+          },
+          {
+            question: "Article 9 concerne :",
+            options: ["Données sensibles", "Conditions de licéité", "Droits d'accès", "Transferts de données"],
+            correct: 0,
+            explanation: "L'article 9 définit les données sensibles et leurs conditions de traitement."
+          },
+
+          // Questions techniques avancées
+          {
+            question: "Profilage consiste à :",
+            options: [
+              "Analyser pour prédire le comportement",
+              "Créer des profils sociaux",
+              "Dessiner des portraits",
+              "Classer par catégories"
+            ],
+            correct: 0,
+            explanation: "Le profilage analyse les données pour prédire performances, préférences, comportements."
+          },
+          {
+            question: "Décision entièrement automatisée autorisée si :",
+            options: ["Consentement explicite", "Algorithme performant", "Plus rapide", "Données nombreuses"],
+            correct: 0,
+            explanation: "Parmi les exceptions, le consentement explicite de la personne est requis."
+          },
+          {
+            question: "Privacy by Design impose d'intégrer la protection :",
+            options: ["Dès la conception", "Après développement", "Lors des tests", "À la maintenance"],
+            correct: 0,
+            explanation: "Privacy by Design impose d'intégrer la protection dès la conception des systèmes."
+          },
+          {
+            question: "Violation de données : délai notification CNIL :",
+            options: ["72 heures", "24 heures", "1 semaine", "1 mois"],
+            correct: 0,
+            explanation: "Notification à l'autorité dans les 72 heures après avoir eu connaissance de la violation."
+          },
+          {
+            question: "PIA obligatoire pour :",
+            options: ["Traitements à risque élevé", "Tous traitements", "Données sensibles seulement", "Grandes entreprises seulement"],
+            correct: 0,
+            explanation: "L'analyse d'impact (PIA) est requise pour les traitements susceptibles d'engendrer un risque élevé."
+          },
+          {
+            question: "DPO obligatoire pour :",
+            options: [
+              "Organismes publics + suivi grande échelle",
+              "Toutes entreprises",
+              "Multinationales seulement",
+              "En cas de violation seulement"
+            ],
+            correct: 0,
+            explanation: "DPO obligatoire pour organismes publics et suivi régulier/systématique à grande échelle."
+          },
+          {
+            question: "Retrait du consentement doit être :",
+            options: [
+              "Aussi facile que le don initial",
+              "Seulement par écrit",
+              "Après 30 jours",
+              "Devant notaire"
+            ],
+            correct: 0,
+            explanation: "Le retrait doit être aussi simple que l'accord initial, et possible à tout moment."
+          },
+
+          // Révisions Module 1 - Concepts clés
+          {
+            question: "Exception domestique concerne :",
+            options: [
+              "Traitements strictement personnels",
+              "Toutes activités à domicile",
+              "Entreprises familiales",
+              "Télétravail"
+            ],
+            correct: 0,
+            explanation: "Les traitements strictement personnels sont hors champ RGPD (exception domestique)."
+          },
+          {
+            question: "Responsable de traitement :",
+            options: [
+              "Détermine finalités et moyens",
+              "Exécute pour le compte d'autrui",
+              "Contrôle la conformité",
+              "Sanctionne les manquements"
+            ],
+            correct: 0,
+            explanation: "Le responsable détermine les finalités et moyens ; le sous-traitant exécute pour son compte."
+          },
+          {
+            question: "CJUE garantit :",
+            options: [
+              "Application uniforme droit européen",
+              "Coordination autorités nationales",
+              "Gestion incidents cybersécurité",
+              "Remplacement de la CNIL"
+            ],
+            correct: 0,
+            explanation: "La CJUE assure l'interprétation et application uniformes du droit de l'UE."
+          },
+          {
+            question: "TPE/PME sont-elles concernées par le RGPD ?",
+            options: ["Oui", "Non", "Partiellement", "Selon le secteur"],
+            correct: 0,
+            explanation: "Le RGPD s'applique à toutes les organisations, quelle que soit leur taille."
+          },
+
+          // Questions supplémentaires variées
           {
             question: "La pseudonymisation est :",
             options: [
+              "Une mesure de sécurité recommandée",
               "Identique à l'anonymisation",
-              "Une mesure de sécurité recommandée par le RGPD",
               "Interdite par le RGPD",
-              "Obligatoire pour toutes les données"
+              "Obligatoire pour toutes données"
             ],
-            correct: 1,
-            explanation: "La pseudonymisation est citée à l'article 32 comme une mesure technique de sécurité appropriée recommandée."
+            correct: 0,
+            explanation: "La pseudonymisation est citée comme mesure de sécurité appropriée à l'article 32."
           },
           {
-            question: "Un sous-traitant peut :",
+            question: "Sous-traitant peut :",
             options: [
-              "Déterminer librement les finalités du traitement",
-              "Seulement traiter les données selon les instructions du responsable",
+              "Seulement traiter selon instructions du responsable",
+              "Déterminer librement les finalités",
               "Revendre les données à des tiers",
               "Modifier le contrat sans accord"
             ],
-            correct: 1,
-            explanation: "Le sous-traitant ne peut traiter les données que pour le compte et selon les instructions du responsable de traitement."
+            correct: 0,
+            explanation: "Le sous-traitant ne peut traiter que selon les instructions du responsable de traitement."
           },
           {
-            question: "La durée de conservation recommandée par la CNIL pour les images de vidéosurveillance est :",
-            options: ["1 semaine", "1 mois", "3 mois", "1 an"],
-            correct: 1,
-            explanation: "La CNIL recommande une conservation d'un mois maximum pour les images de vidéosurveillance."
-          },
-          {
-            question: "Pour un prospect (non-client), la CNIL recommande une conservation de :",
-            options: ["1 an", "2 ans", "3 ans", "5 ans"],
-            correct: 2,
-            explanation: "La CNIL recommande 3 ans de conservation pour les données relatives à un prospect, à compter du dernier contact."
-          },
-          {
-            question: "Le registre des activités de traitement doit contenir :",
+            question: "Codes de conduite sont :",
             options: [
-              "Seulement les traitements à risque",
-              "Tous les traitements de l'organisme",
-              "Seulement les traitements de données sensibles",
-              "Seulement les traitements automatisés"
+              "Outils d'autorégulation sectoriels approuvés",
+              "Obligatoires pour toutes entreprises",
+              "Sanctions de la CNIL",
+              "Formations obligatoires"
             ],
-            correct: 1,
-            explanation: "Le registre doit recenser tous les traitements de données personnelles mis en œuvre par l'organisme."
+            correct: 0,
+            explanation: "Les codes de conduite sont des outils d'autorégulation élaborés par les professionnels et approuvés par les autorités."
           },
           {
-            question: "La violation de données (data breach) doit être notifiée à la CNIL :",
-            options: ["Immédiatement", "Dans les 72 heures", "Dans la semaine", "Dans le mois"],
-            correct: 1,
-            explanation: "La notification à l'autorité de contrôle doit intervenir dans les 72 heures après avoir eu connaissance de la violation."
-          },
-          {
-            question: "Le principe 'Privacy by Design' signifie :",
+            question: "Certification RGPD permet :",
             options: [
-              "Créer des interfaces belles",
-              "Intégrer la protection des données dès la conception",
-              "Cacher les données aux utilisateurs",
-              "Utiliser des couleurs spécifiques"
+              "Démontrer conformité selon critères approuvés",
+              "Éviter tous contrôles CNIL",
+              "Traiter librement toutes données",
+              "Obtenir des subventions"
             ],
-            correct: 1,
-            explanation: "Privacy by Design impose d'intégrer la protection des données dès la conception des systèmes et processus."
+            correct: 0,
+            explanation: "La certification démontre que les traitements respectent le RGPD selon des critères approuvés."
           },
           {
-            question: "L'analyse d'impact (PIA) est obligatoire :",
+            question: "En cas de recours collectif, qui peut représenter les personnes ?",
             options: [
-              "Pour tous les traitements",
-              "Pour les traitements susceptibles d'engendrer un risque élevé",
-              "Seulement pour les données sensibles",
-              "Seulement pour les grandes entreprises"
-            ],
-            correct: 1,
-            explanation: "L'analyse d'impact relative à la protection des données est requise pour les traitements à risque élevé."
-          },
-          {
-            question: "La désignation d'un DPO est obligatoire :",
-            options: [
-              "Pour toutes les entreprises",
-              "Pour les organismes publics et certains traitements à grande échelle",
-              "Seulement pour les multinationales",
-              "Seulement en cas de violation"
-            ],
-            correct: 1,
-            explanation: "Le DPO est obligatoire pour les organismes publics et les organismes effectuant un suivi régulier et systématique à grande échelle."
-          },
-          {
-            question: "Le consentement peut être retiré :",
-            options: [
-              "Seulement par écrit",
-              "À tout moment et de manière aussi simple qu'il a été donné",
-              "Seulement après 30 jours",
-              "Uniquement devant notaire"
-            ],
-            correct: 1,
-            explanation: "Le retrait du consentement doit être aussi facile que son don initial, et possible à tout moment."
-          },
-          {
-            question: "Les codes de conduite sont :",
-            options: [
-              "Obligatoires pour toutes les entreprises",
-              "Des outils d'autorégulation sectoriels approuvés par les autorités",
-              "Des sanctions de la CNIL",
-              "Des formations obligatoires"
-            ],
-            correct: 1,
-            explanation: "Les codes de conduite sont des outils d'autorégulation élaborés par les professionnels et approuvés par les autorités de contrôle."
-          },
-          {
-            question: "La certification selon le RGPD permet :",
-            options: [
-              "D'éviter tous les contrôles CNIL",
-              "De démontrer la conformité selon des critères approuvés",
-              "De traiter librement toutes les données",
-              "D'obtenir des subventions"
-            ],
-            correct: 1,
-            explanation: "La certification permet de démontrer que les traitements respectent le RGPD selon des critères approuvés par l'autorité compétente."
-          },
-          {
-            question: "En cas de recours collectif (class action), qui peut représenter les personnes ?",
-            options: [
+              "Organisme à but non lucratif mandaté",
               "N'importe quel avocat",
               "Seulement les personnes elles-mêmes",
-              "Un organisme à but non lucratif mandaté",
               "Seulement la CNIL"
             ],
-            correct: 2,
+            correct: 0,
             explanation: "Le RGPD permet aux organismes à but non lucratif de représenter des personnes dans des recours collectifs, sous mandat."
-          }
+          },
+          {
+            question: "Sanction maximale RGPD :",
+            options: [
+              "4% du CA mondial ou 20M€",
+              "2% du CA mondial ou 10M€",
+              "1% du CA mondial ou 5M€",
+              "300 000€ et 5 ans prison"
+            ],
+            correct: 0,
+            explanation: "La sanction administrative maximale du RGPD est de 4% du chiffre d'affaires annuel mondial ou 20 millions d'euros."
+          },
+          {
+            question: "Registre des traitements doit contenir :",
+            options: [
+              "Tous les traitements de l'organisme",
+              "Seulement traitements à risque",
+              "Seulement données sensibles",
+              "Seulement traitements automatisés"
+            ],
+            correct: 0,
+            explanation: "Le registre doit recenser tous les traitements de données personnelles mis en œuvre par l'organisme."
+          },
         ];
-
-        // état
-        let poolQuestions = [];      
-        let selectedQuestions = [];  
-        let currentQuestionIndex = 0;
-        let userAnswers = {};
-
-        function buildPool(all) {
-            const pool = shuffle(all).slice(0, Math.min(MAX_POOL_SIZE, all.length));
-            const badge = document.getElementById("shuffleBadge");
-            badge.textContent = `15 questions aléatoires parmi ${pool.length} disponibles`;
-            return pool;
-        }
-
-        function selectQuizQuestions(pool) {
-            const s = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
-            return s.map((q) => {
-                const correctAnswer = q.options[q.correct];
-                const shuffledOptions = shuffle(q.options);
-                const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
-                return { ...q, options: shuffledOptions, correct: newCorrectIndex };
-            });
-        }
-
-        function initQuiz() {
-            poolQuestions = buildPool(questions);
-            selectedQuestions = selectQuizQuestions(poolQuestions);
-            currentQuestionIndex = 0;
-            userAnswers = {};
-            showQuestion();
-        }
-
-        function showQuestion() {
-            const q = selectedQuestions[currentQuestionIndex];
-            document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
-            document.getElementById("questionText").textContent = capitalizeStart(q.question);
-            document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
-
-            const container = document.getElementById("optionsContainer");
-            container.innerHTML = "";
-            
-            const hasAlreadyAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
-            const userAnswer = userAnswers[currentQuestionIndex];
-
-            q.options.forEach((opt, idx) => {
-                const div = document.createElement("div");
-                div.className = "option";
-                div.textContent = capitalizeStart(opt);
-                
-                if (hasAlreadyAnswered) {
-                    if (idx === userAnswer) div.classList.add("selected");
-                    if (idx === q.correct) div.classList.add("correct");
-                    else if (idx === userAnswer && idx !== q.correct) div.classList.add("incorrect");
-                } else {
-                    div.onclick = () => selectAnswer(idx);
-                }
-                
-                container.appendChild(div);
-            });
-
-            const exp = document.getElementById("explanation");
-            if (hasAlreadyAnswered) {
-                const prolog = userAnswer === q.correct ? "Correct." : "Incorrect.";
-                exp.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
-                exp.style.display = "block";
-            } else {
-                exp.style.display = "none";
-            }
-            
-            updateUI();
-        }
-        
-        function selectAnswer(optionIndex) {
-            const q = selectedQuestions[currentQuestionIndex];
-            userAnswers[currentQuestionIndex] = optionIndex;
-
-            const options = document.querySelectorAll(".option");
-            options.forEach((el, idx) => {
-                el.classList.remove("selected", "correct", "incorrect");
-                if (idx === optionIndex) el.classList.add("selected");
-                if (idx === q.correct) el.classList.add("correct");
-                else if (idx === optionIndex && idx !== q.correct) el.classList.add("incorrect");
-                el.onclick = null;
-            });
-
-            const explanation = document.getElementById("explanation");
-            const prolog = optionIndex === q.correct ? "Correct." : "Incorrect.";
-            explanation.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
-            explanation.style.display = "block";
-            updateUI();
-        }
-
-        function updateUI() {
-            const progress = ((currentQuestionIndex + 1) / selectedQuestions.length) * 100;
-            document.getElementById("progressBar").style.width = progress + "%";
-
-            document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
-            const hasAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
-            const isLast = currentQuestionIndex === selectedQuestions.length - 1;
-
-            if (isLast && hasAnswered) {
-                document.getElementById("nextBtn").style.display = "none";
-                document.getElementById("finishBtn").style.display = "inline-block";
-            } else {
-                document.getElementById("nextBtn").style.display = "inline-block";
-                document.getElementById("nextBtn").disabled = !hasAnswered;
-                document.getElementById("finishBtn").style.display = "none";
-            }
-        }
-
-        function nextQuestion() {
-            if (currentQuestionIndex < selectedQuestions.length - 1) {
-                currentQuestionIndex++;
-                showQuestion();
-            }
-        }
-        function prevQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                showQuestion();
-            }
-        }
-
-        function showResults() {
-            let score = 0;
-            for (let i = 0; i < selectedQuestions.length; i++) {
-                if (userAnswers[i] === selectedQuestions[i].correct) score++;
-            }
-
-            document.getElementById("quizSection").style.display = "none";
-            document.getElementById("resultsSection").style.display = "block";
-            document.getElementById("finalScore").textContent = `${score}/${selectedQuestions.length}`;
-
-            const pct = (score / selectedQuestions.length) * 100;
-            let message = "";
-            if (pct >= 90) message = "excellent. vous maîtrisez parfaitement le module 2 du RGPD.";
-            else if (pct >= 75) message = "très bien. quelques révisions sur les droits et obligations et ce sera parfait.";
-            else if (pct >= 60) message = "bien. continuez vos révisions pour consolider vos connaissances sur les droits des personnes.";
-            else message = "il faut encore réviser le module 2. reprenez le cours sur les droits et obligations.";
-
-            document.getElementById("scoreMessage").textContent = capitalizeStart(message);
-        }
-
-        function restart() {
-            document.getElementById("quizSection").style.display = "block";
-            document.getElementById("resultsSection").style.display = "none";
-            initQuiz();
-        }
-
-        // événements
-        document.getElementById("prevBtn").onclick = prevQuestion;
-        document.getElementById("nextBtn").onclick = nextQuestion;
-        document.getElementById("finishBtn").onclick = showResults;
-        document.getElementById("restartBtn").onclick = restart;
-
-        // démarrage
-        window.onload = initQuiz;
-    </script>
-</body>
-</html>
