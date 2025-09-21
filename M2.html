@@ -70,9 +70,9 @@
                     loadingScreen.classList.add('hidden');
                     setTimeout(() => {
                         loadingScreen.style.display = 'none';
-                    }, 1800);
+                    }, 500);
                 }
-            }, 700);
+            }, 1800);
         });
 
         // constantes de configuration
@@ -99,121 +99,34 @@
 
         // questions Module 2 + révisions Module 1
         const questions = [
-          // Questions sur les 8 règles d'or - diversifiées
           {
             question: "Combien y a-t-il de règles fondamentales du RGPD ?",
             options: ["8", "6", "10", "5"],
             correct: 0,
-            explanation: "Le RGPD repose sur 8 règles fondamentales qui constituent la base de la protection des données personnelles."
+            explanation: "Le RGPD repose sur 8 règles fondamentales."
           },
-          {
-            question: "Quelle règle n'appartient PAS aux 8 règles d'or ?",
-            options: ["Licéité", "Rentabilité", "Finalité", "Sécurité"],
-            correct: 1,
-            explanation: "La rentabilité n'est pas une des 8 règles fondamentales du RGPD."
-          },
-          {
-            question: "La minimisation impose :",
-            options: [
-              "Données nécessaires uniquement",
-              "Maximum de données pour anticiper",  
-              "Toutes données disponibles",
-              "Données publiques seulement"
-            ],
-            correct: 0,
-            explanation: "La minimisation impose de ne collecter que les données strictement nécessaires pour la finalité."
-          },
-          
-          // Révisions Module 1 - Histoire et évolution
           {
             question: "En quelle année a été créée la CNIL ?",
             options: ["1978", "1973", "1995", "2018"],
             correct: 0,
-            explanation: "La CNIL a été créée en 1978, à la suite du projet SAFARI de 1973."
-          },
-          {
-            question: "Quel projet a déclenché la création de la CNIL ?",
-            options: ["PRISM", "SAFARI", "ECHELON", "HADOPI"],
-            correct: 1,
-            explanation: "Le projet SAFARI (1973) visait l'interconnexion de fichiers administratifs et a suscité de fortes controverses."
-          },
-          {
-            question: "Le RGPD s'applique depuis :",
-            options: ["2016", "2018", "2020", "2017"],
-            correct: 1,
-            explanation: "Le RGPD est entré en application le 25 mai 2018 dans toute l'UE."
+            explanation: "La CNIL a été créée en 1978."
           },
           {
             question: "Que signifie RGPD ?",
             options: [
               "Règlement Général sur la Protection des Données",
               "Règlement Général de la Police des Données",
-              "Réglementation Générale des Procédures Digitales",
-              "Référentiel Général pour la Protection Digitale"
+              "Réglementation Générale des Procédures",
+              "Référentiel Général Protection"
             ],
             correct: 0,
-            explanation: "RGPD signifie Règlement Général sur la Protection des Données (GDPR en anglais)."
+            explanation: "RGPD = Règlement Général sur la Protection des Données."
           },
-          {
-            question: "CNIL signifie :",
-            options: [
-              "Commission Nationale de l'Informatique et des Libertés",
-              "Comité National de l'Informatique et des Libertés",
-              "Conseil National de l'Information et des Libertés",
-              "Centre National de l'Informatique Légale"
-            ],
-            correct: 0,
-            explanation: "CNIL signifie Commission Nationale de l'Informatique et des Libertés."
-          },
-          {
-            question: "Une donnée personnelle concerne :",
-            options: [
-              "Uniquement le nom et prénom",
-              "Toute information sur une personne identifiée ou identifiable",
-              "Seulement les données publiques",
-              "Les coordonnées professionnelles"
-            ],
-            correct: 1,
-            explanation: "C'est la définition d'une donnée à caractère personnel selon l'art. 4 RGPD."
-          },
-          {
-            question: "Le critère territorial du RGPD repose sur :",
-            options: ["Établissement et ciblage", "Nationalité et résidence", "Chiffre d'affaires", "Nombre d'employés"],
-            correct: 0,
-            explanation: "Le RGPD s'applique si l'organisme est établi dans l'UE ou cible des personnes s'y trouvant."
-          },
-
-          // Questions sur la finalité - format court
-          {
-            question: "La finalité doit être :",
-            options: ["Déterminée et explicite", "Vague et flexible", "Secrète", "Commerciale"],
-            correct: 0,
-            explanation: "La finalité doit être déterminée (objectif précis défini avant) et explicite."
-          },
-          {
-            question: "Collecter 'à toutes fins utiles' est :",
-            options: ["Recommandé", "Interdit", "Obligatoire", "Facultatif"],
-            correct: 1,
-            explanation: "Il est interdit de collecter des données sans objectif précis défini à l'avance."
-          },
-          {
-            question: "Un détournement de finalité consiste à :",
-            options: [
-              "Utiliser les données pour un usage non prévu initialement",
-              "Améliorer la qualité des données",
-              "Sécuriser les données",
-              "Informer les personnes"
-            ],
-            correct: 0,
-            explanation: "Le détournement utilise les données pour un objectif différent de celui annoncé initialement."
-          },
-
-          // Questions sur les 6 conditions de licéité
           {
             question: "Combien existe-t-il de conditions de licéité ?",
             options: ["6", "8", "4", "10"],
             correct: 0,
-            explanation: "L'article 6-1 du RGPD définit exactement 6 conditions de licéité."
+            explanation: "L'article 6-1 définit 6 conditions de licéité."
           },
           {
             question: "Le consentement doit être :",
@@ -224,63 +137,8 @@
               "Permanent"
             ],
             correct: 0,
-            explanation: "Le consentement valide doit réunir ces 4 caractéristiques obligatoires."
+            explanation: "Le consentement valide doit réunir ces 4 caractéristiques."
           },
-          {
-            question: "L'âge du consentement numérique en France :",
-            options: ["15 ans", "13 ans", "16 ans", "18 ans"],
-            correct: 0,
-            explanation: "En France, les enfants de 15 ans ou plus peuvent consentir seuls pour les services numériques."
-          },
-          {
-            question: "Laquelle N'EST PAS une condition de licéité ?",
-            options: ["Consentement", "Rentabilité", "Contrat", "Obligation légale"],
-            correct: 1,
-            explanation: "La rentabilité n'est pas une des 6 conditions de licéité du RGPD."
-          },
-          {
-            question: "L'intérêt légitime nécessite :",
-            options: [
-              "Test de proportionnalité",
-              "Autorisation CNIL",
-              "Consentement explicite",
-              "Contrat signé"
-            ],
-            correct: 0,
-            explanation: "L'intérêt légitime impose de peser les intérêts du responsable contre les droits des personnes."
-          },
-
-          // Questions minimisation - format court
-          {
-            question: "Les données doivent être :",
-            options: ["Adéquates et pertinentes", "Nombreuses et variées", "Préventives", "Permanentes"],
-            correct: 0,
-            explanation: "L'article 5-1 impose que les données soient adéquates, pertinentes et limitées."
-          },
-          {
-            question: "Collecter la date de naissance pour vérifier la majorité :",
-            options: [
-              "Est proportionné",
-              "Doit être remplacé par la tranche d'âge si possible",
-              "Est obligatoire",
-              "Est interdit"
-            ],
-            correct: 1,
-            explanation: "Si la date précise n'est pas nécessaire, privilégier la tranche d'âge respecte mieux la minimisation."
-          },
-          {
-            question: "En vidéosurveillance, il est interdit de filmer :",
-            options: [
-              "Les toilettes",
-              "Les entrées",
-              "Les sorties",
-              "Les zones de stockage"
-            ],
-            correct: 0,
-            explanation: "Filmer les toilettes viole le principe de minimisation et le respect de la vie privée."
-          },
-
-          // Questions données sensibles - format court
           {
             question: "Combien y a-t-il de catégories de données sensibles ?",
             options: ["8", "6", "10", "5"],
@@ -288,85 +146,178 @@
             explanation: "L'article 9-1 définit 8 catégories de données sensibles."
           },
           {
-            question: "Les données génétiques sont :",
-            options: ["Sensibles", "Publiques", "Techniques", "Commerciales"],
-            correct: 0,
-            explanation: "Les données génétiques font partie des données sensibles selon l'article 9-1."
-          },
-          {
-            question: "Pour traiter des données sensibles, il faut :",
-            options: [
-              "Base légale + exception art. 9-2",
-              "Seulement une base légale",
-              "Seulement le consentement",
-              "Autorisation CNIL"
-            ],
-            correct: 0,
-            explanation: "Il faut cumuler une base légale (art. 6) ET une exception pour données sensibles (art. 9-2)."
-          },
-          {
-            question: "Le consentement pour données sensibles doit être :",
-            options: ["Explicite", "Implicite", "Oral", "Présumé"],
-            correct: 0,
-            explanation: "Le RGPD exige un consentement explicite pour les données sensibles."
-          },
-
-          // Questions NIR
-          {
             question: "NIR signifie :",
             options: [
               "Numéro d'Inscription au Répertoire",
               "Numéro d'Identité Résidentielle",
-              "Numéro d'Information Recensement",
-              "Numéro d'Identité Référentiel"
+              "Numéro d'Information",
+              "Numéro Identité"
             ],
             correct: 0,
-            explanation: "NIR = Numéro d'Inscription au Répertoire (numéro de sécurité sociale)."
+            explanation: "NIR = Numéro d'Inscription au Répertoire."
           },
-          {
-            question: "L'usage du NIR est principalement autorisé pour :",
-            options: ["Santé-social-travail", "Commerce-marketing", "Immobilier-finance", "Education-formation"],
-            correct: 0,
-            explanation: "Le NIR est principalement autorisé dans la sphère santé-social-travail."
-          },
-
-          // Questions conservation - format court
           {
             question: "Le cycle de vie des données comprend :",
             options: ["3 phases", "2 phases", "4 phases", "5 phases"],
             correct: 0,
-            explanation: "Base active, archivage intermédiaire, archivage définitif = 3 phases."
+            explanation: "Base active, archivage intermédiaire, archivage définitif."
           },
-          {
-            question: "L'archivage définitif se justifie par :",
-            options: [
-              "Intérêt public/historique/scientifique",
-              "Volonté de l'entreprise",
-              "Besoins commerciaux",
-              "Obligations fiscales"
-            ],
-            correct: 0,
-            explanation: "L'archivage définitif est une exception justifiée par l'intérêt supérieur."
-          },
-          {
-            question: "Conservation vidéosurveillance (recommandation CNIL) :",
-            options: ["1 mois", "3 mois", "6 mois", "1 an"],
-            correct: 0,
-            explanation: "La CNIL recommande 1 mois maximum pour les images de vidéosurveillance."
-          },
-          {
-            question: "Conservation prospect (recommandation CNIL) :",
-            options: ["3 ans", "1 an", "5 ans", "2 ans"],
-            correct: 0,
-            explanation: "La CNIL recommande 3 ans pour les prospects, à compter du dernier contact."
-          },
-
-          // Questions sécurité - format court
           {
             question: "Les 3 piliers de la sécurité :",
             options: ["CIA", "FBI", "NSA", "GPS"],
             correct: 0,
-            explanation: "Confidentialité, Intégrité, Availabilité (Disponibilité) = CIA en sécurité."
+            explanation: "Confidentialité, Intégrité, Disponibilité."
+          },
+          {
+            question: "Information obligatoire en cas de :",
+            options: ["Collecte directe et indirecte", "Directe seulement", "Indirecte seulement", "Demande"],
+            correct: 0,
+            explanation: "Obligation dans tous les cas de collecte."
+          },
+          {
+            question: "Nouveaux droits du RGPD :",
+            options: ["Portabilité et limitation", "Accès et rectification", "Opposition", "Information"],
+            correct: 0,
+            explanation: "Portabilité et limitation sont les nouveaux droits."
+          },
+          {
+            question: "DPO signifie :",
+            options: ["Data Protection Officer", "Data Processing Officer", "Digital Privacy", "Data Policy"],
+            correct: 0,
+            explanation: "DPO = Data Protection Officer."
+          },
+          {
+            question: "Article 6-1 traite :",
+            options: ["Conditions de licéité", "Données sensibles", "Droits", "Transferts"],
+            correct: 0,
+            explanation: "L'article 6-1 énumère les conditions de licéité."
+          },
+          {
+            question: "Privacy by Design impose :",
+            options: ["Protection dès la conception", "Après développement", "Lors des tests", "Maintenance"],
+            correct: 0,
+            explanation: "Intégrer la protection dès la conception."
+          },
+          {
+            question: "Violation de données : délai notification :",
+            options: ["72 heures", "24 heures", "1 semaine", "1 mois"],
+            correct: 0,
+            explanation: "Notification dans les 72 heures."
+          },
+          {
+            question: "Exception domestique concerne :",
+            options: [
+              "Traitements strictement personnels",
+              "Activités à domicile",
+              "Entreprises familiales",
+              "Télétravail"
+            ],
+            correct: 0,
+            explanation: "Les traitements strictement personnels sont hors champ."
+          },
+          {
+            question: "CNIL signifie :",
+            options: [
+              "Commission Nationale de l'Informatique et des Libertés",
+              "Comité National",
+              "Conseil National",
+              "Centre National"
+            ],
+            correct: 0,
+            explanation: "Commission Nationale de l'Informatique et des Libertés."
+          },
+          {
+            question: "Quel projet a déclenché la création de la CNIL ?",
+            options: ["SAFARI", "PRISM", "ECHELON", "HADOPI"],
+            correct: 0,
+            explanation: "Le projet SAFARI (1973) a déclenché la création."
+          },
+          {
+            question: "Le RGPD s'applique depuis :",
+            options: ["2018", "2016", "2020", "2017"],
+            correct: 0,
+            explanation: "Application depuis le 25 mai 2018."
+          },
+          {
+            question: "La finalité doit être :",
+            options: ["Déterminée et explicite", "Vague", "Secrète", "Commerciale"],
+            correct: 0,
+            explanation: "Objectif précis défini avant la mise en œuvre."
+          },
+          {
+            question: "L'âge du consentement numérique en France :",
+            options: ["15 ans", "13 ans", "16 ans", "18 ans"],
+            correct: 0,
+            explanation: "15 ans pour les services numériques."
+          },
+          {
+            question: "Les données génétiques sont :",
+            options: ["Sensibles", "Publiques", "Techniques", "Commerciales"],
+            correct: 0,
+            explanation: "Données sensibles selon l'article 9-1."
+          },
+          {
+            question: "Conservation vidéosurveillance (CNIL) :",
+            options: ["1 mois", "3 mois", "6 mois", "1 an"],
+            correct: 0,
+            explanation: "Recommandation CNIL : 1 mois maximum."
+          },
+          {
+            question: "Délai information collecte indirecte :",
+            options: ["1 mois", "15 jours", "2 mois", "3 mois"],
+            correct: 0,
+            explanation: "Maximum 1 mois pour informer."
+          },
+          {
+            question: "Droit à l'oubli correspond au :",
+            options: ["Droit à l'effacement", "Droit d'accès", "Rectification", "Opposition"],
+            correct: 0,
+            explanation: "Droit à l'effacement = droit à l'oubli."
+          },
+          {
+            question: "CCT signifie :",
+            options: ["Clauses Contractuelles Types", "Centre Contrôle", "Contrat Commercial", "Code Conduite"],
+            correct: 0,
+            explanation: "Clauses Contractuelles Types pour les transferts."
+          },
+          {
+            question: "Profilage consiste à :",
+            options: [
+              "Analyser pour prédire le comportement",
+              "Créer des profils sociaux",
+              "Dessiner des portraits",
+              "Classer par catégories"
+            ],
+            correct: 0,
+            explanation: "Analyse des données pour prédire comportements."
+          },
+          {
+            question: "Sanction maximale RGPD :",
+            options: [
+              "4% du CA mondial ou 20M€",
+              "2% du CA mondial",
+              "1% du CA mondial",
+              "300 000€"
+            ],
+            correct: 0,
+            explanation: "Sanction administrative maximale du RGPD."
+          },
+          {
+            question: "BCR signifie :",
+            options: ["Binding Corporate Rules", "Business Compliance", "Basic Control", "Business Control"],
+            correct: 0,
+            explanation: "Règles d'entreprise contraignantes."
+          },
+          {
+            question: "Responsable de traitement :",
+            options: [
+              "Détermine finalités et moyens",
+              "Exécute pour le compte d'autrui",
+              "Contrôle la conformité",
+              "Sanctionne"
+            ],
+            correct: 0,
+            explanation: "Le responsable détermine finalités et moyens."
           },
           {
             question: "Confidentialité signifie :",
@@ -385,20 +336,6 @@
             correct: 0,
             explanation: "La sensibilisation relève des mesures organisationnelles, contrairement aux mesures techniques/physiques."
           },
-
-          // Questions transparence - format court
-          {
-            question: "Information obligatoire en cas de :",
-            options: ["Collecte directe et indirecte", "Collecte directe seulement", "Collecte indirecte seulement", "Demande de la personne"],
-            correct: 0,
-            explanation: "L'obligation d'information s'applique dans tous les cas de collecte."
-          },
-          {
-            question: "Délai d'information en collecte indirecte :",
-            options: ["1 mois", "15 jours", "2 mois", "3 mois"],
-            correct: 0,
-            explanation: "Délai d'un mois maximum pour informer en cas de collecte indirecte."
-          },
           {
             question: "Approche 'en plusieurs niveaux' consiste à :",
             options: [
@@ -409,20 +346,6 @@
             ],
             correct: 0,
             explanation: "Cette approche met en avant l'essentiel tout en donnant accès facile au complet."
-          },
-
-          // Questions droits des personnes - format court
-          {
-            question: "Nouveaux droits du RGPD :",
-            options: ["Portabilité et limitation", "Accès et rectification", "Opposition et effacement", "Information et transparence"],
-            correct: 0,
-            explanation: "Portabilité et limitation du traitement sont les principaux nouveaux droits RGPD."
-          },
-          {
-            question: "Droit à l'oubli = :",
-            options: ["Droit à l'effacement", "Droit d'accès", "Droit de rectification", "Droit d'opposition"],
-            correct: 0,
-            explanation: "Le 'droit à l'oubli' correspond au droit à l'effacement (article 17)."
           },
           {
             question: "Portabilité concerne :",
@@ -441,8 +364,6 @@
             correct: 0,
             explanation: "La limitation 'gèle' temporairement l'utilisation des données."
           },
-
-          // Questions transferts - format court
           {
             question: "Principe 'bulle de protection' :",
             options: [
@@ -466,20 +387,6 @@
             explanation: "Les pays adéquats sont reconnus par la Commission européenne comme offrant protection équivalente."
           },
           {
-            question: "CCT signifie :",
-            options: ["Clauses Contractuelles Types", "Centre de Contrôle Technique", "Contrat Commercial Type", "Code de Conduite Technique"],
-            correct: 0,
-            explanation: "CCT = Clauses Contractuelles Types (Standard Contractual Clauses en anglais)."
-          },
-
-          // Questions acronymes - format court
-          {
-            question: "DPO :",
-            options: ["Data Protection Officer", "Data Processing Officer", "Digital Privacy Officer", "Data Policy Operator"],
-            correct: 0,
-            explanation: "DPO = Data Protection Officer (Délégué à la Protection des Données)."
-          },
-          {
             question: "EDPB en français :",
             options: [
               "Comité Européen de la Protection des Données",
@@ -491,53 +398,16 @@
             explanation: "EDPB = European Data Protection Board = Comité Européen de la Protection des Données."
           },
           {
-            question: "BCR :",
-            options: ["Binding Corporate Rules", "Business Compliance Rules", "Basic Control Requirements", "Business Control Regulations"],
-            correct: 0,
-            explanation: "BCR = Binding Corporate Rules (Règles d'entreprise contraignantes)."
-          },
-          {
-            question: "Article 6-1 traite :",
-            options: ["Conditions de licéité", "Données sensibles", "Droits des personnes", "Transferts internationaux"],
-            correct: 0,
-            explanation: "L'article 6-1 énumère les 6 conditions de licéité du traitement."
-          },
-          {
             question: "Article 9 concerne :",
             options: ["Données sensibles", "Conditions de licéité", "Droits d'accès", "Transferts de données"],
             correct: 0,
             explanation: "L'article 9 définit les données sensibles et leurs conditions de traitement."
-          },
-
-          // Questions techniques avancées
-          {
-            question: "Profilage consiste à :",
-            options: [
-              "Analyser pour prédire le comportement",
-              "Créer des profils sociaux",
-              "Dessiner des portraits",
-              "Classer par catégories"
-            ],
-            correct: 0,
-            explanation: "Le profilage analyse les données pour prédire performances, préférences, comportements."
           },
           {
             question: "Décision entièrement automatisée autorisée si :",
             options: ["Consentement explicite", "Algorithme performant", "Plus rapide", "Données nombreuses"],
             correct: 0,
             explanation: "Parmi les exceptions, le consentement explicite de la personne est requis."
-          },
-          {
-            question: "Privacy by Design impose d'intégrer la protection :",
-            options: ["Dès la conception", "Après développement", "Lors des tests", "À la maintenance"],
-            correct: 0,
-            explanation: "Privacy by Design impose d'intégrer la protection dès la conception des systèmes."
-          },
-          {
-            question: "Violation de données : délai notification CNIL :",
-            options: ["72 heures", "24 heures", "1 semaine", "1 mois"],
-            correct: 0,
-            explanation: "Notification à l'autorité dans les 72 heures après avoir eu connaissance de la violation."
           },
           {
             question: "PIA obligatoire pour :",
@@ -567,30 +437,6 @@
             correct: 0,
             explanation: "Le retrait doit être aussi simple que l'accord initial, et possible à tout moment."
           },
-
-          // Révisions Module 1 - Concepts clés
-          {
-            question: "Exception domestique concerne :",
-            options: [
-              "Traitements strictement personnels",
-              "Toutes activités à domicile",
-              "Entreprises familiales",
-              "Télétravail"
-            ],
-            correct: 0,
-            explanation: "Les traitements strictement personnels sont hors champ RGPD (exception domestique)."
-          },
-          {
-            question: "Responsable de traitement :",
-            options: [
-              "Détermine finalités et moyens",
-              "Exécute pour le compte d'autrui",
-              "Contrôle la conformité",
-              "Sanctionne les manquements"
-            ],
-            correct: 0,
-            explanation: "Le responsable détermine les finalités et moyens ; le sous-traitant exécute pour son compte."
-          },
           {
             question: "CJUE garantit :",
             options: [
@@ -608,8 +454,6 @@
             correct: 0,
             explanation: "Le RGPD s'applique à toutes les organisations, quelle que soit leur taille."
           },
-
-          // Questions supplémentaires variées
           {
             question: "La pseudonymisation est :",
             options: [
@@ -666,17 +510,6 @@
             explanation: "Le RGPD permet aux organismes à but non lucratif de représenter des personnes dans des recours collectifs, sous mandat."
           },
           {
-            question: "Sanction maximale RGPD :",
-            options: [
-              "4% du CA mondial ou 20M€",
-              "2% du CA mondial ou 10M€",
-              "1% du CA mondial ou 5M€",
-              "300 000€ et 5 ans prison"
-            ],
-            correct: 0,
-            explanation: "La sanction administrative maximale du RGPD est de 4% du chiffre d'affaires annuel mondial ou 20 millions d'euros."
-          },
-          {
             question: "Registre des traitements doit contenir :",
             options: [
               "Tous les traitements de l'organisme",
@@ -686,5 +519,199 @@
             ],
             correct: 0,
             explanation: "Le registre doit recenser tous les traitements de données personnelles mis en œuvre par l'organisme."
-          },
+          }
         ];
+
+        // état
+        let poolQuestions = [];      
+        let selectedQuestions = [];  
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        function buildPool(all) {
+            try {
+                const pool = shuffle(all).slice(0, Math.min(MAX_POOL_SIZE, all.length));
+                const badge = document.getElementById("shuffleBadge");
+                if (badge) {
+                    badge.textContent = `15 questions aléatoires parmi ${pool.length} disponibles`;
+                }
+                return pool;
+            } catch (error) {
+                console.error("Erreur buildPool:", error);
+                return all.slice(0, 15);
+            }
+        }
+
+        function selectQuizQuestions(pool) {
+            try {
+                const s = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+                return s.map((q) => {
+                    const correctAnswer = q.options[q.correct];
+                    const shuffledOptions = shuffle(q.options);
+                    const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
+                    return { ...q, options: shuffledOptions, correct: newCorrectIndex };
+                });
+            } catch (error) {
+                console.error("Erreur selectQuizQuestions:", error);
+                return pool.slice(0, QUIZ_SIZE);
+            }
+        }
+
+        function initQuiz() {
+            try {
+                poolQuestions = buildPool(questions);
+                selectedQuestions = selectQuizQuestions(poolQuestions);
+                currentQuestionIndex = 0;
+                userAnswers = {};
+                showQuestion();
+            } catch (error) {
+                console.error("Erreur initQuiz:", error);
+                document.getElementById("questionText").textContent = "Erreur de chargement du quiz";
+            }
+        }
+
+        function showQuestion() {
+            try {
+                const q = selectedQuestions[currentQuestionIndex];
+                document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
+                document.getElementById("questionText").textContent = capitalizeStart(q.question);
+                document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
+
+                const container = document.getElementById("optionsContainer");
+                container.innerHTML = "";
+                
+                const hasAlreadyAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+                const userAnswer = userAnswers[currentQuestionIndex];
+
+                q.options.forEach((opt, idx) => {
+                    const div = document.createElement("div");
+                    div.className = "option";
+                    div.textContent = capitalizeStart(opt);
+                    
+                    if (hasAlreadyAnswered) {
+                        if (idx === userAnswer) div.classList.add("selected");
+                        if (idx === q.correct) div.classList.add("correct");
+                        else if (idx === userAnswer && idx !== q.correct) div.classList.add("incorrect");
+                    } else {
+                        div.onclick = () => selectAnswer(idx);
+                    }
+                    
+                    container.appendChild(div);
+                });
+
+                const exp = document.getElementById("explanation");
+                if (hasAlreadyAnswered) {
+                    const prolog = userAnswer === q.correct ? "Correct." : "Incorrect.";
+                    exp.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+                    exp.style.display = "block";
+                } else {
+                    exp.style.display = "none";
+                }
+                
+                updateUI();
+            } catch (error) {
+                console.error("Erreur showQuestion:", error);
+            }
+        }
+        
+        function selectAnswer(optionIndex) {
+            try {
+                const q = selectedQuestions[currentQuestionIndex];
+                userAnswers[currentQuestionIndex] = optionIndex;
+
+                const options = document.querySelectorAll(".option");
+                options.forEach((el, idx) => {
+                    el.classList.remove("selected", "correct", "incorrect");
+                    if (idx === optionIndex) el.classList.add("selected");
+                    if (idx === q.correct) el.classList.add("correct");
+                    else if (idx === optionIndex && idx !== q.correct) el.classList.add("incorrect");
+                    el.onclick = null;
+                });
+
+                const explanation = document.getElementById("explanation");
+                const prolog = optionIndex === q.correct ? "Correct." : "Incorrect.";
+                explanation.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+                explanation.style.display = "block";
+                updateUI();
+            } catch (error) {
+                console.error("Erreur selectAnswer:", error);
+            }
+        }
+
+        function updateUI() {
+            try {
+                const progress = ((currentQuestionIndex + 1) / selectedQuestions.length) * 100;
+                document.getElementById("progressBar").style.width = progress + "%";
+
+                document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+                const hasAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+                const isLast = currentQuestionIndex === selectedQuestions.length - 1;
+
+                if (isLast && hasAnswered) {
+                    document.getElementById("nextBtn").style.display = "none";
+                    document.getElementById("finishBtn").style.display = "inline-block";
+                } else {
+                    document.getElementById("nextBtn").style.display = "inline-block";
+                    document.getElementById("nextBtn").disabled = !hasAnswered;
+                    document.getElementById("finishBtn").style.display = "none";
+                }
+            } catch (error) {
+                console.error("Erreur updateUI:", error);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < selectedQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+        
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            try {
+                let score = 0;
+                for (let i = 0; i < selectedQuestions.length; i++) {
+                    if (userAnswers[i] === selectedQuestions[i].correct) score++;
+                }
+
+                document.getElementById("quizSection").style.display = "none";
+                document.getElementById("resultsSection").style.display = "block";
+                document.getElementById("finalScore").textContent = `${score}/${selectedQuestions.length}`;
+
+                const pct = (score / selectedQuestions.length) * 100;
+                let message = "";
+                if (pct >= 90) message = "Excellent. Vous maîtrisez parfaitement le module 2.";
+                else if (pct >= 75) message = "Très bien. Quelques révisions et ce sera parfait.";
+                else if (pct >= 60) message = "Bien. Continuez vos révisions.";
+                else message = "Il faut encore réviser le module 2.";
+
+                document.getElementById("scoreMessage").textContent = capitalizeStart(message);
+            } catch (error) {
+                console.error("Erreur showResults:", error);
+            }
+        }
+
+        function restart() {
+            document.getElementById("quizSection").style.display = "block";
+            document.getElementById("resultsSection").style.display = "none";
+            initQuiz();
+        }
+
+        // événements
+        document.getElementById("prevBtn").onclick = prevQuestion;
+        document.getElementById("nextBtn").onclick = nextQuestion;
+        document.getElementById("finishBtn").onclick = showResults;
+        document.getElementById("restartBtn").onclick = restart;
+
+        // démarrage
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
