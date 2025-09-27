@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="icon" href="favicon.ico">
+    <title>Quiz RGPD - Module 3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="bounce-loader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="loading-text">Préparation des questions</div>
+    <div class="loading-subtitle">Mélange aléatoire en cours<span class="loading-dots"></span></div>
+</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Quiz RGPD</h1>
+            <p>Module 3 - Sécurité, violations de données et sanctions</p>
+            <div class="shuffle-badge" id="shuffleBadge">15 questions aléatoires parmi 85 disponibles</div>
+            <a href="index.html" class="back-link">← Retour à l'accueil</a>
+        </div>
+
+        <!-- Section Quiz -->
+        <div class="quiz-section" id="quizSection">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="score" id="scoreDisplay">Question 1 sur 15</div>
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">Question 1/15</div>
+                <div class="question-text" id="questionText">Chargement...</div>
+                <div id="optionsContainer"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+            <div class="controls">
+                <button class="btn" id="prevBtn" disabled>Précédent</button>
+                <button class="btn" id="nextBtn" disabled>Suivant</button>
+                <button class="btn" id="finishBtn" style="display: none;">Voir les résultats</button>
+            </div>
+        </div>
+
+        <!-- Section Résultats -->
+        <div class="results-section" id="resultsSection">
+            <div class="final-score">
+                <h2>Quiz terminé</h2>
+                <div class="score-circle" id="finalScore">0/15</div>
+                <p id="scoreMessage"></p>
+                <button class="btn" id="restartBtn">Recommencer</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #fff;">
+        Made by
+        <a href="https://github.com/1lAaN" target="_blank" style="color: #fff;">1lAaN</a> | [111418] Affiliated 
+    </div>
+
+    <script>
+        // Écran de chargement
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }
+            }, 1800);
+        });
+
+        // constantes de configuration
+        const QUIZ_SIZE = 15;         
+        const MAX_POOL_SIZE = 85;    
+
+        // utilitaires
+        function shuffle(array) {
+            const a = [...array];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        
+        function capitalizeStart(str) {
+            if (!str) return str;
+            const trimmed = str.replace(/^\s+/, "");
+            if (!trimmed) return str;
+            const first = trimmed.charAt(0).toLocaleUpperCase("fr-FR");
+            return first + trimmed.slice(1);
+        }
+
+        // questions Module 3 + révisions Modules 1 et 2
+        const questions = [
+          // --- Questions Module 3 : Accountability ---
+          {
+            question: "Que signifie l'accountability dans le RGPD ?",
+            options: [
+              "Responsabilisation et obligation de prouver la conformité",
+              "Simple respect des règles",
+              "Délégation des responsabilités",
+              "Contrôle externe uniquement"
+            ],
+            correct: 0,
+            explanation: "L'accountability implique une approche proactive où l'organisme doit prouver sa conformité."
+          },
+          {
+            question: "L'accountability doit être :",
+            options: ["Ponctuelle", "Dynamique et globale", "Limitée aux grandes entreprises", "Facultative"],
+            correct: 1,
+            explanation: "L'accountability est une mise en conformité continue qui mobilise tous les acteurs."
+          },
+          {
+            question: "Privacy by Design signifie :",
+            options: [
+              "Protection après développement",
+              "Protection dès la conception",
+              "Protection en cas de problème",
+              "Protection sur demande"
+            ],
+            correct: 1,
+            explanation: "La protection des données doit être intégrée dès la conception d'un produit ou service."
+          },
+          {
+            question: "Privacy by Default impose :",
+            options: [
+              "Collecte maximale de données",
+              "Limitation au strict minimum par défaut",
+              "Autorisation préalable systématique",
+              "Stockage permanent"
+            ],
+            correct: 1,
+            explanation: "Par défaut, seules les données nécessaires à la finalité doivent être traitées."
+          },
+          {
+            question: "La documentation de conformité sert à :",
+            options: [
+              "Décorer les bureaux",
+              "Prouver la conformité à tout moment",
+              "Satisfaire les clients uniquement",
+              "Archiver les données"
+            ],
+            correct: 1,
+            explanation: "La documentation permet de démontrer la conformité notamment à la CNIL."
+          },
+
+          // --- Questions Module 3 : Coresponsabilité ---
+          {
+            question: "La coresponsabilité existe quand :",
+            options: [
+              "Un seul responsable décide",
+              "Au moins deux responsables déterminent ensemble finalités et moyens",
+              "Il y a sous-traitance",
+              "Les données sont partagées"
+            ],
+            correct: 1,
+            explanation: "La coresponsabilité nécessite une détermination conjointe des finalités et moyens."
+          },
+          {
+            question: "En cas de coresponsabilité, la personne concernée peut :",
+            options: [
+              "Exercer ses droits auprès du coresponsable de son choix",
+              "Seulement contacter le premier responsable",
+              "Attendre que les responsables se coordonnent",
+              "Ne rien faire"
+            ],
+            correct: 0,
+            explanation: "La personne n'est pas liée par l'accord entre coresponsables et garde sa liberté de choix."
+          },
+
+          // --- Questions Module 3 : Sous-traitants ---
+          {
+            question: "Un sous-traitant doit :",
+            options: [
+              "Déterminer librement les finalités",
+              "Agir uniquement sur instruction du responsable",
+              "Revendre les données",
+              "Modifier le contrat sans accord"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant ne peut traiter que selon les instructions documentées du responsable."
+          },
+          {
+            question: "Le contrat de sous-traitance doit contenir :",
+            options: [
+              "Seulement le prix",
+              "Des clauses spécifiques RGPD obligatoires",
+              "Uniquement les coordonnées",
+              "Les horaires de travail"
+            ],
+            correct: 1,
+            explanation: "L'article 28 du RGPD impose des clauses spécifiques dans tout contrat de sous-traitance."
+          },
+          {
+            question: "En fin de prestation, le sous-traitant doit :",
+            options: [
+              "Garder toutes les données",
+              "Supprimer ou renvoyer les données selon instructions",
+              "Vendre les données",
+              "Les transférer à un concurrent"
+            ],
+            correct: 1,
+            explanation: "Selon les instructions du client, suppression ou renvoi des données est obligatoire."
+          },
+
+          // --- Questions Module 3 : Sanctions ---
+          {
+            question: "Le montant maximal des amendes RGPD est :",
+            options: [
+              "2% du CA ou 10M€",
+              "4% du CA mondial ou 20M€",
+              "1% du CA ou 5M€",
+              "300 000€ maximum"
+            ],
+            correct: 1,
+            explanation: "L'amende maximale peut atteindre 4% du chiffre d'affaires mondial ou 20 millions d'euros."
+          },
+          {
+            question: "Les amendes de niveau 1 (2% ou 10M€) concernent :",
+            options: [
+              "Violations des droits fondamentaux",
+              "Non-respect des dispositions sur le DPO",
+              "Transferts illégaux",
+              "Toutes les violations"
+            ],
+            correct: 1,
+            explanation: "Le niveau 1 concerne notamment les obligations relatives au DPO et à la documentation."
+          },
+          {
+            question: "Les amendes de niveau 2 (4% ou 20M€) sanctionnent :",
+            options: [
+              "Erreurs de documentation",
+              "Non-respect des principes fondamentaux",
+              "Retards mineurs",
+              "Problèmes techniques"
+            ],
+            correct: 1,
+            explanation: "Le niveau 2 vise les violations des principes fondamentaux et des droits des personnes."
+          },
+          {
+            question: "En cas de traitement transfrontalier, qui sanctionne ?",
+            options: [
+              "Chaque autorité séparément",
+              "Une autorité chef de file au nom de toutes",
+              "Seulement la Commission européenne",
+              "Le pays où siège l'entreprise"
+            ],
+            correct: 1,
+            explanation: "Une autorité chef de file coordonne et prononce une sanction unique."
+          },
+
+          // --- Questions Module 3 : Voies de recours ---
+          {
+            question: "Une personne peut saisir l'autorité de contrôle :",
+            options: [
+              "Seulement de son pays de naissance",
+              "De sa résidence, lieu de travail ou où la violation a eu lieu",
+              "Uniquement du siège de l'entreprise",
+              "Seulement en France"
+            ],
+            correct: 1,
+            explanation: "Plusieurs critères territoriaux permettent de choisir l'autorité compétente."
+          },
+          {
+            question: "Le recours collectif permet :",
+            options: [
+              "Aux entreprises de se défendre ensemble",
+              "Aux organismes à but non lucratif de représenter des personnes",
+              "Seulement aux avocats d'agir",
+              "Aux autorités de s'entraider"
+            ],
+            correct: 1,
+            explanation: "Les organismes à but non lucratif peuvent représenter les personnes concernées."
+          },
+          {
+            question: "En cas de responsabilité partagée pour un dommage :",
+            options: [
+              "Chaque organisme paie sa part exacte",
+              "Chacun est tenu responsable du dommage dans sa totalité",
+              "Seul le responsable principal paie",
+              "Les sous-traitants ne paient jamais"
+            ],
+            correct: 1,
+            explanation: "Mécanisme de responsabilité solidaire pour garantir la réparation effective."
+          },
+
+          // --- Questions sur acronymes Module 3 ---
+          {
+            question: "Que signifie BCR ?",
+            options: [
+              "Business Compliance Rules",
+              "Binding Corporate Rules",
+              "Basic Control Regulations",
+              "Business Control Requirements"
+            ],
+            correct: 1,
+            explanation: "BCR = Binding Corporate Rules (Règles d'entreprise contraignantes)."
+          },
+          {
+            question: "L'acronyme PIA signifie :",
+            options: [
+              "Privacy Impact Assessment",
+              "Personal Information Analysis",
+              "Protection Impact Audit",
+              "Private Information Access"
+            ],
+            correct: 0,
+            explanation: "PIA = Privacy Impact Assessment (Analyse d'impact sur la vie privée)."
+          },
+
+          // --- Révisions Module 1 ---
+          {
+            question: "En quelle année le RGPD s'applique-t-il ?",
+            options: ["2016", "2017", "2018", "2020"],
+            correct: 2,
+            explanation: "Le RGPD est entré en application le 25 mai 2018."
+          },
+          {
+            question: "Que signifie RGPD ?",
+            options: [
+              "Règlement Général sur la Protection des Données",
+              "Règlement Général de la Police des Données",
+              "Réglementation Générale des Procédures",
+              "Référentiel Général Protection"
+            ],
+            correct: 0,
+            explanation: "RGPD = Règlement Général sur la Protection des Données."
+          },
+          {
+            question: "Que signifie CNIL ?",
+            options: [
+              "Comité National de l'Informatique et des Libertés",
+              "Commission Nationale de l'Informatique et des Libertés",
+              "Conseil National de l'Information",
+              "Centre National de l'Informatique"
+            ],
+            correct: 1,
+            explanation: "CNIL = Commission Nationale de l'Informatique et des Libertés."
+          },
+          {
+            question: "EDPB en français signifie :",
+            options: [
+              "Comité Européen des Procédures Digitales",
+              "Comité Européen de la Protection des Données",
+              "Commission Européenne de Protection",
+              "Conseil Européen de la Politique"
+            ],
+            correct: 1,
+            explanation: "EDPB = European Data Protection Board = Comité Européen de la Protection des Données."
+          },
+          {
+            question: "Quel projet a déclenché la création de la CNIL ?",
+            options: ["PRISM", "SAFARI", "ECHELON", "HADOPI"],
+            correct: 1,
+            explanation: "Le projet SAFARI (1973) a suscité la controverse menant à la création de la CNIL."
+          },
+          {
+            question: "Le responsable de traitement :",
+            options: [
+              "Exécute pour le compte d'autrui",
+              "Détermine finalités et moyens",
+              "Contrôle la conformité",
+              "Sanctionne les violations"
+            ],
+            correct: 1,
+            explanation: "Le responsable de traitement détermine les finalités et moyens du traitement."
+          },
+
+          // --- Révisions Module 2 ---
+          {
+            question: "Combien y a-t-il de conditions de licéité ?",
+            options: ["4", "6", "8", "10"],
+            correct: 1,
+            explanation: "L'article 6-1 définit 6 conditions de licéité pour le traitement."
+          },
+          {
+            question: "Le consentement doit être :",
+            options: [
+              "Libre, spécifique, éclairé, univoque",
+              "Rapide et simple",
+              "Implicite uniquement",
+              "Permanent et irrévocable"
+            ],
+            correct: 0,
+            explanation: "Ces 4 caractéristiques sont essentielles pour un consentement valide."
+          },
+          {
+            question: "Combien y a-t-il de catégories de données sensibles ?",
+            options: ["6", "8", "10", "12"],
+            correct: 1,
+            explanation: "L'article 9-1 énumère 8 catégories de données sensibles."
+          },
+          {
+            question: "L'âge du consentement numérique en France :",
+            options: ["13 ans", "15 ans", "16 ans", "18 ans"],
+            correct: 1,
+            explanation: "15 ans est l'âge minimum pour consentir aux services numériques en France."
+          },
+          {
+            question: "Que signifie DPO ?",
+            options: [
+              "Data Processing Officer",
+              "Data Protection Officer",
+              "Digital Privacy Officer",
+              "Data Policy Officer"
+            ],
+            correct: 1,
+            explanation: "DPO = Data Protection Officer (Délégué à la Protection des Données)."
+          },
+          {
+            question: "Le droit à la portabilité concerne :",
+            options: [
+              "Toutes les données sans exception",
+              "Données fournies et générées par activité",
+              "Seulement les données publiques",
+              "Données de l'employeur"
+            ],
+            correct: 1,
+            explanation: "La portabilité couvre les données fournies et générées, mais exclut les données déduites."
+          },
+          {
+            question: "Que signifie CCT ?",
+            options: [
+              "Centre de Contrôle Technique",
+              "Clauses Contractuelles Types",
+              "Contrat Commercial Type",
+              "Code de Conduite Technique"
+            ],
+            correct: 1,
+            explanation: "CCT = Clauses Contractuelles Types pour encadrer les transferts de données."
+          },
+
+          // --- Questions supplémentaires Module 3 ---
+          {
+            question: "La pseudonymisation est :",
+            options: [
+              "Identique à l'anonymisation",
+              "Une mesure de sécurité recommandée",
+              "Interdite par le RGPD",
+              "Obligatoire pour toutes données"
+            ],
+            correct: 1,
+            explanation: "La pseudonymisation est citée comme mesure de sécurité appropriée à l'article 32."
+          },
+          {
+            question: "Une violation de données doit être notifiée dans :",
+            options: ["24 heures", "72 heures", "1 semaine", "1 mois"],
+            correct: 1,
+            explanation: "La notification à l'autorité de contrôle doit avoir lieu dans les 72 heures."
+          },
+          {
+            question: "L'analyse d'impact (PIA) est obligatoire pour :",
+            options: [
+              "Tous les traitements",
+              "Traitements à risque élevé",
+              "Grandes entreprises seulement",
+              "Données sensibles uniquement"
+            ],
+            correct: 1,
+            explanation: "L'analyse d'impact est requise pour les traitements susceptibles d'engendrer un risque élevé."
+          },
+          {
+            question: "Le registre des traitements doit contenir :",
+            options: [
+              "Seulement les traitements à risque",
+              "Tous les traitements de l'organisme",
+              "Seulement les données sensibles",
+              "Seulement les traitements automatisés"
+            ],
+            correct: 1,
+            explanation: "Le registre doit recenser tous les traitements de données personnelles de l'organisme."
+          },
+          {
+            question: "Les codes de conduite sont :",
+            options: [
+              "Obligatoires pour toutes entreprises",
+              "Outils d'autorégulation sectoriels approuvés",
+              "Sanctions de la CNIL",
+              "Formations obligatoires"
+            ],
+            correct: 1,
+            explanation: "Les codes de conduite sont des outils d'autorégulation élaborés par les professionnels."
+          },
+          {
+            question: "La certification RGPD permet :",
+            options: [
+              "Éviter tous contrôles CNIL",
+              "Démontrer conformité selon critères approuvés",
+              "Traiter librement toutes données",
+              "Obtenir des subventions"
+            ],
+            correct: 1,
+            explanation: "La certification démontre que les traitements respectent le RGPD selon des critères approuvés."
+          },
+
+          // --- Questions complémentaires révisions ---
+          {
+            question: "Que signifie CJUE ?",
+            options: [
+              "Conseil de Justice de l'Union Européenne",
+              "Cour de Justice de l'Union Européenne",
+              "Commission Judiciaire de l'Union",
+              "Comité Juridique de l'Union"
+            ],
+            correct: 1,
+            explanation: "CJUE = Cour de Justice de l'Union Européenne."
+          },
+          {
+            question: "La directive européenne qui a précédé le RGPD :",
+            options: ["Directive 2000/31/CE", "Directive 95/46/CE", "Directive 2013/37/UE", "Directive 2002/58/CE"],
+            correct: 1,
+            explanation: "La directive 95/46/CE de 1995 a constitué la base avant le RGPD."
+          },
+          {
+            question: "Les trois objectifs phares du RGPD sont :",
+            options: [
+              "Droits individuels, responsabilisation, pouvoirs de sanction",
+              "Ouverture données, neutralité net, portabilité",
+              "Sécurité nationale, fiscalité, concurrence",
+              "Interopérabilité, chiffrement, anonymat"
+            ],
+            correct: 0,
+            explanation: "Le RGPD renforce les droits, responsabilise les acteurs et dote les autorités de vrais pouvoirs."
+          },
+          {
+            question: "Le principe 'bulle de protection' signifie :",
+            options: [
+              "Données ne sortent jamais d'Europe",
+              "Protection RGPD suit les données partout",
+              "Certaines données protégées seulement",
+              "Protection s'arrête aux frontières"
+            ],
+            correct: 1,
+            explanation: "La protection équivalente au RGPD doit être maintenue hors UE."
+          },
+          {
+            question: "Conservation vidéosurveillance (recommandation CNIL) :",
+            options: ["15 jours", "1 mois", "3 mois", "6 mois"],
+            correct: 1,
+            explanation: "La CNIL recommande une conservation maximale de 1 mois."
+          },
+          {
+            question: "Le profilage consiste à :",
+            options: [
+              "Créer des profils sociaux",
+              "Analyser pour prédire le comportement",
+              "Dessiner des portraits",
+              "Classer par catégories"
+            ],
+            correct: 1,
+            explanation: "Le profilage analyse les données pour prédire des comportements futurs."
+          },
+          {
+            question: "Privacy by Design impose de considérer la protection :",
+            options: [
+              "Après le développement",
+              "Dès la conception",
+              "Lors des tests uniquement",
+              "En cas de problème"
+            ],
+            correct: 1,
+            explanation: "La protection doit être intégrée dès la phase de conception du produit ou service."
+          },
+          {
+            question: "En cas de sous-traitance ultérieure, il faut :",
+            options: [
+              "Informer les clients après coup",
+              "Autorisation écrite du responsable",
+              "Accord des personnes concernées",
+              "Validation de la CNIL"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant doit obtenir une autorisation écrite générale ou spécifique du responsable."
+          },
+          {
+            question: "Les garanties suffisantes d'un sous-traitant incluent :",
+            options: [
+              "Prix le plus bas",
+              "Connaissances spécialisées, fiabilité et ressources",
+              "Localisation géographique",
+              "Ancienneté sur le marché"
+            ],
+            correct: 1,
+            explanation: "Les garanties portent sur les compétences techniques et organisationnelles."
+          },
+          {
+            question: "Que signifie NIR ?",
+            options: [
+              "Numéro d'Identité Résidentielle",
+              "Numéro d'Inscription au Répertoire",
+              "Numéro d'Information Régionale",
+              "Numéro d'Identification des Résidents"
+            ],
+            correct: 1,
+            explanation: "NIR = Numéro d'Inscription au Répertoire (numéro de sécurité sociale)."
+          },
+          {
+            question: "Le cycle de vie des données comprend :",
+            options: ["2 phases", "3 phases", "4 phases", "5 phases"],
+            correct: 1,
+            explanation: "Base active, archivage intermédiaire, archivage définitif (ou suppression)."
+          },
+          {
+            question: "Les piliers de la sécurité informatique (CIA) :",
+            options: [
+              "Confidentialité, Intégrité, Disponibilité",
+              "Contrôle, Inspection, Audit",
+              "Collecte, Information, Archivage",
+              "Chiffrement, Identification, Authentification"
+            ],
+            correct: 0,
+            explanation: "CIA = Confidentialité, Intégrité, Disponibilité sont les 3 piliers de la sécurité."
+          },
+          {
+            question: "Une mesure organisationnelle de sécurité :",
+            options: ["Chiffrement", "Sensibilisation du personnel", "Caméras", "Antivirus"],
+            correct: 1,
+            explanation: "La sensibilisation relève des mesures organisationnelles, contrairement aux mesures techniques."
+          },
+          {
+            question: "La finalité d'un traitement doit être :",
+            options: ["Vague", "Déterminée et explicite", "Secrète", "Commerciale"],
+            correct: 1,
+            explanation: "La finalité doit être clairement définie avant la mise en œuvre du traitement."
+          },
+          {
+            question: "Le retrait du consentement doit être :",
+            options: [
+              "Plus difficile que le don initial",
+              "Aussi facile que le don initial",
+              "Seulement par écrit recommandé",
+              "Soumis à validation"
+            ],
+            correct: 1,
+            explanation: "Le retrait doit être aussi simple que l'accord initial et possible à tout moment."
+          }
+        ];
+
+        // état
+        let poolQuestions = [];      
+        let selectedQuestions = [];  
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        function buildPool(all) {
+            try {
+                const pool = shuffle(all).slice(0, Math.min(MAX_POOL_SIZE, all.length));
+                const badge = document.getElementById("shuffleBadge");
+                if (badge) {
+                    badge.textContent = `15 questions aléatoires parmi ${pool.length} disponibles`;
+                }
+                return pool;
+            } catch (error) {
+                console.error("Erreur buildPool:", error);
+                return all.slice(0, 15);
+            }
+        }
+
+        function selectQuizQuestions(pool) {
+            try {
+                const s = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+                return s.map((q) => {
+                    const correctAnswer = q.options[q.correct];
+                    const shuffledOptions = shuffle(q.options);
+                    const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
+                    return { ...q, options: shuffledOptions, correct: newCorrectIndex };
+                });
+            } catch (error) {
+                console.error("Erreur selectQuizQuestions:", error);
+                return pool.slice(0, QUIZ_SIZE);
+            }
+        }
+
+        function initQuiz() {
+            try {
+                poolQuestions = buildPool(questions);
+                selectedQuestions = selectQuizQuestions(poolQuestions);
+                currentQuestionIndex = 0;
+                userAnswers = {};
+                showQuestion();
+            } catch (error) {
+                console.error("Erreur initQuiz:", error);
+                document.getElementById("questionText").textContent = "Erreur de chargement du quiz";
+            }
+        }
+
+        function showQuestion() {
+            try {
+                const q = selectedQuestions[currentQuestionIndex];
+                document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
+                document.getElementById("questionText").textContent = capitalizeStart(q.question);
+                document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
+
+                const container = document.getElementById("optionsContainer");
+                container.innerHTML = "";
+                
+                const hasAlreadyAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+                const userAnswer = userAnswers[currentQuestionIndex];
+
+                q.options.forEach((opt, idx) => {
+                    const div = document.createElement("div");
+                    div.className = "option";
+                    div.textContent = capitalizeStart(opt);
+                    
+                    if (hasAlreadyAnswered) {
+                        if (idx === userAnswer) div.classList.add("selected");
+                        if (idx === q.correct) div.classList.add("correct");
+                        else if (idx === userAnswer && idx !== q.correct) div.classList.add("incorrect");
+                    } else {
+                        div.onclick = () => selectAnswer(idx);
+                    }
+                    
+                    container.appendChild(div);
+                });
+
+                const exp = document.getElementById("explanation");
+                if (hasAlreadyAnswered) {
+                    const prolog = userAnswer === q.correct ? "Correct." : "Incorrect.";
+                    exp.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+                    exp.style.display = "block";
+                } else {
+                    exp.style.display = "none";
+                }
+                
+                updateUI();
+            } catch (error) {
+                console.error("Erreur showQuestion:", error);
+            }
+        }
+        
+        function selectAnswer(optionIndex) {
+            try {
+                const q = selectedQuestions[currentQuestionIndex];
+                userAnswers[currentQuestionIndex] = optionIndex;
+
+                const options = document.querySelectorAll(".option");
+                options.forEach((el, idx) => {
+                    el.classList.remove("selected", "correct", "incorrect");
+                    if (idx === optionIndex) el.classList.add("selected");
+                    if (idx === q.correct) el.classList.add("correct");
+                    else if (idx === optionIndex && idx !== q.correct) el.classList.add("incorrect");
+                    el.onclick = null;
+                });
+
+                const explanation = document.getElementById("explanation");
+                const prolog = optionIndex === q.correct ? "Correct." : "Incorrect.";
+                explanation.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+                explanation.style.display = "block";
+                updateUI();
+            } catch (error) {
+                console.error("Erreur selectAnswer:", error);
+            }
+        }
+
+        function updateUI() {
+            try {
+                const progress = ((currentQuestionIndex + 1) / selectedQuestions.length) * 100;
+                document.getElementById("progressBar").style.width = progress + "%";
+
+                document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+                const hasAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+                const isLast = currentQuestionIndex === selectedQuestions.length - 1;
+
+                if (isLast && hasAnswered) {
+                    document.getElementById("nextBtn").style.display = "none";
+                    document.getElementById("finishBtn").style.display = "inline-block";
+                } else {
+                    document.getElementById("nextBtn").style.display = "inline-block";
+                    document.getElementById("nextBtn").disabled = !hasAnswered;
+                    document.getElementById("finishBtn").style.display = "none";
+                }
+            } catch (error) {
+                console.error("Erreur updateUI:", error);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < selectedQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+        
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            try {
+                let score = 0;
+                for (let i = 0; i < selectedQuestions.length; i++) {
+                    if (userAnswers[i] === selectedQuestions[i].correct) score++;
+                }
+
+                document.getElementById("quizSection").style.display = "none";
+                document.getElementById("resultsSection").style.display = "block";
+                document.getElementById("finalScore").textContent = `${score}/${selectedQuestions.length}`;
+
+                const pct = (score / selectedQuestions.length) * 100;
+                let message = "";
+                if (pct >= 90) message = "Excellent. Vous maîtrisez parfaitement le module 3.";
+                else if (pct >= 75) message = "Très bien. Quelques révisions et ce sera parfait.";
+                else if (pct >= 60) message = "Bien. Continuez vos révisions pour consolider vos connaissances.";
+                else message = "Il faut encore réviser. Reprenez les modules précédents et recommencez.";
+
+                document.getElementById("scoreMessage").textContent = capitalizeStart(message);
+            } catch (error) {
+                console.error("Erreur showResults:", error);
+            }
+        }
+
+        function restart() {
+            document.getElementById("quizSection").style.display = "block";
+            document.getElementById("resultsSection").style.display = "none";
+            initQuiz();
+        }
+
+        // événements
+        document.getElementById("prevBtn").onclick = prevQuestion;
+        document.getElementById("nextBtn").onclick = nextQuestion;
+        document.getElementById("finishBtn").onclick = showResults;
+        document.getElementById("restartBtn").onclick = restart;
+
+        // démarrage
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
