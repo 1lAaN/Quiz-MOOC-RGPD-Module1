@@ -97,9 +97,9 @@
             return first + trimmed.slice(1);
         }
 
-        // questions Module 3 + révisions Modules 1 et 2
+        // questions Module 3 + révisions équilibrées
         const questions = [
-          // --- Questions Module 3 : Accountability ---
+          // --- Questions Module 3 : Accountability (15 questions) ---
           {
             question: "Que signifie l'accountability dans le RGPD ?",
             options: [
@@ -150,8 +150,118 @@
             correct: 1,
             explanation: "La documentation permet de démontrer la conformité notamment à la CNIL."
           },
+          {
+            question: "L'accountability impose aux organismes de :",
+            options: [
+              "Attendre les contrôles CNIL",
+              "Mettre en œuvre des mesures techniques et organisationnelles",
+              "Faire appel à un consultant externe",
+              "Payer des amendes préventives"
+            ],
+            correct: 1,
+            explanation: "L'accountability exige une démarche proactive avec des mesures appropriées."
+          },
+          {
+            question: "Privacy by Design doit prendre en compte :",
+            options: [
+              "Seulement la quantité de données",
+              "Quantité, étendue, durée et nombre de personnes ayant accès",
+              "Uniquement la durée de conservation",
+              "Seulement les données sensibles"
+            ],
+            correct: 1,
+            explanation: "Tous ces critères doivent être considérés pour déterminer les mesures appropriées."
+          },
+          {
+            question: "Un exemple d'application du Privacy by Default :",
+            options: [
+              "Collecter toutes les données possibles",
+              "Ne pas rendre obligatoire un champ facultatif",
+              "Demander systématiquement le consentement",
+              "Chiffrer toutes les communications"
+            ],
+            correct: 1,
+            explanation: "Les champs facultatifs ne doivent pas être techniquement obligatoires par défaut."
+          },
+          {
+            question: "La documentation doit permettre de :",
+            options: [
+              "Tracer obligations, réflexions et mesures prises",
+              "Seulement lister les traitements",
+              "Uniquement archiver les contrats",
+              "Remplacer le registre des traitements"
+            ],
+            correct: 0,
+            explanation: "La documentation doit constituer un ensemble de preuves de conformité."
+          },
+          {
+            question: "Pour les sous-traitants, la documentation :",
+            options: [
+              "N'est pas nécessaire",
+              "Est un facteur de confiance envers leurs clients",
+              "Remplace le contrat",
+              "N'est utile qu'en cas de contrôle"
+            ],
+            correct: 1,
+            explanation: "Elle permet aux sous-traitants de prouver leurs garanties suffisantes."
+          },
+          {
+            question: "La purge automatique des données illustre :",
+            options: [
+              "Privacy by Design",
+              "Privacy by Default",
+              "Les deux principes",
+              "Aucun de ces principes"
+            ],
+            correct: 2,
+            explanation: "La purge automatique respecte à la fois la conception et le paramétrage par défaut."
+          },
+          {
+            question: "L'autorité de contrôle peut demander :",
+            options: [
+              "Seulement le registre des traitements",
+              "Toute la documentation relative aux traitements",
+              "Uniquement les contrats de sous-traitance",
+              "Seulement les analyses d'impact"
+            ],
+            correct: 1,
+            explanation: "L'autorité peut demander communication de toute documentation pertinente."
+          },
+          {
+            question: "Le contenu de la documentation varie selon :",
+            options: [
+              "La taille de l'entreprise uniquement",
+              "L'activité et les types de traitements",
+              "Le secteur géographique",
+              "Le nombre d'employés"
+            ],
+            correct: 1,
+            explanation: "La documentation s'adapte aux spécificités de l'organisme et de ses traitements."
+          },
+          {
+            question: "La pseudonymisation des données illustre :",
+            options: [
+              "Privacy by Design uniquement",
+              "Privacy by Default uniquement",
+              "Une mesure technique de Privacy by Design",
+              "Une obligation légale"
+            ],
+            correct: 2,
+            explanation: "C'est une mesure technique appropriée dans l'approche Privacy by Design."
+          },
+          {
+            question: "L'accountability s'applique :",
+            options: [
+              "Seulement aux responsables de traitement",
+              "Aux responsables et sous-traitants",
+              "Uniquement aux grandes entreprises",
+              "Seulement aux organismes publics"
+            ],
+            correct: 1,
+            explanation: "Tous les organismes doivent s'inscrire dans cette démarche de responsabilisation."
+          },
 
-          // --- Questions Module 3 : Coresponsabilité ---
+          // --- Questions Module 3 : Coresponsabilité (8 questions) ---
           {
             question: "La coresponsabilité existe quand :",
             options: [
@@ -174,8 +284,74 @@
             correct: 0,
             explanation: "La personne n'est pas liée par l'accord entre coresponsables et garde sa liberté de choix."
           },
+          {
+            question: "La détermination conjointe des finalités et moyens :",
+            options: [
+              "Doit être égalitaire",
+              "N'est pas nécessairement égalitaire",
+              "Doit être formalisée par la CNIL",
+              "Nécessite l'accord des personnes concernées"
+            ],
+            correct: 1,
+            explanation: "Les responsables peuvent avoir des niveaux de responsabilité différents."
+          },
+          {
+            question: "L'accord de coresponsabilité doit définir :",
+            options: [
+              "Seulement les prix des prestations",
+              "La répartition des responsabilités de chacun",
+              "Uniquement les coordonnées",
+              "Les horaires de travail"
+            ],
+            correct: 1,
+            explanation: "L'accord doit clarifier qui fait quoi : réponse aux droits d'accès, information, analyses d'impact, etc."
+          },
+          {
+            question: "Les grandes lignes de l'accord de coresponsabilité doivent être :",
+            options: [
+              "Gardées secrètes",
+              "Mises à disposition des personnes concernées",
+              "Envoyées seulement à la CNIL",
+              "Publiées au Journal Officiel"
+            ],
+            correct: 1,
+            explanation: "La transparence permet aux personnes de comprendre le traitement et savoir qui contacter."
+          },
+          {
+            question: "En cas de coresponsabilité, si une personne contacte le 'mauvais' responsable :",
+            options: [
+              "Elle doit recommencer ailleurs",
+              "Le responsable contacté doit obtenir la réponse auprès de l'autre",
+              "Sa demande est rejetée",
+              "Elle doit passer par la CNIL"
+            ],
+            correct: 1,
+            explanation: "Les coresponsables doivent se coordonner pour donner une réponse complète."
+          },
+          {
+            question: "La coresponsabilité peut s'appliquer :",
+            options: [
+              "Seulement aux grandes entreprises",
+              "À toute situation où plusieurs organismes décident ensemble",
+              "Uniquement dans le secteur public",
+              "Seulement avec autorisation CNIL"
+            ],
+            correct: 1,
+            explanation: "Cette approche flexible s'adapte à différentes situations de collaboration."
+          },
+          {
+            question: "La répartition des obligations en coresponsabilité :",
+            options: [
+              "Doit être égale à 50/50",
+              "Peut être libre tant qu'elle reflète la réalité",
+              "Est imposée par la CNIL",
+              "Doit suivre un modèle standard"
+            ],
+            correct: 1,
+            explanation: "Les parties peuvent se répartir librement à condition que tous les principes RGPD soient respectés."
+          },
 
-          // --- Questions Module 3 : Sous-traitants ---
+          // --- Questions Module 3 : Sous-traitants (12 questions) ---
           {
             question: "Un sous-traitant doit :",
             options: [
@@ -209,8 +385,107 @@
             correct: 1,
             explanation: "Selon les instructions du client, suppression ou renvoi des données est obligatoire."
           },
+          {
+            question: "Les obligations de transparence du sous-traitant incluent :",
+            options: [
+              "Seulement tenir un registre",
+              "Contrat, instructions écrites, autorisation sous-traitance ultérieure",
+              "Uniquement informer en cas de problème",
+              "Seulement les audits"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant doit tracer toutes ses obligations et prouver qu'il agit sur instruction."
+          },
+          {
+            question: "Pour la sécurité des données, le sous-traitant doit :",
+            options: [
+              "Seulement chiffrer les données",
+              "Soumettre ses employés à une obligation de confidentialité",
+              "Uniquement installer un antivirus",
+              "Seulement limiter les accès physiques"
+            ],
+            correct: 1,
+            explanation: "Tous les employés traitant des données clients doivent être soumis à confidentialité."
+          },
+          {
+            question: "En cas de violation de données, le sous-traitant doit :",
+            options: [
+              "Attendre la fin du contrat pour en parler",
+              "Notifier immédiatement son client",
+              "Seulement informer la CNIL",
+              "Garder le secret"
+            ],
+            correct: 1,
+            explanation: "Notification immédiate au client responsable de traitement est obligatoire."
+          },
+          {
+            question: "Pour la sous-traitance ultérieure, le sous-traitant doit :",
+            options: [
+              "Informer après coup",
+              "Obtenir autorisation écrite préalable",
+              "Seulement choisir des entreprises françaises",
+              "Demander l'avis des personnes concernées"
+            ],
+            correct: 1,
+            explanation: "Autorisation générale ou spécifique du responsable de traitement requise."
+          },
+          {
+            question: "Si le sous-traitant ultérieur manque à ses obligations :",
+            options: [
+              "Seul lui est responsable",
+              "Le sous-traitant initial reste pleinement responsable",
+              "Le responsable de traitement est seul fautif",
+              "Personne n'est responsable"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant initial demeure responsable devant le responsable de traitement."
+          },
+          {
+            question: "Le sous-traitant doit aider le responsable pour :",
+            options: [
+              "Seulement les analyses d'impact",
+              "Exercice des droits, sécurisation, analyses d'impact, notifications",
+              "Uniquement la notification des violations",
+              "Seulement les audits"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant accompagne le responsable dans plusieurs obligations RGPD."
+          },
+          {
+            question: "Le registre du sous-traitant doit recenser :",
+            options: [
+              "Seulement ses employés",
+              "Les catégories d'activités de traitement pour ses clients",
+              "Uniquement ses profits",
+              "Seulement les violations"
+            ],
+            correct: 1,
+            explanation: "Le registre décrit les traitements effectués pour le compte des clients."
+          },
+          {
+            question: "Les garanties suffisantes du sous-traitant concernent :",
+            options: [
+              "Seulement le prix compétitif",
+              "Connaissances spécialisées, fiabilité et ressources",
+              "Uniquement la localisation",
+              "Seulement la rapidité"
+            ],
+            correct: 1,
+            explanation: "L'article 28 exige des garanties techniques et organisationnelles appropriées."
+          },
+          {
+            question: "Le sous-traitant doit mettre à disposition :",
+            options: [
+              "Seulement ses tarifs",
+              "Informations nécessaires pour audits et démonstration de conformité",
+              "Uniquement ses références clients",
+              "Seulement son chiffre d'affaires"
+            ],
+            correct: 1,
+            explanation: "Transparence totale pour permettre au responsable de vérifier la conformité."
+          },
 
-          // --- Questions Module 3 : Sanctions ---
+          // --- Questions Module 3 : Sanctions et voies de recours (15 questions) ---
           {
             question: "Le montant maximal des amendes RGPD est :",
             options: [
@@ -255,8 +530,28 @@
             correct: 1,
             explanation: "Une autorité chef de file coordonne et prononce une sanction unique."
           },
-
-          // --- Questions Module 3 : Voies de recours ---
+          {
+            question: "Les sanctions disponibles incluent :",
+            options: [
+              "Seulement les amendes",
+              "Rappel, injonction, limitation, suspension, amende",
+              "Uniquement la prison",
+              "Seulement la fermeture d'entreprise"
+            ],
+            correct: 1,
+            explanation: "Le RGPD offre un panel gradué de sanctions administratives."
+          },
+          {
+            question: "Pour calculer l'amende, c'est le montant le plus élevé entre :",
+            options: [
+              "Pourcentage et montant fixe",
+              "Seulement le pourcentage",
+              "Seulement le montant fixe",
+              "La moyenne des deux"
+            ],
+            correct: 0,
+            explanation: "Entre 4% du CA et 20M€, c'est le montant le plus élevé qui s'applique."
+          },
           {
             question: "Une personne peut saisir l'autorité de contrôle :",
             options: [
@@ -290,32 +585,74 @@
             correct: 1,
             explanation: "Mécanisme de responsabilité solidaire pour garantir la réparation effective."
           },
-
-          // --- Questions sur acronymes Module 3 ---
           {
-            question: "Que signifie BCR ?",
+            question: "L'objectif du renforcement des sanctions est :",
             options: [
-              "Business Compliance Rules",
-              "Binding Corporate Rules",
-              "Basic Control Regulations",
-              "Business Control Requirements"
+              "Augmenter les revenus des États",
+              "Qu'elles soient effectives, proportionnées et dissuasives",
+              "Punir les entreprises technologiques",
+              "Freiner l'innovation"
             ],
             correct: 1,
-            explanation: "BCR = Binding Corporate Rules (Règles d'entreprise contraignantes)."
+            explanation: "Les sanctions doivent être crédibles pour encourager la mise en conformité."
           },
           {
-            question: "L'acronyme PIA signifie :",
+            question: "Les recours juridictionnels sont possibles :",
             options: [
-              "Privacy Impact Assessment",
-              "Personal Information Analysis",
-              "Protection Impact Audit",
-              "Private Information Access"
+              "Seulement contre les entreprises",
+              "Contre les décisions des autorités de contrôle",
+              "Uniquement en cas d'amende",
+              "Seulement pour les grandes entreprises"
             ],
-            correct: 0,
-            explanation: "PIA = Privacy Impact Assessment (Analyse d'impact sur la vie privée)."
+            correct: 1,
+            explanation: "Toute décision juridiquement contraignante peut faire l'objet d'un recours."
+          },
+          {
+            question: "La représentation par un organisme permet :",
+            options: [
+              "Seulement l'information des personnes",
+              "D'exercer des droits et obtenir réparation",
+              "Uniquement de porter plainte",
+              "Seulement de négocier"
+            ],
+            correct: 1,
+            explanation: "L'organisme peut agir en justice pour le compte des personnes concernées."
+          },
+          {
+            question: "L'action collective peut s'exercer :",
+            options: [
+              "Seulement avec mandat individuel",
+              "Sans mandat si conforme à l'objet statutaire",
+              "Uniquement avec autorisation CNIL",
+              "Seulement pour les associations de consommateurs"
+            ],
+            correct: 1,
+            explanation: "L'organisme peut agir selon son objet social sans mandat spécifique."
+          },
+          {
+            question: "La réparation effective vise :",
+            options: [
+              "Seulement les dommages matériels",
+              "Les dommages matériels et moraux",
+              "Uniquement les frais d'avocat",
+              "Seulement les grandes violations"
+            ],
+            correct: 1,
+            explanation: "Le RGPD couvre tous types de préjudices liés aux violations."
+          },
+          {
+            question: "Après réparation par un organisme, les autres :",
+            options: [
+              "N'ont plus rien à payer",
+              "Doivent s'entendre sur leurs parts respectives",
+              "Paient automatiquement à parts égales",
+              "Sont exonérés de responsabilité"
+            ],
+            correct: 1,
+            explanation: "Recours a posteriori entre organismes pour répartir équitablement la responsabilité."
           },
 
-          // --- Révisions Module 1 ---
+          // --- Révisions Module 1 (10 questions) ---
           {
             question: "En quelle année le RGPD s'applique-t-il ?",
             options: ["2016", "2017", "2018", "2020"],
@@ -345,17 +682,6 @@
             explanation: "CNIL = Commission Nationale de l'Informatique et des Libertés."
           },
           {
-            question: "EDPB en français signifie :",
-            options: [
-              "Comité Européen des Procédures Digitales",
-              "Comité Européen de la Protection des Données",
-              "Commission Européenne de Protection",
-              "Conseil Européen de la Politique"
-            ],
-            correct: 1,
-            explanation: "EDPB = European Data Protection Board = Comité Européen de la Protection des Données."
-          },
-          {
             question: "Quel projet a déclenché la création de la CNIL ?",
             options: ["PRISM", "SAFARI", "ECHELON", "HADOPI"],
             correct: 1,
@@ -372,8 +698,58 @@
             correct: 1,
             explanation: "Le responsable de traitement détermine les finalités et moyens du traitement."
           },
+          {
+            question: "Que signifie CJUE ?",
+            options: [
+              "Conseil de Justice de l'Union Européenne",
+              "Cour de Justice de l'Union Européenne",
+              "Commission Judiciaire de l'Union",
+              "Comité Juridique de l'Union"
+            ],
+            correct: 1,
+            explanation: "CJUE = Cour de Justice de l'Union Européenne."
+          },
+          {
+            question: "EDPB en français signifie :",
+            options: [
+              "Comité Européen des Procédures Digitales",
+              "Comité Européen de la Protection des Données",
+              "Commission Européenne de Protection",
+              "Conseil Européen de la Politique"
+            ],
+            correct: 1,
+            explanation: "EDPB = European Data Protection Board = Comité Européen de la Protection des Données."
+          },
+          {
+            question: "Les trois objectifs phares du RGPD sont :",
+            options: [
+              "Droits individuels, responsabilisation, pouvoirs de sanction",
+              "Ouverture données, neutralité net, portabilité",
+              "Sécurité nationale, fiscalité, concurrence",
+              "Interopérabilité, chiffrement, anonymat"
+            ],
+            correct: 0,
+            explanation: "Le RGPD renforce les droits, responsabilise les acteurs et dote les autorités de vrais pouvoirs."
+          },
+          {
+            question: "La directive européenne qui a précédé le RGPD :",
+            options: ["Directive 2000/31/CE", "Directive 95/46/CE", "Directive 2013/37/UE", "Directive 2002/58/CE"],
+            correct: 1,
+            explanation: "La directive 95/46/CE de 1995 a constitué la base avant le RGPD."
+          },
+          {
+            question: "L'exception domestique concerne :",
+            options: [
+              "Traitements strictement personnels",
+              "Activités à domicile",
+              "Entreprises familiales",
+              "Télétravail"
+            ],
+            correct: 0,
+            explanation: "Les traitements strictement personnels sont hors champ du RGPD."
+          },
 
-          // --- Révisions Module 2 ---
+          // --- Révisions Module 2 (15 questions) ---
           {
             question: "Combien y a-t-il de conditions de licéité ?",
             options: ["4", "6", "8", "10"],
@@ -436,8 +812,76 @@
             correct: 1,
             explanation: "CCT = Clauses Contractuelles Types pour encadrer les transferts de données."
           },
+          {
+            question: "Le retrait du consentement doit être :",
+            options: [
+              "Plus difficile que le don initial",
+              "Aussi facile que le don initial",
+              "Seulement par écrit recommandé",
+              "Soumis à validation"
+            ],
+            correct: 1,
+            explanation: "Le retrait doit être aussi simple que l'accord initial et possible à tout moment."
+          },
+          {
+            question: "La finalité d'un traitement doit être :",
+            options: ["Vague", "Déterminée et explicite", "Secrète", "Commerciale"],
+            correct: 1,
+            explanation: "La finalité doit être clairement définie avant la mise en œuvre du traitement."
+          },
+          {
+            question: "Conservation vidéosurveillance (recommandation CNIL) :",
+            options: ["15 jours", "1 mois", "3 mois", "6 mois"],
+            correct: 1,
+            explanation: "La CNIL recommande une conservation maximale de 1 mois."
+          },
+          {
+            question: "Le principe 'bulle de protection' signifie :",
+            options: [
+              "Données ne sortent jamais d'Europe",
+              "Protection RGPD suit les données partout",
+              "Certaines données protégées seulement",
+              "Protection s'arrête aux frontières"
+            ],
+            correct: 1,
+            explanation: "La protection équivalente au RGPD doit être maintenue hors UE."
+          },
+          {
+            question: "Que signifie NIR ?",
+            options: [
+              "Numéro d'Identité Résidentielle",
+              "Numéro d'Inscription au Répertoire",
+              "Numéro d'Information Régionale",
+              "Numéro d'Identification des Résidents"
+            ],
+            correct: 1,
+            explanation: "NIR = Numéro d'Inscription au Répertoire (numéro de sécurité sociale)."
+          },
+          {
+            question: "Le cycle de vie des données comprend :",
+            options: ["2 phases", "3 phases", "4 phases", "5 phases"],
+            correct: 1,
+            explanation: "Base active, archivage intermédiaire, archivage définitif (ou suppression)."
+          },
+          {
+            question: "Les piliers de la sécurité informatique (CIA) :",
+            options: [
+              "Confidentialité, Intégrité, Disponibilité",
+              "Contrôle, Inspection, Audit",
+              "Collecte, Information, Archivage",
+              "Chiffrement, Identification, Authentification"
+            ],
+            correct: 0,
+            explanation: "CIA = Confidentialité, Intégrité, Disponibilité sont les 3 piliers de la sécurité."
+          },
+          {
+            question: "Une mesure organisationnelle de sécurité :",
+            options: ["Chiffrement", "Sensibilisation du personnel", "Caméras", "Antivirus"],
+            correct: 1,
+            explanation: "La sensibilisation relève des mesures organisationnelles, contrairement aux mesures techniques."
+          },
 
-          // --- Questions supplémentaires Module 3 ---
+          // --- Questions supplémentaires Module 3 (10 questions) ---
           {
             question: "La pseudonymisation est :",
             options: [
@@ -499,74 +943,27 @@
             correct: 1,
             explanation: "La certification démontre que les traitements respectent le RGPD selon des critères approuvés."
           },
-
-          // --- Questions complémentaires révisions ---
           {
-            question: "Que signifie CJUE ?",
+            question: "Que signifie BCR ?",
             options: [
-              "Conseil de Justice de l'Union Européenne",
-              "Cour de Justice de l'Union Européenne",
-              "Commission Judiciaire de l'Union",
-              "Comité Juridique de l'Union"
+              "Business Compliance Rules",
+              "Binding Corporate Rules",
+              "Basic Control Regulations",
+              "Business Control Requirements"
             ],
             correct: 1,
-            explanation: "CJUE = Cour de Justice de l'Union Européenne."
+            explanation: "BCR = Binding Corporate Rules (Règles d'entreprise contraignantes)."
           },
           {
-            question: "La directive européenne qui a précédé le RGPD :",
-            options: ["Directive 2000/31/CE", "Directive 95/46/CE", "Directive 2013/37/UE", "Directive 2002/58/CE"],
-            correct: 1,
-            explanation: "La directive 95/46/CE de 1995 a constitué la base avant le RGPD."
-          },
-          {
-            question: "Les trois objectifs phares du RGPD sont :",
+            question: "L'acronyme PIA signifie :",
             options: [
-              "Droits individuels, responsabilisation, pouvoirs de sanction",
-              "Ouverture données, neutralité net, portabilité",
-              "Sécurité nationale, fiscalité, concurrence",
-              "Interopérabilité, chiffrement, anonymat"
+              "Privacy Impact Assessment",
+              "Personal Information Analysis",
+              "Protection Impact Audit",
+              "Private Information Access"
             ],
             correct: 0,
-            explanation: "Le RGPD renforce les droits, responsabilise les acteurs et dote les autorités de vrais pouvoirs."
-          },
-          {
-            question: "Le principe 'bulle de protection' signifie :",
-            options: [
-              "Données ne sortent jamais d'Europe",
-              "Protection RGPD suit les données partout",
-              "Certaines données protégées seulement",
-              "Protection s'arrête aux frontières"
-            ],
-            correct: 1,
-            explanation: "La protection équivalente au RGPD doit être maintenue hors UE."
-          },
-          {
-            question: "Conservation vidéosurveillance (recommandation CNIL) :",
-            options: ["15 jours", "1 mois", "3 mois", "6 mois"],
-            correct: 1,
-            explanation: "La CNIL recommande une conservation maximale de 1 mois."
-          },
-          {
-            question: "Le profilage consiste à :",
-            options: [
-              "Créer des profils sociaux",
-              "Analyser pour prédire le comportement",
-              "Dessiner des portraits",
-              "Classer par catégories"
-            ],
-            correct: 1,
-            explanation: "Le profilage analyse les données pour prédire des comportements futurs."
-          },
-          {
-            question: "Privacy by Design impose de considérer la protection :",
-            options: [
-              "Après le développement",
-              "Dès la conception",
-              "Lors des tests uniquement",
-              "En cas de problème"
-            ],
-            correct: 1,
-            explanation: "La protection doit être intégrée dès la phase de conception du produit ou service."
+            explanation: "PIA = Privacy Impact Assessment (Analyse d'impact sur la vie privée)."
           },
           {
             question: "En cas de sous-traitance ultérieure, il faut :",
@@ -580,66 +977,15 @@
             explanation: "Le sous-traitant doit obtenir une autorisation écrite générale ou spécifique du responsable."
           },
           {
-            question: "Les garanties suffisantes d'un sous-traitant incluent :",
+            question: "Le profilage consiste à :",
             options: [
-              "Prix le plus bas",
-              "Connaissances spécialisées, fiabilité et ressources",
-              "Localisation géographique",
-              "Ancienneté sur le marché"
+              "Créer des profils sociaux",
+              "Analyser pour prédire le comportement",
+              "Dessiner des portraits",
+              "Classer par catégories"
             ],
             correct: 1,
-            explanation: "Les garanties portent sur les compétences techniques et organisationnelles."
-          },
-          {
-            question: "Que signifie NIR ?",
-            options: [
-              "Numéro d'Identité Résidentielle",
-              "Numéro d'Inscription au Répertoire",
-              "Numéro d'Information Régionale",
-              "Numéro d'Identification des Résidents"
-            ],
-            correct: 1,
-            explanation: "NIR = Numéro d'Inscription au Répertoire (numéro de sécurité sociale)."
-          },
-          {
-            question: "Le cycle de vie des données comprend :",
-            options: ["2 phases", "3 phases", "4 phases", "5 phases"],
-            correct: 1,
-            explanation: "Base active, archivage intermédiaire, archivage définitif (ou suppression)."
-          },
-          {
-            question: "Les piliers de la sécurité informatique (CIA) :",
-            options: [
-              "Confidentialité, Intégrité, Disponibilité",
-              "Contrôle, Inspection, Audit",
-              "Collecte, Information, Archivage",
-              "Chiffrement, Identification, Authentification"
-            ],
-            correct: 0,
-            explanation: "CIA = Confidentialité, Intégrité, Disponibilité sont les 3 piliers de la sécurité."
-          },
-          {
-            question: "Une mesure organisationnelle de sécurité :",
-            options: ["Chiffrement", "Sensibilisation du personnel", "Caméras", "Antivirus"],
-            correct: 1,
-            explanation: "La sensibilisation relève des mesures organisationnelles, contrairement aux mesures techniques."
-          },
-          {
-            question: "La finalité d'un traitement doit être :",
-            options: ["Vague", "Déterminée et explicite", "Secrète", "Commerciale"],
-            correct: 1,
-            explanation: "La finalité doit être clairement définie avant la mise en œuvre du traitement."
-          },
-          {
-            question: "Le retrait du consentement doit être :",
-            options: [
-              "Plus difficile que le don initial",
-              "Aussi facile que le don initial",
-              "Seulement par écrit recommandé",
-              "Soumis à validation"
-            ],
-            correct: 1,
-            explanation: "Le retrait doit être aussi simple que l'accord initial et possible à tout moment."
+            explanation: "Le profilage analyse les données pour prédire des comportements futurs."
           }
         ];
 
