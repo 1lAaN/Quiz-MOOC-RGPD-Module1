@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.ico">
+    <title>Quiz RGPD - Module 4</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="bounce-loader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="loading-text">Préparation des questions</div>
+    <div class="loading-subtitle">Mélange aléatoire en cours<span class="loading-dots"></span></div>
+</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Quiz RGPD</h1>
+            <p>Module 4 - DPO, Registre, AIPD et Certification</p>
+            <div class="shuffle-badge" id="shuffleBadge">15 questions aléatoires parmi 130 disponibles</div>
+            <a href="index.html" class="back-link">← Retour à l'accueil</a>
+        </div>
+
+        <!-- Section Quiz -->
+        <div class="quiz-section" id="quizSection">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="score" id="scoreDisplay">Question 1 sur 15</div>
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">Question 1/15</div>
+                <div class="question-text" id="questionText">Chargement...</div>
+                <div id="optionsContainer"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+            <div class="controls">
+                <button class="btn" id="prevBtn" disabled>Précédent</button>
+                <button class="btn" id="nextBtn" disabled>Suivant</button>
+                <button class="btn" id="finishBtn" style="display: none;">Voir les résultats</button>
+            </div>
+        </div>
+
+        <!-- Section Résultats -->
+        <div class="results-section" id="resultsSection">
+            <div class="final-score">
+                <h2>Quiz terminé</h2>
+                <div class="score-circle" id="finalScore">0/15</div>
+                <p id="scoreMessage"></p>
+                <button class="btn" id="restartBtn">Recommencer</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #fff;">
+        Made by
+        <a href="https://github.com/1lAaN" target="_blank" style="color: #fff;">1lAaN</a> | [111418] Affiliated 
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }
+            }, 1800);
+        });
+
+        const QUIZ_SIZE = 15;         
+        const MAX_POOL_SIZE = 95;    
+
+        function shuffle(array) {
+            const a = [...array];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        
+        function capitalizeStart(str) {
+            if (!str) return str;
+            const trimmed = str.replace(/^\s+/, "");
+            if (!trimmed) return str;
+            const first = trimmed.charAt(0).toLocaleUpperCase("fr-FR");
+            return first + trimmed.slice(1);
+        }
+
+        // Questions Module 4
+        const questions = [
+          // --- Le DPO (25 questions) ---
+          {
+            question: "Quelles sont les 3 missions principales du DPO ?",
+            options: [
+              "Informer, contrôler, jouer un rôle d'interface",
+              "Décider, sanctionner, auditer",
+              "Collecter, traiter, supprimer",
+              "Former, recruter, évaluer"
+            ],
+            correct: 0,
+            explanation: "Le DPO doit informer et conseiller, contrôler la conformité et jouer un rôle d'interface avec la CNIL et les personnes concernées."
+          },
+          {
+            question: "Le DPO doit être désigné selon :",
+            options: [
+              "Son ancienneté dans l'entreprise",
+              "Ses qualités professionnelles et connaissances spécialisées",
+              "Son niveau hiérarchique",
+              "Sa certification obligatoire"
+            ],
+            correct: 1,
+            explanation: "Le DPO est choisi selon ses qualités professionnelles et ses connaissances spécialisées en protection des données."
+          },
+          {
+            question: "Un DPO peut-il cumuler son rôle avec celui de directeur des systèmes d'information ?",
+            options: [
+              "Oui, sans restriction",
+              "Non, risque de conflit d'intérêts",
+              "Oui, si l'entreprise est petite",
+              "Seulement avec autorisation CNIL"
+            ],
+            correct: 1,
+            explanation: "Les fonctions décisionnaires comme DSI sont incompatibles car le DPO ne doit pas être juge et partie."
+          },
+          {
+            question: "Le DPO doit rapporter directement à :",
+            options: [
+              "Son manager direct",
+              "Le plus haut niveau de direction",
+              "Le service juridique",
+              "La CNIL"
+            ],
+            correct: 1,
+            explanation: "Pour garantir son indépendance, le DPO doit avoir un rapport hiérarchique direct au plus haut niveau."
+          },
+          {
+            question: "Le DPO peut-il recevoir des instructions sur la manière de traiter un dossier ?",
+            options: [
+              "Oui, de sa hiérarchie",
+              "Non, aucune instruction",
+              "Oui, de la CNIL uniquement",
+              "Oui, du comité de direction"
+            ],
+            correct: 1,
+            explanation: "Le DPO ne doit recevoir aucune instruction dans l'exercice de ses missions pour garantir son indépendance."
+          },
+          {
+            question: "Un DPO peut-il être sanctionné pour avoir conseillé une AIPD ?",
+            options: [
+              "Oui, s'il se trompe",
+              "Non, aucune sanction liée à ses missions",
+              "Oui, si cela coûte cher",
+              "Seulement en cas de faute grave"
+            ],
+            correct: 1,
+            explanation: "Le DPO ne peut être sanctionné pour l'accomplissement de ses missions. Il doit pouvoir exercer en toute indépendance."
+          },
+          {
+            question: "La désignation d'un DPO est obligatoire pour :",
+            options: [
+              "Toutes les entreprises",
+              "Autorités publiques, suivi à grande échelle, données sensibles à grande échelle",
+              "Entreprises de plus de 50 salariés",
+              "Uniquement les multinationales"
+            ],
+            correct: 1,
+            explanation: "Trois cas obligatoires : organismes publics, suivi systématique à grande échelle, traitement de données sensibles à grande échelle."
+          },
+          {
+            question: "Un DPO peut-il être mutualisé ?",
+            options: [
+              "Non, jamais",
+              "Oui, entre plusieurs structures",
+              "Seulement dans le secteur public",
+              "Uniquement pour les PME"
+            ],
+            correct: 1,
+            explanation: "Un DPO peut être mutualisé entre groupes d'entreprises, collectivités, fédérations, etc."
+          },
+          {
+            question: "Le DPO doit-il être certifié ?",
+            options: [
+              "Oui, obligatoirement",
+              "Non, ce n'est pas obligatoire",
+              "Oui, par la CNIL",
+              "Oui, par l'EDPB"
+            ],
+            correct: 1,
+            explanation: "La certification des compétences du DPO existe mais n'est pas obligatoire pour exercer."
+          },
+          {
+            question: "Le DPO peut-il être interne ou externe ?",
+            options: [
+              "Uniquement interne",
+              "Uniquement externe",
+              "Les deux sont possibles",
+              "Interne pour le public, externe pour le privé"
+            ],
+            correct: 2,
+            explanation: "Le DPO peut être un employé ou une personne externe sur la base d'un contrat de service."
+          },
+          {
+            question: "Qui est responsable en cas de manquement au RGPD ?",
+            options: [
+              "Le DPO",
+              "Le responsable de traitement",
+              "Le DSI",
+              "Tous solidairement"
+            ],
+            correct: 1,
+            explanation: "C'est le responsable de traitement qui détermine les finalités et moyens, donc c'est lui qui est responsable."
+          },
+          {
+            question: "Le DPO peut-il être désigné à temps partiel ?",
+            options: [
+              "Non, toujours temps plein",
+              "Oui, possible",
+              "Uniquement pour les TPE",
+              "Avec autorisation CNIL"
+            ],
+            correct: 1,
+            explanation: "Le DPO peut exercer à temps plein ou partiel, notamment s'il a d'autres fonctions compatibles."
+          },
+          {
+            question: "Les coordonnées du DPO doivent être :",
+            options: [
+              "Gardées confidentielles",
+              "Publiées et communiquées à la CNIL",
+              "Données uniquement aux clients",
+              "Affichées dans les locaux"
+            ],
+            correct: 1,
+            explanation: "Les coordonnées du DPO doivent être publiques car il est le point de contact pour les personnes concernées."
+          },
+          {
+            question: "Le DPO doit avoir accès :",
+            options: [
+              "Seulement aux documents publics",
+              "Aux données personnelles et bases de données",
+              "Uniquement au registre",
+              "Aux données financières"
+            ],
+            correct: 1,
+            explanation: "Le DPO doit pouvoir accéder aux données et bases pour exercer ses missions de contrôle."
+          },
+          {
+            question: "Le DPO conseille sur :",
+            options: [
+              "La stratégie commerciale",
+              "La nécessité et méthodologie des AIPD",
+              "Les investissements IT",
+              "Le recrutement"
+            ],
+            correct: 1,
+            explanation: "Parmi ses missions de conseil, le DPO se prononce notamment sur les analyses d'impact."
+          },
+          {
+            question: "Que signifie DPO ?",
+            options: [
+              "Data Processing Officer",
+              "Data Protection Officer",
+              "Digital Privacy Officer",
+              "Data Policy Officer"
+            ],
+            correct: 1,
+            explanation: "DPO = Data Protection Officer, soit Délégué à la Protection des Données en français."
+          },
+          {
+            question: "Le DPO doit-il participer à l'établissement de règles internes ?",
+            options: [
+              "Non, ce n'est pas son rôle",
+              "Oui, politiques de confidentialité, procédures de sécurité",
+              "Seulement si on le lui demande",
+              "Uniquement les procédures RH"
+            ],
+            correct: 1,
+            explanation: "Le DPO participe à l'établissement des règles internes comme les politiques de confidentialité et procédures."
+          },
+          {
+            question: "Le DPO vérifie notamment :",
+            options: [
+              "La rentabilité des projets",
+              "La base juridique et la proportionnalité des traitements",
+              "Les qualifications du personnel",
+              "Les contrats commerciaux"
+            ],
+            correct: 1,
+            explanation: "Dans sa mission de contrôle, le DPO vérifie la conformité aux principes RGPD, dont la base juridique."
+          },
+          {
+            question: "Un réseau de référents 'Informatique et Libertés' :",
+            options: [
+              "Remplace le DPO",
+              "Aide le DPO dans ses missions",
+              "N'a aucun lien avec le DPO",
+              "Est obligatoire"
+            ],
+            correct: 1,
+            explanation: "Un réseau de référents dans les services opérationnels est un moyen utile pour le DPO."
+          },
+          {
+            question: "Le DPO organise :",
+            options: [
+              "Les formations techniques",
+              "La gestion des demandes d'exercice de droits",
+              "Le recrutement",
+              "Les audits financiers"
+            ],
+            correct: 1,
+            explanation: "Le DPO organise la bonne gestion des demandes d'exercice de droits des personnes."
+          },
+          {
+            question: "Le niveau d'expertise du DPO dépend de :",
+            options: [
+              "Sa certification",
+              "La complexité et le volume des traitements",
+              "Son salaire",
+              "Son ancienneté"
+            ],
+            correct: 1,
+            explanation: "Le niveau d'expertise requis varie selon la structure, la sensibilité des données et la complexité des traitements."
+          },
+          {
+            question: "Les aptitudes professionnelles du DPO incluent :",
+            options: [
+              "Compétences commerciales",
+              "Déontologie, écoute, communication",
+              "Gestion de projet IT",
+              "Comptabilité"
+            ],
+            correct: 1,
+            explanation: "Le DPO doit avoir un haut niveau de déontologie, une capacité d'écoute et de communication."
+          },
+          {
+            question: "Le DPO peut développer ses compétences via :",
+            options: [
+              "Uniquement l'expérience",
+              "Formations, pratique et soutien de l'organisme",
+              "Seulement des certifications",
+              "Uniquement la lecture du RGPD"
+            ],
+            correct: 1,
+            explanation: "Le DPO peut développer ses compétences par divers moyens avec le soutien de l'organisme."
+          },
+          {
+            question: "Le DPO doit être impliqué :",
+            options: [
+              "Seulement en cas de problème",
+              "Dès la conception des projets de traitement",
+              "Uniquement pour les audits",
+              "Après validation des projets"
+            ],
+            correct: 1,
+            explanation: "Le DPO doit être associé en temps utile à toutes les questions relatives à la protection des données."
+          },
+          {
+            question: "Pour un traitement transfrontalier, le DPO facilite :",
+            options: [
+              "Les exportations",
+              "La coopération avec les autorités de contrôle",
+              "Les transferts bancaires",
+              "La traduction"
+            ],
+            correct: 1,
+            explanation: "Le DPO joue un rôle d'interface et facilite les relations avec les autorités de contrôle."
+          },
+
+          // --- Le Registre (20 questions) ---
+          {
+            question: "Le registre des activités de traitement doit être tenu par :",
+            options: [
+              "Uniquement les grandes entreprises",
+              "Tous les organismes traitant des données personnelles",
+              "Seulement les responsables de traitement",
+              "Uniquement sur demande CNIL"
+            ],
+            correct: 1,
+            explanation: "Tous les organismes, quelle que soit leur taille, doivent tenir un registre."
+          },
+          {
+            question: "Le registre du sous-traitant recense :",
+            options: [
+              "Ses propres traitements internes",
+              "Les activités de traitement pour le compte de ses clients",
+              "Uniquement ses employés",
+              "Les violations de données"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant tient un registre spécifique des traitements effectués pour ses clients."
+          },
+          {
+            question: "Le format du registre peut être :",
+            options: [
+              "Uniquement papier",
+              "Papier ou électronique",
+              "Uniquement sur le site CNIL",
+              "Obligatoirement Excel"
+            ],
+            correct: 1,
+            explanation: "Le RGPD impose une forme écrite mais le format est libre : papier ou électronique."
+          },
+          {
+            question: "Les entreprises de moins de 250 salariés :",
+            options: [
+              "Sont exemptées de registre",
+              "Peuvent limiter leur registre aux traitements récurrents et à risque",
+              "Ont 6 mois de plus pour le faire",
+              "N'enregistrent que les données sensibles"
+            ],
+            correct: 1,
+            explanation: "Dérogation pour les petites entreprises : seuls les traitements récurrents, à risque ou portant sur des données sensibles."
+          },
+          {
+            question: "Le registre doit être communiqué :",
+            options: [
+              "Uniquement aux clients",
+              "À la CNIL sur demande",
+              "À tous les concurrents",
+              "Au public systématiquement"
+            ],
+            correct: 1,
+            explanation: "Le registre doit pouvoir être communiqué à la CNIL lors de contrôles."
+          },
+          {
+            question: "Pour tenir le registre, il faut :",
+            options: [
+              "Identifier et rencontrer les responsables opérationnels",
+              "Attendre la demande CNIL",
+              "Copier celui d'une autre entreprise",
+              "Utiliser uniquement le site internet"
+            ],
+            correct: 0,
+            explanation: "Première étape : rassembler les informations en rencontrant les services concernés."
+          },
+          {
+            question: "Le registre doit contenir notamment :",
+            options: [
+              "Les salaires des employés",
+              "Les catégories de données, finalités, durées de conservation",
+              "Le chiffre d'affaires",
+              "Les projets futurs"
+            ],
+            correct: 1,
+            explanation: "Le registre décrit précisément les données traitées, leur finalité, leur durée de conservation, etc."
+          },
+          {
+            question: "Le registre doit être mis à jour :",
+            options: [
+              "Une fois par an",
+              "Régulièrement selon les évolutions",
+              "Tous les 5 ans",
+              "Uniquement en cas de contrôle"
+            ],
+            correct: 1,
+            explanation: "Le registre est un document vivant qui doit suivre les évolutions des traitements."
+          },
+          {
+            question: "Les organismes publics doivent-ils communiquer leur registre au public ?",
+            options: [
+              "Non, jamais",
+              "Oui, c'est un document administratif communicable",
+              "Seulement sur autorisation",
+              "Uniquement les collectivités"
+            ],
+            correct: 1,
+            explanation: "Pour le secteur public, le registre est un document administratif communicable après retrait des infos sensibles."
+          },
+          {
+            question: "Si un organisme est à la fois responsable et sous-traitant :",
+            options: [
+              "Un seul registre suffit",
+              "Il doit tenir deux registres distincts",
+              "Aucun registre nécessaire",
+              "Au choix de l'organisme"
+            ],
+            correct: 1,
+            explanation: "Les deux catégories d'activités doivent être clairement distinguées dans deux registres."
+          },
+          {
+            question: "Le registre permet de vérifier :",
+            options: [
+              "La rentabilité",
+              "La nécessité et proportionnalité des traitements",
+              "Les compétences IT",
+              "Les performances commerciales"
+            ],
+            correct: 1,
+            explanation: "Le registre aide à s'interroger sur la nécessité et la proportionnalité des données collectées."
+          },
+          {
+            question: "La CNIL propose :",
+            options: [
+              "Un logiciel payant obligatoire",
+              "Un modèle de registre gratuit",
+              "Uniquement des formations",
+              "Un service de rédaction"
+            ],
+            correct: 1,
+            explanation: "La CNIL met à disposition un modèle de registre gratuit adapté aux petites structures."
+          },
+          {
+            question: "Le registre doit identifier :",
+            options: [
+              "Seulement les responsables informatiques",
+              "Les parties prenantes, données, finalités, durées, sécurité",
+              "Uniquement les sous-traitants",
+              "Les clients"
+            ],
+            correct: 1,
+            explanation: "Le registre doit permettre d'identifier précisément tous les aspects du traitement."
+          },
+          {
+            question: "Une campagne ponctuelle pour une TPE :",
+            options: [
+              "Doit toujours être au registre",
+              "Peut ne pas être au registre si pas de risque",
+              "Est interdite",
+              "Nécessite une autorisation CNIL"
+            ],
+            correct: 1,
+            explanation: "Les TPE peuvent ne pas inscrire les événements ponctuels sans risque grâce à la dérogation."
+          },
+          {
+            question: "Le registre aide à :",
+            options: [
+              "Augmenter les ventes",
+              "Élaborer un plan d'action de mise en conformité",
+              "Former les commerciaux",
+              "Gérer la comptabilité"
+            ],
+            correct: 1,
+            explanation: "Le registre permet d'identifier et analyser les risques pour élaborer un plan d'action RGPD."
+          },
+          {
+            question: "Enrichir le registre avec des informations complémentaires :",
+            options: [
+              "Est interdit",
+              "Est une bonne pratique pour piloter la conformité",
+              "Complique inutilement",
+              "N'apporte rien"
+            ],
+            correct: 1,
+            explanation: "Ajouter l'historique des violations, documents sous-traitants, etc. en fait un outil de pilotage."
+          },
+          {
+            question: "Le registre doit refléter :",
+            options: [
+              "Les projets futurs",
+              "La réalité des traitements mis en œuvre",
+              "Les ambitions de l'entreprise",
+              "Les traitements des concurrents"
+            ],
+            correct: 1,
+            explanation: "Le registre est un document d'analyse qui doit refléter la réalité des traitements actuels."
+          },
+          {
+            question: "Pour élaborer le registre, on doit :",
+            options: [
+              "Copier les déclarations CNIL de 2017",
+              "Lister les activités impliquant des données personnelles",
+              "Attendre un contrôle",
+              "Demander aux clients"
+            ],
+            correct: 1,
+            explanation: "Deuxième étape : lister toutes les activités de traitement de données de l'organisme."
+          },
+          {
+            question: "Le registre peut être confié au :",
+            options: [
+              "Uniquement au directeur général",
+              "DPO ou à une autre personne en interne",
+              "Obligatoirement au service juridique",
+              "Stagiaire"
+            ],
+            correct: 1,
+            explanation: "La mission peut être confiée au DPO (même externalisé) ou à une autre personne."
+          },
+          {
+            question: "Le registre est un outil pour :",
+            options: [
+              "La communication externe",
+              "Piloter la conformité et avoir une vue d'ensemble",
+              "Le marketing",
+              "La gestion des stocks"
+            ],
+            correct: 1,
+            explanation: "Le registre permet d'avoir une vue d'ensemble des traitements pour piloter la conformité."
+          },
+
+          // --- L'AIPD (25 questions) ---
+          {
+            question: "Que signifie AIPD ?",
+            options: [
+              "Analyse d'Impact sur la Protection des Données",
+              "Autorisation Initiale de Protection",
+              "Audit Interne Périodique",
+              "Action d'Identification"
+            ],
+            correct: 0,
+            explanation: "AIPD = Analyse d'Impact relative à la Protection des Données (PIA en anglais)."
+          },
+          {
+            question: "L'AIPD porte sur :",
+            options: [
+              "Les revenus de l'entreprise",
+              "Les risques pour les droits et libertés des personnes",
+              "La cybersécurité uniquement",
+              "Les performances IT"
+            ],
+            correct: 1,
+            explanation: "L'AIPD s'intéresse aux risques encourus pour les droits et libertés des individus."
+          },
+          {
+            question: "L'AIPD est obligatoire pour :",
+            options: [
+              "Tous les traitements",
+              "Les traitements susceptibles d'engendrer un risque élevé",
+              "Uniquement les données sensibles",
+              "Les entreprises de plus de 50 salariés"
+            ],
+            correct: 1,
+            explanation: "L'AIPD est obligatoire lorsque le traitement est susceptible d'engendrer un risque élevé."
+          },
+          {
+            question: "Un risque pour la vie privée comprend :",
+            options: [
+              "Seulement la probabilité",
+              "Événement redouté, menaces, sources, impacts",
+              "Uniquement les impacts financiers",
+              "Seulement les hackers"
+            ],
+            correct: 1,
+            explanation: "Un risque est un scénario complet : événement, menaces, sources et impacts potentiels."
+          },
+          {
+            question: "L'AIPD doit être réalisée :",
+            options: [
+              "Après la mise en œuvre",
+              "Avant la mise en œuvre du traitement",
+              "Pendant les tests",
+              "En cas de problème"
+            ],
+            correct: 1,
+            explanation: "L'analyse d'impact doit être réalisée avant la mise en œuvre et mise à jour régulièrement."
+          },
+          {
+            question: "Si le risque résiduel reste élevé après AIPD :",
+            options: [
+              "On peut lancer quand même",
+              "Consultation obligatoire de la CNIL",
+              "On abandonne le projet",
+              "On attend 6 mois"
+            ],
+            correct: 1,
+            explanation: "Si le risque résiduel reste élevé, la consultation de la CNIL est obligatoire."
+          },
+          {
+            question: "L'AIPD peut porter sur :",
+            options: [
+              "Uniquement un traitement",
+              "Un traitement, plusieurs similaires ou un produit",
+              "Seulement les applications",
+              "Uniquement les bases de données"
+            ],
+            correct: 1,
+            explanation: "L'AIPD peut concerner un traitement, plusieurs traitements similaires ou un produit en privacy by design."
+          },
+          {
+            question: "La CNIL propose :",
+            options: [
+              "Seulement des formations",
+              "Un logiciel gratuit pour faciliter l'AIPD",
+              "Un service payant obligatoire",
+              "Rien"
+            ],
+            correct: 1,
+            explanation: "La CNIL a développé un logiciel gratuit pour faciliter la conduite et formalisation d'une AIPD."
+          },
+          {
+            question: "Un traitement satisfaisant à deux critères CEPD :",
+            options: [
+              "N'est jamais concerné",
+              "Nécessite généralement une AIPD",
+              "Est automatiquement conforme",
+              "Doit être arrêté"
+            ],
+            correct: 1,
+            explanation: "Dans la plupart des cas, deux critères CEPD suffisent à rendre l'AIPD obligatoire."
+          },
+          {
+            question: "Le sous-traitant doit :",
+            options: [
+              "Réaliser l'AIPD seul",
+              "Aider le responsable en fournissant les informations nécessaires",
+              "Refuser de participer",
+              "Valider l'AIPD"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant doit aider le responsable de traitement en fournissant les infos nécessaires à l'AIPD."
+          },
+          {
+            question: "Les 4 objectifs de l'AIPD sont :",
+            options: [
+              "Décrire, évaluer conformité, identifier risques, traiter risques",
+              "Collecter, stocker, analyser, supprimer",
+              "Former, auditer, sanctionner, corriger",
+              "Planifier, budgéter, exécuter, contrôler"
+            ],
+            correct: 0,
+            explanation: "L'AIPD vise à décrire le traitement, évaluer sa conformité, identifier et traiter les risques."
+          },
+          {
+            question: "L'évaluation systématique avec effet juridique nécessite :",
+            options: [
+              "Seulement une validation RH",
+              "Une AIPD obligatoire",
+              "Aucune formalité",
+              "Une simple notification"
+            ],
+            correct: 1,
+            explanation: "Le profilage avec effet juridique significatif figure à l'article 35-3 comme cas obligatoire d'AIPD."
+          },
+          {
+            question: "Pour les traitements antérieurs au 25 mai 2018 :",
+            options: [
+              "AIPD immédiate obligatoire",
+              "Délai de 3 ans si pas d'évolution significative",
+              "Exemption totale",
+              "Uniquement si contrôle CNIL"
+            ],
+            correct: 1,
+            explanation: "Les traitements ayant fait l'objet d'une formalité avant 2018 disposent d'un délai de 3 ans pour l'AIPD."
+          },
+          {
+            question: "Qui valide et signe l'AIPD ?",
+            options: [
+              "Le DPO",
+              "Le responsable de traitement (représentant légal)",
+              "La CNIL",
+              "Le DSI"
+            ],
+            correct: 1,
+            explanation: "C'est le responsable de traitement qui décide de valider et signer l'AIPD, pas le DPO."
+          },
+          {
+            question: "L'AIPD doit contenir a minima :",
+            options: [
+              "Seulement la description",
+              "Description, évaluation nécessité/proportionnalité, évaluation risques, mesures",
+              "Uniquement les risques",
+              "Seulement les mesures de sécurité"
+            ],
+            correct: 1,
+            explanation: "L'AIPD comprend obligatoirement ces 4 éléments minimum selon le RGPD."
+          },
+          {
+            question: "Le DPO doit :",
+            options: [
+              "Valider l'AIPD",
+              "Conseiller et vérifier le bon déroulement",
+              "Réaliser l'AIPD seul",
+              "Signer l'AIPD"
+            ],
+            correct: 1,
+            explanation: "Le DPO conseille, vérifie le déroulement mais ne valide ni ne signe l'AIPD."
+          },
+          {
+            question: "La gravité d'un risque dépend de :",
+            options: [
+              "Seulement la probabilité",
+              "L'ampleur du préjudice pour les personnes",
+              "Le coût financier",
+              "La durée du traitement"
+            ],
+            correct: 1,
+            explanation: "La gravité mesure l'ampleur du préjudice potentiel pour les personnes concernées."
+          },
+          {
+            question: "La vraisemblance d'un risque correspond à :",
+            options: [
+              "Sa gravité",
+              "La probabilité que l'événement se réalise",
+              "Son coût",
+              "Sa durée"
+            ],
+            correct: 1,
+            explanation: "La vraisemblance est la probabilité que l'événement redouté se produise."
+          },
+          {
+            question: "Une surveillance systématique à grande échelle nécessite :",
+            options: [
+              "Seulement une notification",
+              "Une AIPD obligatoire",
+              "Rien de spécifique",
+              "Une autorisation CNIL"
+            ],
+            correct: 1,
+            explanation: "C'est l'un des trois cas explicites de l'article 35-3 rendant l'AIPD obligatoire."
+          },
+          {
+            question: "La CNIL a publié une liste de :",
+            options: [
+              "Traitements exemptés d'AIPD",
+              "14 types d'opérations nécessitant une AIPD",
+              "Entreprises contrôlées",
+              "DPO certifiés"
+            ],
+            correct: 1,
+            explanation: "La CNIL a établi une liste de 14 types d'opérations de traitement nécessitant une AIPD."
+          },
+          {
+            question: "L'AIPD est facultative quand :",
+            options: [
+              "Le risque est élevé",
+              "Le traitement ne présente pas de risque élevé",
+              "Il y a des données sensibles",
+              "C'est une grande entreprise"
+            ],
+            correct: 1,
+            explanation: "Si le traitement ne présente pas de risque élevé, l'AIPD n'est pas obligatoire."
+          },
+          {
+            question: "Un traitement fondé sur une obligation légale avec AIPD intégrée :",
+            options: [
+              "Nécessite toujours une AIPD",
+              "Peut être exempté d'AIPD",
+              "Doit être notifié à la CNIL",
+              "Est interdit"
+            ],
+            correct: 1,
+            explanation: "Si le texte légal comprend déjà une AIPD, une nouvelle analyse n'est pas requise."
+          },
+          {
+            question: "La méthode AIPD peut être :",
+            options: [
+              "Uniquement celle de la CNIL",
+              "Librement choisie si elle respecte les critères",
+              "Imposée par secteur",
+              "Validée par l'EDPB"
+            ],
+            correct: 1,
+            explanation: "Le responsable peut choisir sa méthode tant qu'elle respecte les critères des lignes directrices."
+          },
+          {
+            question: "Les résultats de l'AIPD :",
+            options: [
+              "Doivent être publiés",
+              "N'ont pas à être publiés mais peuvent l'être partiellement",
+              "Sont toujours confidentiels",
+              "Doivent être envoyés à la CNIL"
+            ],
+            correct: 1,
+            explanation: "Pas d'obligation de publication, mais communication partielle possible en excluant les parties sensibles."
+          },
+          {
+            question: "Les métiers et la maîtrise d'œuvre :",
+            options: [
+              "Ne participent pas à l'AIPD",
+              "Devraient participer au processus et à la validation",
+              "Remplacent le DPO",
+              "Valident seuls l'AIPD"
+            ],
+            correct: 1,
+            explanation: "Les équipes métiers et techniques devraient participer au processus de réalisation de l'AIPD."
+          },
+
+          // --- Violations de données (15 questions) ---
+          {
+            question: "Une violation de données implique une perte de :",
+            options: [
+              "Seulement la confidentialité",
+              "Disponibilité, intégrité ou confidentialité",
+              "Uniquement l'intégrité",
+              "Seulement la disponibilité"
+            ],
+            correct: 1,
+            explanation: "Une violation affecte la disponibilité, l'intégrité ou la confidentialité des données."
+          },
+          {
+            question: "Le délai de notification à la CNIL est de :",
+            options: [
+              "24 heures",
+              "72 heures",
+              "1 semaine",
+              "1 mois"
+            ],
+            correct: 1,
+            explanation: "Le responsable dispose de 72 heures pour notifier une violation présentant un risque."
+          },
+          {
+            question: "Toutes les violations doivent être :",
+            options: [
+              "Notifiées à la CNIL",
+              "Documentées en interne",
+              "Publiées",
+              "Signalées à la police"
+            ],
+            correct: 1,
+            explanation: "Toutes les violations doivent être documentées en interne, même si notification pas toujours obligatoire."
+          },
+          {
+            question: "Si le risque pour les personnes est élevé :",
+            options: [
+              "Seulement notification CNIL",
+              "Information des personnes concernées obligatoire",
+              "Rien de spécifique",
+              "Publication dans la presse"
+            ],
+            correct: 1,
+            explanation: "En cas de risque élevé, l'organisme doit informer les personnes concernées dans les meilleurs délais."
+          },
+          {
+            question: "Les causes d'une violation peuvent inclure :",
+            options: [
+              "Seulement les cyberattaques",
+              "Failles, accidents, erreurs humaines, malveillance",
+              "Uniquement les erreurs humaines",
+              "Seulement les pannes"
+            ],
+            correct: 1,
+            explanation: "Les violations peuvent avoir des causes variées : techniques, accidentelles, humaines ou malveillantes."
+          },
+          {
+            question: "Trois exceptions à l'information des personnes :",
+            options: [
+              "Coût élevé, manque de temps, oubli",
+              "Chiffrement, mesures post-violation, efforts disproportionnés",
+              "Refus du DPO, week-end, congés",
+              "Distance, langue, culture"
+            ],
+            correct: 1,
+            explanation: "Exceptions : données chiffrées, mesures empêchant le risque, communication disproportionnée."
+          },
+          {
+            question: "La documentation d'une violation doit inclure :",
+            options: [
+              "Seulement la date",
+              "Nature, catégories/nombre de personnes et données, conséquences, mesures",
+              "Uniquement les responsables",
+              "Seulement les impacts"
+            ],
+            correct: 1,
+            explanation: "La documentation complète doit couvrir tous ces aspects de la violation."
+          },
+          {
+            question: "Si le délai de 72h est dépassé :",
+            options: [
+              "On ne notifie plus",
+              "Notification possible en deux temps avec motifs du retard",
+              "Amende automatique",
+              "Interdiction de traiter"
+            ],
+            correct: 1,
+            explanation: "Notification possible en deux temps : initiale puis complémentaire, avec explication du retard."
+          },
+          {
+            question: "Après notification, la CNIL peut :",
+            options: [
+              "Imposer d'informer les personnes",
+              "Valider automatiquement",
+              "Fermer l'entreprise",
+              "Rien faire"
+            ],
+            correct: 0,
+            explanation: "La CNIL peut imposer d'informer les personnes si l'organisme ne l'a pas fait correctement."
+          },
+          {
+            question: "Non-respect de l'obligation de notification peut entraîner :",
+            options: [
+              "Simple rappel à l'ordre",
+              "Amende jusqu'à 10M€ ou 2% du CA mondial",
+              "Emprisonnement",
+              "Rien"
+            ],
+            correct: 1,
+            explanation: "Sanction administrative pouvant aller jusqu'à 10 000 000 € ou 2% du CA annuel mondial."
+          },
+          {
+            question: "L'information aux personnes doit contenir :",
+            options: [
+              "Seulement la nature de la violation",
+              "Nature, conséquences, coordonnées contact, mesures prises",
+              "Uniquement les mesures",
+              "Seulement les excuses"
+            ],
+            correct: 1,
+            explanation: "Information complète nécessaire : nature, conséquences probables, contact et mesures."
+          },
+          {
+            question: "La CNIL peut clôturer une notification si :",
+            options: [
+              "L'entreprise paie",
+              "Violation sans atteinte ou sans risque, ou mesures appropriées",
+              "Après 3 mois",
+              "Toujours"
+            ],
+            correct: 1,
+            explanation: "Clôture possible si pas d'atteinte réelle, pas de risque, ou protection appropriée en place."
+          },
+          {
+            question: "Le sous-traitant victime d'une violation doit :",
+            options: [
+              "Informer la CNIL directement",
+              "Notifier immédiatement son client responsable de traitement",
+              "Attendre la fin du contrat",
+              "Ne rien dire"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant doit notifier immédiatement le responsable de traitement (son client)."
+          },
+          {
+            question: "Une violation existe dès lors que :",
+            options: [
+              "Il y a une cyberattaque",
+              "Perte de disponibilité, intégrité ou confidentialité accidentelle ou illicite",
+              "Un fichier est supprimé volontairement",
+              "Changement de système"
+            ],
+            correct: 1,
+            explanation: "Définition large : toute perte de disponibilité, intégrité ou confidentialité, accidentelle ou illicite."
+          },
+          {
+            question: "La CNIL privilégie :",
+            options: [
+              "Les sanctions immédiates",
+              "L'accompagnement lors des notifications dans les délais",
+              "La fermeture des entreprises",
+              "Les amendes maximales"
+            ],
+            correct: 1,
+            explanation: "La CNIL accompagne les professionnels qui notifient dans les délais pour limiter les conséquences."
+          },
+
+          // --- Code de conduite et Certification (10 questions) ---
+          {
+            question: "Un code de conduite vise à :",
+            options: [
+              "Sanctionner les entreprises",
+              "Aider un secteur spécifique à se mettre en conformité",
+              "Remplacer le RGPD",
+              "Former les DPO"
+            ],
+            correct: 1,
+            explanation: "Le code de conduite aide les professionnels d'un secteur à appliquer concrètement le RGPD."
+          },
+          {
+            question: "Un code de conduite doit être :",
+            options: [
+              "Théorique et général",
+              "Pratique et adapté au secteur",
+              "Identique pour tous",
+              "Facultatif"
+            ],
+            correct: 1,
+            explanation: "Pour être efficace, le code doit être pratique et répondre aux besoins du secteur concerné."
+          },
+          {
+            question: "Le code approuvé est :",
+            options: [
+              "Facultatif pour tous",
+              "Juridiquement contraignant pour les adhérents",
+              "Seulement indicatif",
+              "Obligatoire pour tout le secteur"
+            ],
+            correct: 1,
+            explanation: "Le code approuvé est contraignant pour les professionnels qui ont choisi d'y adhérer."
+          },
+          {
+            question: "La certification atteste :",
+            options: [
+              "La taille de l'entreprise",
+              "La conformité d'un produit/processus/service à un référentiel",
+              "Le chiffre d'affaires",
+              "Le nombre d'employés"
+            ],
+            correct: 1,
+            explanation: "La certification atteste qu'un produit, processus ou service respecte un référentiel d'exigences."
+          },
+          {
+            question: "La certification RGPD est valable :",
+            options: [
+              "1 an",
+              "3 ans",
+              "5 ans",
+              "Indéfiniment"
+            ],
+            correct: 1,
+            explanation: "La certification est délivrée pour une durée de trois ans, renouvelable."
+          },
+          {
+            question: "La certification des compétences du DPO :",
+            options: [
+              "Est obligatoire",
+              "N'est pas obligatoire mais constitue un vecteur de confiance",
+              "Remplace la désignation",
+              "Est interdite"
+            ],
+            correct: 1,
+            explanation: "Cette certification n'est pas obligatoire mais renforce la confiance."
+          },
+          {
+            question: "Pour être candidat à la certification DPO, il faut :",
+            options: [
+              "Être déjà DPO",
+              "2 ans d'expérience + 35h de formation OU 2 ans en protection des données",
+              "10 ans d'expérience",
+              "Un diplôme spécifique"
+            ],
+            correct: 1,
+            explanation: "Critères : 2 ans d'expérience tout domaine + 35h formation, OU 2 ans en protection données."
+          },
+          {
+            question: "Le QCM de certification DPO comporte :",
+            options: [
+              "50 questions",
+              "Au moins 100 questions dont 1/3 de cas pratiques",
+              "200 questions",
+              "Aucune question pratique"
+            ],
+            correct: 1,
+            explanation: "Le référentiel impose un QCM d'au moins 100 questions dont un tiers de cas pratiques."
+          },
+          {
+            question: "Pour réussir la certification DPO :",
+            options: [
+              "50% de bonnes réponses",
+              "75% de bonnes réponses dont 50% dans chaque domaine",
+              "100% de bonnes réponses",
+              "60% de bonnes réponses"
+            ],
+            correct: 1,
+            explanation: "Critère de réussite : 75% global et au moins 50% dans chacun des trois domaines."
+          },
+          {
+            question: "L'organisme certificateur peut être :",
+            options: [
+              "N'importe quelle entreprise",
+              "Agréé par la CNIL ou accrédité par le COFRAC",
+              "Seulement la CNIL",
+              "Uniquement des organismes publics"
+            ],
+            correct: 1,
+            explanation: "Deux procédures possibles : agrément CNIL ou accréditation COFRAC selon la norme ISO 17065."
+          },
+
+          // --- Révisions Module 1 (10 questions) ---
+          {
+            question: "En quelle année le RGPD s'applique-t-il ?",
+            options: ["2016", "2017", "2018", "2020"],
+            correct: 2,
+            explanation: "Le RGPD est entré en application le 25 mai 2018."
+          },
+          {
+            question: "Que signifie RGPD ?",
+            options: [
+              "Règlement Général sur la Protection des Données",
+              "Règlement Général de la Police des Données",
+              "Réglementation Générale des Procédures",
+              "Référentiel Général Protection"
+            ],
+            correct: 0,
+            explanation: "RGPD = Règlement Général sur la Protection des Données."
+          },
+          {
+            question: "Que signifie CNIL ?",
+            options: [
+              "Comité National de l'Informatique et des Libertés",
+              "Commission Nationale de l'Informatique et des Libertés",
+              "Conseil National de l'Information",
+              "Centre National de l'Informatique"
+            ],
+            correct: 1,
+            explanation: "CNIL = Commission Nationale de l'Informatique et des Libertés."
+          },
+          {
+            question: "Quel projet a déclenché la création de la CNIL ?",
+            options: ["PRISM", "SAFARI", "ECHELON", "HADOPI"],
+            correct: 1,
+            explanation: "Le projet SAFARI (1973) a suscité la controverse menant à la création de la CNIL."
+          },
+          {
+            question: "Le responsable de traitement :",
+            options: [
+              "Exécute pour le compte d'autrui",
+              "Détermine finalités et moyens",
+              "Contrôle la conformité",
+              "Sanctionne les violations"
+            ],
+            correct: 1,
+            explanation: "Le responsable de traitement détermine les finalités et moyens du traitement."
+          },
+          {
+            question: "Que signifie CJUE ?",
+            options: [
+              "Conseil de Justice de l'Union Européenne",
+              "Cour de Justice de l'Union Européenne",
+              "Commission Judiciaire de l'Union",
+              "Comité Juridique de l'Union"
+            ],
+            correct: 1,
+            explanation: "CJUE = Cour de Justice de l'Union Européenne."
+          },
+          {
+            question: "EDPB en français signifie :",
+            options: [
+              "Comité Européen des Procédures Digitales",
+              "Comité Européen de la Protection des Données",
+              "Commission Européenne de Protection",
+              "Conseil Européen de la Politique"
+            ],
+            correct: 1,
+            explanation: "EDPB = European Data Protection Board = Comité Européen de la Protection des Données."
+          },
+          {
+            question: "Les trois objectifs phares du RGPD sont :",
+            options: [
+              "Droits individuels, responsabilisation, pouvoirs de sanction",
+              "Ouverture données, neutralité net, portabilité",
+              "Sécurité nationale, fiscalité, concurrence",
+              "Interopérabilité, chiffrement, anonymat"
+            ],
+            correct: 0,
+            explanation: "Le RGPD renforce les droits, responsabilise les acteurs et dote les autorités de vrais pouvoirs."
+          },
+          {
+            question: "La directive européenne qui a précédé le RGPD :",
+            options: ["Directive 2000/31/CE", "Directive 95/46/CE", "Directive 2013/37/UE", "Directive 2002/58/CE"],
+            correct: 1,
+            explanation: "La directive 95/46/CE de 1995 a constitué la base avant le RGPD."
+          },
+          {
+            question: "L'exception domestique concerne :",
+            options: [
+              "Traitements strictement personnels",
+              "Activités à domicile",
+              "Entreprises familiales",
+              "Télétravail"
+            ],
+            correct: 0,
+            explanation: "Les traitements strictement personnels sont hors champ du RGPD."
+          },
+
+          // --- Révisions Module 2 (15 questions) ---
+          {
+            question: "Combien y a-t-il de conditions de licéité ?",
+            options: ["4", "6", "8", "10"],
+            correct: 1,
+            explanation: "L'article 6-1 définit 6 conditions de licéité pour le traitement."
+          },
+          {
+            question: "Le consentement doit être :",
+            options: [
+              "Libre, spécifique, éclairé, univoque",
+              "Rapide et simple",
+              "Implicite uniquement",
+              "Permanent et irrévocable"
+            ],
+            correct: 0,
+            explanation: "Ces 4 caractéristiques sont essentielles pour un consentement valide."
+          },
+          {
+            question: "Combien y a-t-il de catégories de données sensibles ?",
+            options: ["6", "8", "10", "12"],
+            correct: 1,
+            explanation: "L'article 9-1 énumère 8 catégories de données sensibles."
+          },
+          {
+            question: "L'âge du consentement numérique en France :",
+            options: ["13 ans", "15 ans", "16 ans", "18 ans"],
+            correct: 1,
+            explanation: "15 ans est l'âge minimum pour consentir aux services numériques en France."
+          },
+          {
+            question: "Le droit à la portabilité concerne :",
+            options: [
+              "Toutes les données sans exception",
+              "Données fournies et générées par activité",
+              "Seulement les données publiques",
+              "Données de l'employeur"
+            ],
+            correct: 1,
+            explanation: "La portabilité couvre les données fournies et générées, mais exclut les données déduites."
+          },
+          {
+            question: "Que signifie CCT ?",
+            options: [
+              "Centre de Contrôle Technique",
+              "Clauses Contractuelles Types",
+              "Contrat Commercial Type",
+              "Code de Conduite Technique"
+            ],
+            correct: 1,
+            explanation: "CCT = Clauses Contractuelles Types pour encadrer les transferts de données."
+          },
+          {
+            question: "Le retrait du consentement doit être :",
+            options: [
+              "Plus difficile que le don initial",
+              "Aussi facile que le don initial",
+              "Seulement par écrit recommandé",
+              "Soumis à validation"
+            ],
+            correct: 1,
+            explanation: "Le retrait doit être aussi simple que l'accord initial et possible à tout moment."
+          },
+          {
+            question: "La finalité d'un traitement doit être :",
+            options: ["Vague", "Déterminée et explicite", "Secrète", "Commerciale"],
+            correct: 1,
+            explanation: "La finalité doit être clairement définie avant la mise en œuvre du traitement."
+          },
+          {
+            question: "Conservation vidéosurveillance (recommandation CNIL) :",
+            options: ["15 jours", "1 mois", "3 mois", "6 mois"],
+            correct: 1,
+            explanation: "La CNIL recommande une conservation maximale de 1 mois."
+          },
+          {
+            question: "Le principe 'bulle de protection' signifie :",
+            options: [
+              "Données ne sortent jamais d'Europe",
+              "Protection RGPD suit les données partout",
+              "Certaines données protégées seulement",
+              "Protection s'arrête aux frontières"
+            ],
+            correct: 1,
+            explanation: "La protection équivalente au RGPD doit être maintenue hors UE."
+          },
+          {
+            question: "Que signifie NIR ?",
+            options: [
+              "Numéro d'Identité Résidentielle",
+              "Numéro d'Inscription au Répertoire",
+              "Numéro d'Information Régionale",
+              "Numéro d'Identification des Résidents"
+            ],
+            correct: 1,
+            explanation: "NIR = Numéro d'Inscription au Répertoire (numéro de sécurité sociale)."
+          },
+          {
+            question: "Le cycle de vie des données comprend :",
+            options: ["2 phases", "3 phases", "4 phases", "5 phases"],
+            correct: 1,
+            explanation: "Base active, archivage intermédiaire, archivage définitif (ou suppression)."
+          },
+          {
+            question: "Les piliers de la sécurité informatique (CIA) :",
+            options: [
+              "Confidentialité, Intégrité, Disponibilité",
+              "Contrôle, Inspection, Audit",
+              "Collecte, Information, Archivage",
+              "Chiffrement, Identification, Authentification"
+            ],
+            correct: 0,
+            explanation: "CIA = Confidentialité, Intégrité, Disponibilité sont les 3 piliers de la sécurité."
+          },
+          {
+            question: "Une mesure organisationnelle de sécurité :",
+            options: ["Chiffrement", "Sensibilisation du personnel", "Caméras", "Antivirus"],
+            correct: 1,
+            explanation: "La sensibilisation relève des mesures organisationnelles, contrairement aux mesures techniques."
+          },
+          {
+            question: "Le profilage consiste à :",
+            options: [
+              "Créer des profils sociaux",
+              "Analyser pour prédire le comportement",
+              "Dessiner des portraits",
+              "Classer par catégories"
+            ],
+            correct: 1,
+            explanation: "Le profilage analyse les données pour prédire des comportements futurs."
+          },
+
+          // --- Révisions Module 3 (10 questions) ---
+          {
+            question: "Que signifie l'accountability dans le RGPD ?",
+            options: [
+              "Responsabilisation et obligation de prouver la conformité",
+              "Simple respect des règles",
+              "Délégation des responsabilités",
+              "Contrôle externe uniquement"
+            ],
+            correct: 0,
+            explanation: "L'accountability implique une approche proactive où l'organisme doit prouver sa conformité."
+          },
+          {
+            question: "Privacy by Design signifie :",
+            options: [
+              "Protection après développement",
+              "Protection dès la conception",
+              "Protection en cas de problème",
+              "Protection sur demande"
+            ],
+            correct: 1,
+            explanation: "La protection des données doit être intégrée dès la conception d'un produit ou service."
+          },
+          {
+            question: "Privacy by Default impose :",
+            options: [
+              "Collecte maximale de données",
+              "Limitation au strict minimum par défaut",
+              "Autorisation préalable systématique",
+              "Stockage permanent"
+            ],
+            correct: 1,
+            explanation: "Par défaut, seules les données nécessaires à la finalité doivent être traitées."
+          },
+          {
+            question: "La coresponsabilité existe quand :",
+            options: [
+              "Un seul responsable décide",
+              "Au moins deux responsables déterminent ensemble finalités et moyens",
+              "Il y a sous-traitance",
+              "Les données sont partagées"
+            ],
+            correct: 1,
+            explanation: "La coresponsabilité nécessite une détermination conjointe des finalités et moyens."
+          },
+          {
+            question: "Un sous-traitant doit :",
+            options: [
+              "Déterminer librement les finalités",
+              "Agir uniquement sur instruction du responsable",
+              "Revendre les données",
+              "Modifier le contrat sans accord"
+            ],
+            correct: 1,
+            explanation: "Le sous-traitant ne peut traiter que selon les instructions documentées du responsable."
+          },
+          {
+            question: "Le montant maximal des amendes RGPD est :",
+            options: [
+              "2% du CA ou 10M€",
+              "4% du CA mondial ou 20M€",
+              "1% du CA ou 5M€",
+              "300 000€ maximum"
+            ],
+            correct: 1,
+            explanation: "L'amende maximale peut atteindre 4% du chiffre d'affaires mondial ou 20 millions d'euros."
+          },
+          {
+            question: "En cas de coresponsabilité, la personne concernée peut :",
+            options: [
+              "Exercer ses droits auprès du coresponsable de son choix",
+              "Seulement contacter le premier responsable",
+              "Attendre que les responsables se coordonnent",
+              "Ne rien faire"
+            ],
+            correct: 0,
+            explanation: "La personne n'est pas liée par l'accord entre coresponsables et garde sa liberté de choix."
+          },
+          {
+            question: "Le contrat de sous-traitance doit contenir :",
+            options: [
+              "Seulement le prix",
+              "Des clauses spécifiques RGPD obligatoires",
+              "Uniquement les coordonnées",
+              "Les horaires de travail"
+            ],
+            correct: 1,
+            explanation: "L'article 28 du RGPD impose des clauses spécifiques dans tout contrat de sous-traitance."
+          },
+          {
+            question: "La pseudonymisation est :",
+            options: [
+              "Identique à l'anonymisation",
+              "Une mesure de sécurité recommandée",
+              "Interdite par le RGPD",
+              "Obligatoire pour toutes données"
+            ],
+            correct: 1,
+            explanation: "La pseudonymisation est citée comme mesure de sécurité appropriée à l'article 32."
+          },
+          {
+            question: "Que signifie BCR ?",
+            options: [
+              "Business Compliance Rules",
+              "Binding Corporate Rules",
+              "Basic Control Regulations",
+              "Business Control Requirements"
+            ],
+            correct: 1,
+            explanation: "BCR = Binding Corporate Rules (Règles d'entreprise contraignantes)."
+          }
+        ];
+
+        let poolQuestions = [];      
+        let selectedQuestions = [];  
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        function buildPool(all) {
+            try {
+                const pool = shuffle(all).slice(0, Math.min(MAX_POOL_SIZE, all.length));
+                const badge = document.getElementById("shuffleBadge");
+                if (badge) {
+                    badge.textContent = `15 questions aléatoires parmi ${pool.length} disponibles`;
+                }
+                return pool;
+            } catch (error) {
+                console.error("Erreur buildPool:", error);
+                return all.slice(0, 15);
+            }
+        }
+
+        function selectQuizQuestions(pool) {
+            try {
+                const s = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+                return s.map((q) => {
+                    const correctAnswer = q.options[q.correct];
+                    const shuffledOptions = shuffle(q.options);
+                    const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
+                    return { ...q, options: shuffledOptions, correct: newCorrectIndex };
+                });
+            } catch (error) {
+                console.error("Erreur selectQuizQuestions:", error);
+                return pool.slice(0, QUIZ_SIZE);
+            }
+        }
+
+        function initQuiz() {
+            try {
+                poolQuestions = buildPool(questions);
+                selectedQuestions = selectQuizQuestions(poolQuestions);
+                currentQuestionIndex = 0;
+                userAnswers = {};
+                showQuestion();
+            } catch (error) {
+                console.error("Erreur initQuiz:", error);
+                document.getElementById("questionText").textContent = "Erreur de chargement du quiz";
+            }
+        }
+
+        function showQuestion() {
+            try {
+                const q = selectedQuestions[currentQuestionIndex];
+                document.getElementById("questionNumber").textContent = `Question ${currentQuestionIndex + 1}/${selectedQuestions.length}`;
+                document.getElementById("questionText").textContent = capitalizeStart(q.question);
+                document.getElementById("scoreDisplay").textContent = `Question ${currentQuestionIndex + 1} sur ${selectedQuestions.length}`;
+
+                const container = document.getElementById("optionsContainer");
+                container.innerHTML = "";
+                
+                const hasAlreadyAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+                const userAnswer = userAnswers[currentQuestionIndex];
+
+                q.options.forEach((opt, idx) => {
+                    const div = document.createElement("div");
+                    div.className = "option";
+                    div.textContent = capitalizeStart(opt);
+                    
+                    if (hasAlreadyAnswered) {
+                        if (idx === userAnswer) div.classList.add("selected");
+                        if (idx === q.correct) div.classList.add("correct");
+                        else if (idx === userAnswer && idx !== q.correct) div.classList.add("incorrect");
+                    } else {
+                        div.onclick = () => selectAnswer(idx);
+                    }
+                    
+                    container.appendChild(div);
+                });
+
+                const exp = document.getElementById("explanation");
+                if (hasAlreadyAnswered) {
+                    const prolog = userAnswer === q.correct ? "Correct." : "Incorrect.";
+                    exp.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+                    exp.style.display = "block";
+                } else {
+                    exp.style.display = "none";
+                }
+                
+                updateUI();
+            } catch (error) {
+                console.error("Erreur showQuestion:", error);
+            }
+        }
+        
+        function selectAnswer(optionIndex) {
+            try {
+                const q = selectedQuestions[currentQuestionIndex];
+                userAnswers[currentQuestionIndex] = optionIndex;
+
+                const options = document.querySelectorAll(".option");
+                options.forEach((el, idx) => {
+                    el.classList.remove("selected", "correct", "incorrect");
+                    if (idx === optionIndex) el.classList.add("selected");
+                    if (idx === q.correct) el.classList.add("correct");
+                    else if (idx === optionIndex && idx !== q.correct) el.classList.add("incorrect");
+                    el.onclick = null;
+                });
+
+                const explanation = document.getElementById("explanation");
+                const prolog = optionIndex === q.correct ? "Correct." : "Incorrect.";
+                explanation.innerHTML = `<strong>${prolog}</strong> ${capitalizeStart(q.explanation)}`;
+                explanation.style.display = "block";
+                updateUI();
+            } catch (error) {
+                console.error("Erreur selectAnswer:", error);
+            }
+        }
+
+        function updateUI() {
+            try {
+                const progress = ((currentQuestionIndex + 1) / selectedQuestions.length) * 100;
+                document.getElementById("progressBar").style.width = progress + "%";
+
+                document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+                const hasAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentQuestionIndex);
+                const isLast = currentQuestionIndex === selectedQuestions.length - 1;
+
+                if (isLast && hasAnswered) {
+                    document.getElementById("nextBtn").style.display = "none";
+                    document.getElementById("finishBtn").style.display = "inline-block";
+                } else {
+                    document.getElementById("nextBtn").style.display = "inline-block";
+                    document.getElementById("nextBtn").disabled = !hasAnswered;
+                    document.getElementById("finishBtn").style.display = "none";
+                }
+            } catch (error) {
+                console.error("Erreur updateUI:", error);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < selectedQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+        
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            try {
+                let score = 0;
+                for (let i = 0; i < selectedQuestions.length; i++) {
+                    if (userAnswers[i] === selectedQuestions[i].correct) score++;
+                }
+
+                document.getElementById("quizSection").style.display = "none";
+                document.getElementById("resultsSection").style.display = "block";
+                document.getElementById("finalScore").textContent = `${score}/${selectedQuestions.length}`;
+
+                const pct = (score / selectedQuestions.length) * 100;
+                let message = "";
+                if (pct >= 90) message = "Excellent. Vous maîtrisez parfaitement le module 4.";
+                else if (pct >= 75) message = "Très bien. Quelques révisions et ce sera parfait.";
+                else if (pct >= 60) message = "Bien. Continuez vos révisions pour consolider vos connaissances.";
+                else message = "Il faut encore réviser. Reprenez les modules précédents et recommencez.";
+
+                document.getElementById("scoreMessage").textContent = capitalizeStart(message);
+            } catch (error) {
+                console.error("Erreur showResults:", error);
+            }
+        }
+
+        function restart() {
+            document.getElementById("quizSection").style.display = "block";
+            document.getElementById("resultsSection").style.display = "none";
+            initQuiz();
+        }
+
+        document.getElementById("prevBtn").onclick = prevQuestion;
+        document.getElementById("nextBtn").onclick = nextQuestion;
+        document.getElementById("finishBtn").onclick = showResults;
+        document.getElementById("restartBtn").onclick = restart;
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>

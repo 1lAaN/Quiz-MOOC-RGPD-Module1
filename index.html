@@ -51,22 +51,36 @@
                 </div>
             </a>
 
-            <!-- Module 3 - Disponible - Centré -->
-            <div class="module-3-container">
-                <a href="M3.html" class="module-card module-available">
-                    <div class="module-icon">🛡️</div>
-                    <div class="module-title">Module 3</div>
+            <!-- Module 3 - Disponible -->
+            <a href="M3.html" class="module-card module-available">
+                <div class="module-icon">🛡️</div>
+                <div class="module-title">Module 3</div>
+                <div class="module-description">
+                    Sécurité, violations de données et sanctions
+                    <br><br>
+                    Maîtrisez les mesures de sécurité, la gestion des incidents et le régime de sanctions du RGPD.
+                </div>
+                <div class="module-stats">
+                    <span>✅ Disponible</span>
+                    <span>~85 questions</span>
+                </div>
+            </a>
+
+            <!-- Module 4 - Disponible - Centré -->
+                <a href="M4.html" class="module-card module-available">
+                    <div class="module-icon">👤</div>
+                    <div class="module-title">Module 4</div>
                     <div class="module-description">
-                        Sécurité, violations de données et sanctions
+                        DPO, Registre, AIPD et Certification
                         <br><br>
-                        Maîtrisez les mesures de sécurité, la gestion des incidents et le régime de sanctions du RGPD.
+                        Apprenez le rôle du DPO, la tenue du registre des traitements, la réalisation d'AIPD, la gestion des violations et les mécanismes de certification.
                     </div>
                     <div class="module-stats">
                         <span>✅ Disponible</span>
-                        <span>~85 questions</span>
+                        <span>~130 questions</span>
                     </div>
                 </a>
-            </div>
+            
         </div>
 
         <div class="footer">
@@ -96,7 +110,7 @@
         document.querySelectorAll('.module-coming-soon').forEach(card => {
             card.addEventListener('click', (e) => {
                 e.preventDefault();
-                alert('Ce module sera bientôt disponible ! 🚀\n\nEn attendant, vous pouvez vous entraîner sur le Module 1.');
+                alert('Ce module sera bientôt disponible ! 🚀\n\nEn attendant, vous pouvez vous entraîner sur les modules 1, 2, 3 et 4.');
             });
         });
     </script>
